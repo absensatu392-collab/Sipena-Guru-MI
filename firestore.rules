@@ -393,7 +393,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'userId', 'active_academic_year_id', 'active_madrasah_id', 'active_teacher_id',
           'kurikulum_default', 'ukuran_kertas', 'kop_surat_otomatis',
-          'bahasa_dokumen', 'ai_model_default', 'default_export_format', 'default_template_style',
+          'bahasa_dokumen', 'ai_model_default', 'ai_provider', 'ai_base_url', 'default_export_format', 'default_template_style',
           'kop_config', 'app_theme', 'createdAt', 'updatedAt'
         ])
         && isReqStr(data, 'userId', 1, 128)
@@ -401,11 +401,13 @@ service cloud.firestore {
         && isOptId(data, 'active_academic_year_id')
         && isOptId(data, 'active_madrasah_id')
         && isOptId(data, 'active_teacher_id')
-        && isReqStr(data, 'kurikulum_default', 3, 150)
+        && isReqStr(data, 'kurikulum_default', 3, 200)
         && data.ukuran_kertas in ['A4', 'F4', 'Letter']
         && data.kop_surat_otomatis is bool
         && data.bahasa_dokumen == 'id'
         && isOptStr(data, 'ai_model_default', 80)
+        && isOptStr(data, 'ai_provider', 40)
+        && isOptStr(data, 'ai_base_url', 300)
         && isOptExportFormat(data)
         && isOptDefaultTemplateStyle(data)
         && (!('kop_config' in data) || data.kop_config == null || data.kop_config is map)
@@ -413,6 +415,7 @@ service cloud.firestore {
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
+
 
     // -------------------------------------------------------------------------
     // Stage 2 Entity Validation Blueprints (16 Collections)
@@ -910,7 +913,8 @@ service cloud.firestore {
           'userId', 'class_id', 'academic_year_id', 'nis', 'nisn',
           'nama_lengkap', 'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir',
           'nama_orang_tua', 'telepon_orang_tua', 'alamat', 'status_siswa',
-          'catatan', 'createdAt', 'updatedAt'
+          'catatan', 'barcode_code', 'face_descriptor', 'face_enrolled_at',
+          'createdAt', 'updatedAt'
         ])
         && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
         && isOptId(data, 'class_id')
@@ -926,6 +930,9 @@ service cloud.firestore {
         && isOptStr(data, 'alamat', 300)
         && data.status_siswa in ['Aktif', 'Pindah', 'Lulus', 'Nonaktif']
         && isOptStr(data, 'catatan', 500)
+        && isOptStr(data, 'barcode_code', 80)
+        && isOptList(data, 'face_descriptor', 128)
+        && isOptStr(data, 'face_enrolled_at', 40)
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
 
@@ -965,6 +972,215 @@ service cloud.firestore {
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
 
+    function isValidAcademicCalendar(data) {
+      return data.keys().hasAll(['userId', 'judul', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'document_id', 'learning_context_id', 'academic_year_id',
+          'madrasah_id', 'semester_cakupan', 'judul', 'kurikulum',
+          'total_hari_efektif_ganjil', 'total_hari_efektif_genap',
+          'total_pekan_efektif_ganjil', 'total_pekan_efektif_genap',
+          'rekap_bulanan', 'agenda_penting', 'catatan', 'status',
+          'version_number', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'document_id')
+        && isOptId(data, 'learning_context_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptId(data, 'madrasah_id')
+        && isOptStr(data, 'semester_cakupan', 50)
+        && isReqStr(data, 'judul', 2, 200)
+        && isOptStr(data, 'kurikulum', 100)
+        && isOptInt(data, 'total_hari_efektif_ganjil', 0, 365)
+        && isOptInt(data, 'total_hari_efektif_genap', 0, 365)
+        && isOptInt(data, 'total_pekan_efektif_ganjil', 0, 60)
+        && isOptInt(data, 'total_pekan_efektif_genap', 0, 60)
+        && isOptList(data, 'rekap_bulanan', 36)
+        && isOptList(data, 'agenda_penting', 100)
+        && isOptStr(data, 'catatan', 5000)
+        && isValidDocStatus(data)
+        && data.version_number is int && data.version_number >= 1 && data.version_number <= 1000
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidEffectiveWeekPlan(data) {
+      return data.keys().hasAll(['userId', 'judul', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'document_id', 'learning_context_id', 'kaldik_id',
+          'academic_year_id', 'subject_id', 'class_id', 'fase', 'semester',
+          'judul', 'jp_per_minggu', 'total_pekan', 'pekan_tidak_efektif',
+          'pekan_efektif', 'total_jam_efektif', 'jam_cadangan',
+          'jam_pembelajaran_efektif', 'hari_efektif', 'rincian_bulanan',
+          'rincian_tidak_efektif', 'distribusi_materi', 'catatan', 'status',
+          'source_doc_id', 'source_updated_at', 'version_number',
+          'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'document_id')
+        && isOptId(data, 'learning_context_id')
+        && isOptId(data, 'kaldik_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptId(data, 'subject_id')
+        && isOptId(data, 'class_id')
+        && isOptStr(data, 'fase', 10)
+        && isOptStr(data, 'semester', 30)
+        && isReqStr(data, 'judul', 2, 200)
+        && isOptInt(data, 'jp_per_minggu', 0, 100)
+        && isOptInt(data, 'total_pekan', 0, 60)
+        && isOptInt(data, 'pekan_tidak_efektif', 0, 60)
+        && isOptInt(data, 'pekan_efektif', 0, 60)
+        && isOptInt(data, 'total_jam_efektif', 0, 500)
+        && isOptInt(data, 'jam_cadangan', 0, 500)
+        && isOptInt(data, 'jam_pembelajaran_efektif', 0, 500)
+        && isOptInt(data, 'hari_efektif', 0, 365)
+        && isOptList(data, 'rincian_bulanan', 36)
+        && isOptList(data, 'rincian_tidak_efektif', 60)
+        && isOptList(data, 'distribusi_materi', 60)
+        && isOptStr(data, 'catatan', 5000)
+        && isValidDocStatus(data)
+        && isOptId(data, 'source_doc_id')
+        && isOptStr(data, 'source_updated_at', 60)
+        && data.version_number is int && data.version_number >= 1 && data.version_number <= 1000
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidStudentAttendanceSession(data) {
+      return data.keys().hasAll(['userId', 'tanggal', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'academic_year_id', 'madrasah_id', 'class_id',
+          'subject_id', 'teacher_id', 'tanggal', 'semester',
+          'jenis_presensi', 'pertemuan_ke', 'materi_pembelajaran',
+          'catatan_sesi', 'total_hadir', 'total_terlambat', 'total_sakit',
+          'total_izin', 'total_alpa', 'records', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'academic_year_id')
+        && isOptId(data, 'madrasah_id')
+        && isOptId(data, 'class_id')
+        && isOptId(data, 'subject_id')
+        && isOptId(data, 'teacher_id')
+        && isReqStr(data, 'tanggal', 1, 30)
+        && isOptStr(data, 'semester', 30)
+        && isOptStr(data, 'jenis_presensi', 50)
+        && isOptInt(data, 'pertemuan_ke', 0, 200)
+        && isOptStr(data, 'materi_pembelajaran', 500)
+        && isOptStr(data, 'catatan_sesi', 1000)
+        && isOptInt(data, 'total_hadir', 0, 200)
+        && isOptInt(data, 'total_terlambat', 0, 200)
+        && isOptInt(data, 'total_sakit', 0, 200)
+        && isOptInt(data, 'total_izin', 0, 200)
+        && isOptInt(data, 'total_alpa', 0, 200)
+        && isOptList(data, 'records', 150)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidBkCase(data) {
+      return data.keys().hasAll(['userId', 'student_id', 'tanggal', 'judul_kasus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'student_id', 'class_id', 'academic_year_id',
+          'teacher_id', 'semester', 'tanggal', 'jenis_entry',
+          'layanan_bk', 'bidang_masalah', 'tingkat_urgensi',
+          'judul_kasus', 'keluhan_deskripsi', 'faktor_penyebab',
+          'tindakan_penanganan', 'kesepakatan_tindak_lanjut',
+          'poin_perubahan', 'status_kasus', 'perlu_panggil_ortu',
+          'rahasia', 'tanggal_tindak_lanjut', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isReqStr(data, 'student_id', 1, 128) && isValidId(data.student_id)
+        && isOptId(data, 'class_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptId(data, 'teacher_id')
+        && isOptStr(data, 'semester', 30)
+        && isReqStr(data, 'tanggal', 1, 30)
+        && isOptStr(data, 'jenis_entry', 50)
+        && isOptStr(data, 'layanan_bk', 50)
+        && isOptStr(data, 'bidang_masalah', 50)
+        && isOptStr(data, 'tingkat_urgensi', 50)
+        && isReqStr(data, 'judul_kasus', 2, 200)
+        && isOptStr(data, 'keluhan_deskripsi', 5000)
+        && isOptStr(data, 'faktor_penyebab', 5000)
+        && isOptStr(data, 'tindakan_penanganan', 5000)
+        && isOptStr(data, 'kesepakatan_tindak_lanjut', 5000)
+        && isOptInt(data, 'poin_perubahan', -100, 100)
+        && isOptStr(data, 'status_kasus', 50)
+        && (!('perlu_panggil_ortu' in data) || data.perlu_panggil_ortu is bool)
+        && (!('rahasia' in data) || data.rahasia is bool)
+        && isOptStr(data, 'tanggal_tindak_lanjut', 30)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidBkSchedule(data) {
+      return data.keys().hasAll(['userId', 'tanggal', 'topik_agenda', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'student_id', 'class_id', 'academic_year_id',
+          'teacher_id', 'jenis_kegiatan', 'tanggal', 'waktu_mulai',
+          'lokasi', 'topik_agenda', 'peserta_wali', 'status_jadwal',
+          'catatan_hasil', 'nomor_surat', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'student_id')
+        && isOptId(data, 'class_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptId(data, 'teacher_id')
+        && isOptStr(data, 'jenis_kegiatan', 100)
+        && isReqStr(data, 'tanggal', 1, 30)
+        && isOptStr(data, 'waktu_mulai', 30)
+        && isOptStr(data, 'lokasi', 150)
+        && isReqStr(data, 'topik_agenda', 2, 250)
+        && isOptStr(data, 'peserta_wali', 200)
+        && isOptStr(data, 'status_jadwal', 50)
+        && isOptStr(data, 'catatan_hasil', 5000)
+        && isOptStr(data, 'nomor_surat', 100)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidTeacherPerformance(data) {
+      return data.keys().hasAll(['userId', 'indikator_kinerja', 'tanggal_unggah', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'teacher_id', 'academic_year_id', 'semester',
+          'domain_pkb', 'indikator_kinerja', 'bukti_fisik',
+          'tautan_dokumen', 'catatan_refleksi', 'skor_penilaian',
+          'status', 'tanggal_unggah', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'teacher_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptStr(data, 'semester', 30)
+        && isOptStr(data, 'domain_pkb', 50)
+        && isReqStr(data, 'indikator_kinerja', 2, 250)
+        && isOptStr(data, 'bukti_fisik', 500)
+        && isOptStr(data, 'tautan_dokumen', 500)
+        && isOptStr(data, 'catatan_refleksi', 5000)
+        && isOptInt(data, 'skor_penilaian', 0, 100)
+        && isOptStr(data, 'status', 50)
+        && isReqStr(data, 'tanggal_unggah', 1, 30)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function isValidTeacherSchedule(data) {
+      return data.keys().hasAll(['userId', 'hari', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'teacher_id', 'class_id', 'subject_id',
+          'academic_year_id', 'semester', 'hari', 'jam_ke',
+          'waktu_mulai', 'waktu_selesai', 'jp_count', 'ruangan',
+          'catatan_materi', 'linked_tp_ids', 'createdAt', 'updatedAt'
+        ])
+        && isReqStr(data, 'userId', 1, 128) && data.userId == request.auth.uid
+        && isOptId(data, 'teacher_id')
+        && isOptId(data, 'class_id')
+        && isOptId(data, 'subject_id')
+        && isOptId(data, 'academic_year_id')
+        && isOptStr(data, 'semester', 30)
+        && isReqStr(data, 'hari', 2, 30)
+        && isOptStr(data, 'jam_ke', 30)
+        && isOptStr(data, 'waktu_mulai', 30)
+        && isOptStr(data, 'waktu_selesai', 30)
+        && isOptInt(data, 'jp_count', 1, 20)
+        && isOptStr(data, 'ruangan', 100)
+        && isOptStr(data, 'catatan_materi', 2000)
+        && isOptList(data, 'linked_tp_ids', 50)
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
     // -------------------------------------------------------------------------
     // Stage 1 Collection Match Blocks
     // -------------------------------------------------------------------------
@@ -998,7 +1214,7 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'nama_madrasah', 'nsm', 'npsn', 'alamat', 'desa_kelurahan',
           'kecamatan', 'kabupaten_kota', 'provinsi', 'kode_pos', 'telepon',
-          'email', 'logo_url', 'nama_kepala_madrasah', 'nip_kepala_madrasah', 'updatedAt'
+          'email', 'logo_url', 'logo_kanan_url', 'nama_kepala_madrasah', 'nip_kepala_madrasah', 'updatedAt'
         ]);
       allow delete: if isValidId(madrasahId) && isVerifiedUser() && existing().userId == request.auth.uid;
     }
@@ -1202,8 +1418,8 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'active_academic_year_id', 'active_madrasah_id', 'active_teacher_id',
           'kurikulum_default', 'ukuran_kertas', 'kop_surat_otomatis',
-          'bahasa_dokumen', 'ai_model_default', 'default_export_format',
-          'default_template_style', 'updatedAt'
+          'bahasa_dokumen', 'ai_model_default', 'ai_provider', 'ai_base_url', 'default_export_format',
+          'default_template_style', 'kop_config', 'app_theme', 'updatedAt'
         ]);
       allow delete: if isValidId(userId) && isOwnerUid(userId);
     }
@@ -1557,8 +1773,8 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'document_id', 'madrasah_id', 'academic_year_id', 'class_id',
           'subject_id', 'teacher_id', 'semester', 'fase', 'judul', 'kkm',
-          'bobot_formatif', 'bobot_sumatif', 'bobot_keterampilan', 'students',
-          'catatan_kelas', 'status', 'version_number', 'updatedAt'
+          'jumlah_bab', 'bobot_formatif', 'bobot_sumatif', 'bobot_keterampilan',
+          'bobot_sas', 'students', 'catatan_kelas', 'status', 'version_number', 'updatedAt'
         ]);
       allow delete: if isValidId(reportId) && isVerifiedUser() && existing().userId == request.auth.uid;
     }
@@ -1579,7 +1795,7 @@ service cloud.firestore {
           'class_id', 'academic_year_id', 'nis', 'nisn',
           'nama_lengkap', 'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir',
           'nama_orang_tua', 'telepon_orang_tua', 'alamat', 'status_siswa',
-          'catatan', 'updatedAt'
+          'catatan', 'barcode_code', 'face_descriptor', 'face_enrolled_at', 'updatedAt'
         ]);
       allow delete: if isValidId(studentId) && isVerifiedUser() && existing().userId == request.auth.uid;
     }
@@ -1604,6 +1820,160 @@ service cloud.firestore {
           'keputusan_kenaikan', 'tempat_rapor', 'tanggal_rapor', 'status', 'updatedAt'
         ]);
       allow delete: if isValidId(cardId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /academic_calendars/{calendarId} {
+      allow get: if isValidId(calendarId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(calendarId)
+        && isVerifiedUser()
+        && isValidAcademicCalendar(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(calendarId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidAcademicCalendar(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'document_id', 'learning_context_id', 'academic_year_id',
+          'madrasah_id', 'semester_cakupan', 'judul', 'kurikulum',
+          'total_hari_efektif_ganjil', 'total_hari_efektif_genap',
+          'total_pekan_efektif_ganjil', 'total_pekan_efektif_genap',
+          'rekap_bulanan', 'agenda_penting', 'catatan', 'status',
+          'version_number', 'updatedAt'
+        ]);
+      allow delete: if isValidId(calendarId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /effective_week_plans/{planId} {
+      allow get: if isValidId(planId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(planId)
+        && isVerifiedUser()
+        && isValidEffectiveWeekPlan(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(planId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidEffectiveWeekPlan(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'document_id', 'learning_context_id', 'kaldik_id',
+          'academic_year_id', 'subject_id', 'class_id', 'fase', 'semester',
+          'judul', 'jp_per_minggu', 'total_pekan', 'pekan_tidak_efektif',
+          'pekan_efektif', 'total_jam_efektif', 'jam_cadangan',
+          'jam_pembelajaran_efektif', 'hari_efektif', 'rincian_bulanan',
+          'rincian_tidak_efektif', 'distribusi_materi', 'catatan', 'status',
+          'source_doc_id', 'source_updated_at', 'version_number', 'updatedAt'
+        ]);
+      allow delete: if isValidId(planId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /student_attendance_sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(sessionId)
+        && isVerifiedUser()
+        && isValidStudentAttendanceSession(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(sessionId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidStudentAttendanceSession(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'academic_year_id', 'madrasah_id', 'class_id', 'subject_id',
+          'teacher_id', 'tanggal', 'semester', 'jenis_presensi',
+          'pertemuan_ke', 'materi_pembelajaran', 'catatan_sesi',
+          'total_hadir', 'total_terlambat', 'total_sakit', 'total_izin',
+          'total_alpa', 'records', 'updatedAt'
+        ]);
+      allow delete: if isValidId(sessionId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /bk_cases/{caseId} {
+      allow get: if isValidId(caseId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(caseId)
+        && isVerifiedUser()
+        && isValidBkCase(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(caseId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidBkCase(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'student_id', 'class_id', 'academic_year_id', 'teacher_id',
+          'semester', 'tanggal', 'jenis_entry', 'layanan_bk',
+          'bidang_masalah', 'tingkat_urgensi', 'judul_kasus',
+          'keluhan_deskripsi', 'faktor_penyebab', 'tindakan_penanganan',
+          'kesepakatan_tindak_lanjut', 'poin_perubahan', 'status_kasus',
+          'perlu_panggil_ortu', 'rahasia', 'tanggal_tindak_lanjut', 'updatedAt'
+        ]);
+      allow delete: if isValidId(caseId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /bk_schedules/{scheduleId} {
+      allow get: if isValidId(scheduleId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(scheduleId)
+        && isVerifiedUser()
+        && isValidBkSchedule(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(scheduleId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidBkSchedule(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'student_id', 'class_id', 'academic_year_id', 'teacher_id',
+          'jenis_kegiatan', 'tanggal', 'waktu_mulai', 'lokasi',
+          'topik_agenda', 'peserta_wali', 'status_jadwal',
+          'catatan_hasil', 'nomor_surat', 'updatedAt'
+        ]);
+      allow delete: if isValidId(scheduleId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /teacher_performances/{performanceId} {
+      allow get: if isValidId(performanceId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(performanceId)
+        && isVerifiedUser()
+        && isValidTeacherPerformance(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(performanceId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidTeacherPerformance(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'teacher_id', 'academic_year_id', 'semester', 'domain_pkb',
+          'indikator_kinerja', 'bukti_fisik', 'tautan_dokumen',
+          'catatan_refleksi', 'skor_penilaian', 'status',
+          'tanggal_unggah', 'updatedAt'
+        ]);
+      allow delete: if isValidId(performanceId) && isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    match /teacher_schedules/{scheduleId} {
+      allow get: if isValidId(scheduleId) && isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(scheduleId)
+        && isVerifiedUser()
+        && isValidTeacherSchedule(incoming())
+        && hasValidCreateMeta(incoming());
+      allow update: if isValidId(scheduleId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidTeacherSchedule(incoming())
+        && hasValidUpdateMeta(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'teacher_id', 'class_id', 'subject_id', 'academic_year_id',
+          'semester', 'hari', 'jam_ke', 'waktu_mulai', 'waktu_selesai',
+          'jp_count', 'ruangan', 'catatan_materi', 'linked_tp_ids', 'updatedAt'
+        ]);
+      allow delete: if isValidId(scheduleId) && isVerifiedUser() && existing().userId == request.auth.uid;
     }
   }
 }

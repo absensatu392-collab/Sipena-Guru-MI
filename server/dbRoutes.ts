@@ -1,6 +1,6 @@
 import express, { type NextFunction, type Response } from 'express';
 import { and, desc, eq, ne, or } from 'drizzle-orm';
-import { db } from '../src/db/index.ts';
+import { db, isPostgresConfigured } from '../src/db/index.ts';
 import type { AppThemeId, KopDokumenConfig } from '../src/types/database.ts';
 import {
   academicCalendars,
@@ -224,6 +224,16 @@ function sanitizeLogoUrl(val: unknown): string | null {
 export function createDbRouter() {
   const router = express.Router();
   router.use(requireFirebaseAuth);
+  router.use((_req, res, next) => {
+    if (!isPostgresConfigured()) {
+      res.status(503).json({
+        error: 'Database PostgreSQL server belum dikonfigurasi.',
+        code: 'DB_NOT_CONFIGURED',
+      });
+      return;
+    }
+    next();
+  });
 
   // -------------------------------------------------------------------------
   // 1. Profile

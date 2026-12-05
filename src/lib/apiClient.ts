@@ -1,4 +1,11 @@
 import { auth } from './firebase';
+import { handleFirestoreDbRequest } from './firestoreFallback';
+
+let useFirestoreFallback = false;
+
+export function isUsingFirestoreFallback(): boolean {
+  return useFirestoreFallback;
+}
 
 export async function getAuthToken(): Promise<string> {
   const user = auth.currentUser;
@@ -15,6 +22,13 @@ export async function apiRequest<T>(
     body?: unknown;
   } = {}
 ): Promise<T> {
+  const method = options.method ?? 'GET';
+  const isDbPath = path.startsWith('/api/db');
+
+  if (isDbPath && useFirestoreFallback) {
+    return handleFirestoreDbRequest<T>(path, method, options.body);
+  }
+
   const token = await getAuthToken();
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
@@ -26,14 +40,37 @@ export async function apiRequest<T>(
   }
 
   const res = await fetch(path, {
-    method: options.method ?? 'GET',
+    method,
     headers,
     body: bodyStr,
   });
 
-  const payload = (await res.json().catch(() => ({}))) as { error?: string } & T;
+  const contentType = res.headers.get('content-type') || '';
+  const isJson = contentType.includes('application/json');
+  const payload = (await res.json().catch(() => ({}))) as {
+    error?: string;
+    code?: string;
+  } & T;
+
+  if (isDbPath) {
+    const isDbNotConfigured = res.status === 503 && payload?.code === 'DB_NOT_CONFIGURED';
+    const isVercelRouteMissing =
+      res.status === 404 && (!isJson || !payload?.error || payload.error.includes('Cannot GET'));
+
+    if (isDbNotConfigured || isVercelRouteMissing) {
+      console.info(
+        `Mengalihkan penyimpanan database ke Cloud Firestore (HTTP ${res.status}${
+          payload?.code ? ` - ${payload.code}` : ''
+        }).`
+      );
+      useFirestoreFallback = true;
+      return handleFirestoreDbRequest<T>(path, method, options.body);
+    }
+  }
+
   if (!res.ok) {
     throw new Error(payload.error || `Permintaan gagal (HTTP ${res.status}).`);
   }
   return payload;
 }
+

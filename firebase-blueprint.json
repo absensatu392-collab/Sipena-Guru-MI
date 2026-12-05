@@ -731,6 +731,9 @@
         "alamat": { "type": "string", "maxLength": 300 },
         "status_siswa": { "type": "string", "enum": ["Aktif", "Pindah", "Lulus", "Nonaktif"] },
         "catatan": { "type": "string", "maxLength": 500 },
+        "barcode_code": { "type": "string", "maxLength": 80 },
+        "face_descriptor": { "type": "array" },
+        "face_enrolled_at": { "type": "string", "maxLength": 40 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -768,6 +771,198 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "student_id", "semester", "fase", "status", "createdAt", "updatedAt"]
+    },
+    "AcademicCalendar": {
+      "title": "AcademicCalendar",
+      "description": "Kalender akademik madrasah dan distribusi pekan/hari efektif.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "document_id": { "type": "string", "maxLength": 128 },
+        "learning_context_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "madrasah_id": { "type": "string", "maxLength": 128 },
+        "semester_cakupan": { "type": "string", "maxLength": 50 },
+        "judul": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "kurikulum": { "type": "string", "maxLength": 100 },
+        "total_hari_efektif_ganjil": { "type": "number" },
+        "total_hari_efektif_genap": { "type": "number" },
+        "total_pekan_efektif_ganjil": { "type": "number" },
+        "total_pekan_efektif_genap": { "type": "number" },
+        "rekap_bulanan": { "type": "array" },
+        "agenda_penting": { "type": "array" },
+        "catatan": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string", "enum": ["Draft", "Dalam pemeriksaan", "Disetujui guru", "Final", "Arsip"] },
+        "version_number": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "judul", "createdAt", "updatedAt"]
+    },
+    "EffectiveWeekPlan": {
+      "title": "EffectiveWeekPlan",
+      "description": "Rencana Pekan Efektif (RPE) dan distribusi alokasi waktu mata pelajaran.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "document_id": { "type": "string", "maxLength": 128 },
+        "learning_context_id": { "type": "string", "maxLength": 128 },
+        "kaldik_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "subject_id": { "type": "string", "maxLength": 128 },
+        "class_id": { "type": "string", "maxLength": 128 },
+        "fase": { "type": "string", "maxLength": 10 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "judul": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "jp_per_minggu": { "type": "number" },
+        "total_pekan": { "type": "number" },
+        "pekan_tidak_efektif": { "type": "number" },
+        "pekan_efektif": { "type": "number" },
+        "total_jam_efektif": { "type": "number" },
+        "jam_cadangan": { "type": "number" },
+        "jam_pembelajaran_efektif": { "type": "number" },
+        "hari_efektif": { "type": "number" },
+        "rincian_bulanan": { "type": "array" },
+        "rincian_tidak_efektif": { "type": "array" },
+        "distribusi_materi": { "type": "array" },
+        "catatan": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string", "enum": ["Draft", "Dalam pemeriksaan", "Disetujui guru", "Final", "Arsip"] },
+        "source_doc_id": { "type": "string", "maxLength": 128 },
+        "source_updated_at": { "type": "string", "maxLength": 60 },
+        "version_number": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "judul", "createdAt", "updatedAt"]
+    },
+    "StudentAttendanceSession": {
+      "title": "StudentAttendanceSession",
+      "description": "Sesi presensi kehadiran siswa MI harian atau per mata pelajaran.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "madrasah_id": { "type": "string", "maxLength": 128 },
+        "class_id": { "type": "string", "maxLength": 128 },
+        "subject_id": { "type": "string", "maxLength": 128 },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "tanggal": { "type": "string", "maxLength": 30 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "jenis_presensi": { "type": "string", "maxLength": 50 },
+        "pertemuan_ke": { "type": "number" },
+        "materi_pembelajaran": { "type": "string", "maxLength": 500 },
+        "catatan_sesi": { "type": "string", "maxLength": 1000 },
+        "total_hadir": { "type": "number" },
+        "total_terlambat": { "type": "number" },
+        "total_sakit": { "type": "number" },
+        "total_izin": { "type": "number" },
+        "total_alpa": { "type": "number" },
+        "records": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tanggal", "createdAt", "updatedAt"]
+    },
+    "BkCase": {
+      "title": "BkCase",
+      "description": "Catatan bimbingan konseling dan penanganan perilaku siswa.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "student_id": { "type": "string", "maxLength": 128 },
+        "class_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "tanggal": { "type": "string", "maxLength": 30 },
+        "jenis_entry": { "type": "string", "maxLength": 50 },
+        "layanan_bk": { "type": "string", "maxLength": 50 },
+        "bidang_masalah": { "type": "string", "maxLength": 50 },
+        "tingkat_urgensi": { "type": "string", "maxLength": 50 },
+        "judul_kasus": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "keluhan_deskripsi": { "type": "string", "maxLength": 5000 },
+        "faktor_penyebab": { "type": "string", "maxLength": 5000 },
+        "tindakan_penanganan": { "type": "string", "maxLength": 5000 },
+        "kesepakatan_tindak_lanjut": { "type": "string", "maxLength": 5000 },
+        "poin_perubahan": { "type": "number" },
+        "status_kasus": { "type": "string", "maxLength": 50 },
+        "perlu_panggil_ortu": { "type": "boolean" },
+        "rahasia": { "type": "boolean" },
+        "tanggal_tindak_lanjut": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "student_id", "tanggal", "judul_kasus", "createdAt", "updatedAt"]
+    },
+    "BkSchedule": {
+      "title": "BkSchedule",
+      "description": "Jadwal temu bimbingan konseling dan pemanggilan wali murid.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "student_id": { "type": "string", "maxLength": 128 },
+        "class_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "jenis_kegiatan": { "type": "string", "maxLength": 100 },
+        "tanggal": { "type": "string", "maxLength": 30 },
+        "waktu_mulai": { "type": "string", "maxLength": 30 },
+        "lokasi": { "type": "string", "maxLength": 150 },
+        "topik_agenda": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "peserta_wali": { "type": "string", "maxLength": 200 },
+        "status_jadwal": { "type": "string", "maxLength": 50 },
+        "catatan_hasil": { "type": "string", "maxLength": 5000 },
+        "nomor_surat": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tanggal", "topik_agenda", "createdAt", "updatedAt"]
+    },
+    "TeacherPerformance": {
+      "title": "TeacherPerformance",
+      "description": "Portofolio bukti kinerja guru dan Pengembangan Keprofesian Berkelanjutan (PKB).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "domain_pkb": { "type": "string", "maxLength": 50 },
+        "indikator_kinerja": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "bukti_fisik": { "type": "string", "maxLength": 500 },
+        "tautan_dokumen": { "type": "string", "maxLength": 500 },
+        "catatan_refleksi": { "type": "string", "maxLength": 5000 },
+        "skor_penilaian": { "type": "number" },
+        "status": { "type": "string", "maxLength": 50 },
+        "tanggal_unggah": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "indikator_kinerja", "tanggal_unggah", "createdAt", "updatedAt"]
+    },
+    "TeacherSchedule": {
+      "title": "TeacherSchedule",
+      "description": "Jadwal mengajar mingguan guru madrasah terintegrasi TP dan RPE.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "class_id": { "type": "string", "maxLength": 128 },
+        "subject_id": { "type": "string", "maxLength": 128 },
+        "academic_year_id": { "type": "string", "maxLength": 128 },
+        "semester": { "type": "string", "maxLength": 30 },
+        "hari": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "jam_ke": { "type": "string", "maxLength": 30 },
+        "waktu_mulai": { "type": "string", "maxLength": 30 },
+        "waktu_selesai": { "type": "string", "maxLength": 30 },
+        "jp_count": { "type": "number" },
+        "ruangan": { "type": "string", "maxLength": 100 },
+        "catatan_materi": { "type": "string", "maxLength": 2000 },
+        "linked_tp_ids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "hari", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -894,6 +1089,34 @@
     "/student_raport_cards/{cardId}": {
       "schema": { "$ref": "#/entities/StudentRaportCard" },
       "description": "Data pelengkap rapor siswa MI milik pengguna."
+    },
+    "/academic_calendars/{calendarId}": {
+      "schema": { "$ref": "#/entities/AcademicCalendar" },
+      "description": "Kalender akademik madrasah dan distribusi pekan/hari efektif milik pengguna."
+    },
+    "/effective_week_plans/{planId}": {
+      "schema": { "$ref": "#/entities/EffectiveWeekPlan" },
+      "description": "Rencana Pekan Efektif (RPE) milik pengguna."
+    },
+    "/student_attendance_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudentAttendanceSession" },
+      "description": "Sesi presensi kehadiran siswa MI milik pengguna."
+    },
+    "/bk_cases/{caseId}": {
+      "schema": { "$ref": "#/entities/BkCase" },
+      "description": "Catatan bimbingan konseling siswa MI milik pengguna."
+    },
+    "/bk_schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/BkSchedule" },
+      "description": "Jadwal konseling dan pertemuan wali murid milik pengguna."
+    },
+    "/teacher_performances/{performanceId}": {
+      "schema": { "$ref": "#/entities/TeacherPerformance" },
+      "description": "Portofolio bukti kinerja guru dan PKB milik pengguna."
+    },
+    "/teacher_schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/TeacherSchedule" },
+      "description": "Jadwal mengajar mingguan guru madrasah milik pengguna."
     }
   }
 }

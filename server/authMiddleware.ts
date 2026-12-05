@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { isPostgresConfigured } from '../src/db/index.ts';
 import { getOrCreateUser } from '../src/db/users.ts';
 import { adminAuth } from '../src/lib/firebase-admin.ts';
 
@@ -36,7 +37,16 @@ export async function requireFirebaseAuth(
       return;
     }
 
-    await getOrCreateUser(decoded.uid, decoded.email ?? undefined);
+    if (isPostgresConfigured()) {
+      try {
+        await getOrCreateUser(decoded.uid, decoded.email ?? undefined);
+      } catch (dbErr) {
+        console.warn(
+          'User upsert skipped due to database error:',
+          dbErr instanceof Error ? dbErr.message : dbErr
+        );
+      }
+    }
 
     req.uid = decoded.uid;
     req.userEmail = decoded.email ?? null;

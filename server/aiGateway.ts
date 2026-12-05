@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type, type Schema, type ThinkingLevel } from '@google/genai';
 import { eq } from 'drizzle-orm';
-import { db } from '../src/db/index.ts';
+import { db, isPostgresConfigured } from '../src/db/index.ts';
 import { appSettings } from '../src/db/schema.ts';
 import {
   AI_PROVIDER_SPECS,
@@ -98,7 +98,7 @@ export async function resolveUserAiConfig(params: {
   let savedBaseUrl = '';
   let savedModel = '';
 
-  if (params.userId) {
+  if (params.userId && isPostgresConfigured()) {
     try {
       const [setting] = await db
         .select()
