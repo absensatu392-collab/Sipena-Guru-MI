@@ -1,0 +1,162 @@
+import { useState } from 'react';
+import { Award, BookOpen, CheckCircle2, GraduationCap, Lock, ShieldCheck, Sparkles } from 'lucide-react';
+import { Button } from '../components/ui/Button';
+import { useToast } from '../hooks/useToast';
+import { authService } from '../services/authService';
+import { extractErrorMessage } from '../utils/format';
+
+export function LoginPage() {
+  const { showToast } = useToast();
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleGoogleLogin = async () => {
+    setErrorMessage(null);
+    setSubmitting(true);
+    try {
+      await authService.signInWithGoogle();
+      showToast({
+        variant: 'success',
+        title: 'Berhasil masuk',
+        description: 'Selamat datang di ruang kerja pribadi SIPENA MI.',
+      });
+    } catch (err) {
+      setErrorMessage(
+        extractErrorMessage(
+          err,
+          'Gagal masuk menggunakan akun Google. Pastikan pop-up browser diizinkan.'
+        )
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[var(--app-canvas,linear-gradient(to_bottom,#f0fdf4,#f8fafc))] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-emerald-900/10 bg-white shadow-xl overflow-hidden">
+        {/* Left Madrasah Identity & Features Panel */}
+        <div className="lg:col-span-7 bg-gradient-to-br from-[#064e3b] via-[#0f764a] to-[#047857] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+          {/* Decorative subtle background pattern overlay */}
+          <div className="absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none" />
+          <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 space-y-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-2 ring-[#fcd34d]/70 shadow-lg overflow-hidden backdrop-blur-md">
+                <img
+                  src="/assets/aistudio/logo-sipena-mi-hijau-crop_97eef0a5.png"
+                  alt="Logo SIPENA MI"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-md bg-[#fcd34d]/20 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#fcd34d] uppercase">
+                    Kemenag RI
+                  </span>
+                  <span className="text-xs text-emerald-200">Kurikulum Merdeka</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">
+                  SIPENA <span className="text-[#fcd34d]">MI</span>
+                </h1>
+                <p className="text-xs sm:text-sm text-emerald-100 font-medium">
+                  Sistem Pintar Perangkat Ajar Madrasah Ibtidaiyah
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold leading-snug text-white">
+                Satu Ruang Kerja Pintar untuk Seluruh Perangkat Ajar &amp; Rapor MI.
+              </h2>
+              <p className="text-xs sm:text-sm leading-relaxed text-emerald-50/90">
+                Dirancang khusus untuk guru Kelas 1 sampai 6 Madrasah Ibtidaiyah. Mengelola Prota, Promes, ATP, TP, Modul Ajar, Asasmen Formatif per TP, hingga Rapor Kurikulum Merdeka secara otomatis, rapi, dan profesional.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="flex items-start gap-2.5 rounded-xl bg-white/10 p-3 backdrop-blur-xs border border-white/10">
+                <GraduationCap className="h-5 w-5 text-[#fcd34d] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-bold text-white">Fase A, B &amp; C Lengkap</p>
+                  <p className="text-[11px] text-emerald-100/80">Kelas 1 hingga Kelas 6 MI</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-xl bg-white/10 p-3 backdrop-blur-xs border border-white/10">
+                <Award className="h-5 w-5 text-[#fcd34d] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-bold text-white">Format Cetak Resmi</p>
+                  <p className="text-[11px] text-emerald-100/80">Kop Madrasah &amp; TTD Kepala</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-10 border-t border-white/15 pt-5 flex items-center justify-between text-xs text-emerald-100/90">
+            <span className="flex items-center gap-1.5 font-medium">
+              <ShieldCheck className="h-4 w-4 text-[#fcd34d]" />
+              Cloud Firestore Terisolasi &amp; Aman
+            </span>
+            <span>Versi 3.5 Resmi MI</span>
+          </div>
+        </div>
+
+        {/* Right Sign-In Panel */}
+        <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center bg-white">
+          <div className="space-y-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-[#0f764a] border border-emerald-200 mb-3">
+                <Sparkles className="h-3.5 w-3.5" />
+                Autentikasi Guru Madrasah
+              </span>
+              <h3 className="text-2xl font-bold tracking-tight text-slate-900">Masuk ke Akun Anda</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                Masuk menggunakan akun Google terverifikasi Anda untuk mengakses seluruh data perangkat ajar dan nilai siswa.
+              </p>
+            </div>
+
+            {errorMessage && (
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 leading-relaxed">
+                {errorMessage}
+              </div>
+            )}
+
+            <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600">
+              <div className="flex items-center gap-2 font-bold text-slate-800">
+                <CheckCircle2 className="h-4 w-4 text-[#0f764a] shrink-0" />
+                <span>Penyimpanan Cloud Otomatis</span>
+              </div>
+              <p className="leading-relaxed">
+                Data madrasah, profil guru, rencana pembelajaran, dan rekap nilai tersinkronisasi secara real-time di akun Google pribadi Anda.
+              </p>
+            </div>
+
+            <Button
+              type="button"
+              size="lg"
+              loading={submitting}
+              onClick={handleGoogleLogin}
+              className="w-full justify-center py-3.5 text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+            >
+              Masuk dengan Akun Google
+            </Button>
+
+            <div className="flex items-center justify-between pt-4 text-xs text-slate-500 border-t border-slate-100">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-slate-400" />
+                SSL 256-bit Secure
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#0f764a] font-semibold">
+                <BookOpen className="h-3.5 w-3.5" />
+                Khusus Guru MI
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+

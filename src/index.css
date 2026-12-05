@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-madrasah-50: #f0fdf6;
+  --color-madrasah-100: #dcfce9;
+  --color-madrasah-200: #bbf7d5;
+  --color-madrasah-600: #0f764a;
+  --color-madrasah-700: #0c5e3b;
+  --color-madrasah-800: #09492e;
+  --color-madrasah-900: #063823;
+
+  --color-gold-50: #fefaf0;
+  --color-gold-100: #fcf1d4;
+  --color-gold-500: #c99a2e;
+  --color-gold-600: #a87b1b;
+  --color-gold-700: #855f12;
+}
+
+:root,
+[data-app-theme="madrasah-emerald"] {
+  --app-canvas: #f5f7f6;
+  --app-header-bg: #ffffff;
+  --app-border: #e2e8f0;
+  --app-primary: #0f764a;
+  --app-primary-hover: #0c5e3b;
+  --app-primary-soft: #ecfdf5;
+  --app-primary-soft-border: #a7f3d0;
+  --app-primary-soft-text: #0f764a;
+  --app-primary-ring: rgba(15, 118, 74, 0.25);
+  --app-accent: #a87b1b;
+  --app-accent-hover: #855f12;
+  --app-sidebar-bg: #ffffff;
+  --app-sidebar-border: #e2e8f0;
+  --app-sidebar-text: #334155;
+  --app-sidebar-strong: #0f172a;
+  --app-sidebar-muted: #64748b;
+  --app-sidebar-hover: #f1f5f9;
+  --app-sidebar-group-active-bg: rgba(236, 253, 245, 0.8);
+  --app-sidebar-group-active-text: #0f764a;
+  --app-sidebar-sub-border: #e2e8f0;
+}
+
+[data-app-theme="emerald-executive"] {
+  --app-canvas: #f6f8f7;
+  --app-header-bg: #ffffff;
+  --app-border: #e2e8f0;
+  --app-primary: #0f764a;
+  --app-primary-hover: #0c5e3b;
+  --app-primary-soft: #ecfdf5;
+  --app-primary-soft-border: #a7f3d0;
+  --app-primary-soft-text: #0f764a;
+  --app-primary-ring: rgba(15, 118, 74, 0.25);
+  --app-accent: #c99a2e;
+  --app-accent-hover: #a87b1b;
+  --app-sidebar-bg: #0b291d;
+  --app-sidebar-border: #173f2f;
+  --app-sidebar-text: #d1fae5;
+  --app-sidebar-strong: #ffffff;
+  --app-sidebar-muted: #86efac;
+  --app-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --app-sidebar-group-active-bg: rgba(255, 255, 255, 0.12);
+  --app-sidebar-group-active-text: #ffffff;
+  --app-sidebar-sub-border: rgba(255, 255, 255, 0.16);
+}
+
+[data-app-theme="ocean-sapphire"] {
+  --app-canvas: #f3f6fb;
+  --app-header-bg: #ffffff;
+  --app-border: #dbe4f0;
+  --app-primary: #1d4ed8;
+  --app-primary-hover: #1e40af;
+  --app-primary-soft: #eff6ff;
+  --app-primary-soft-border: #bfdbfe;
+  --app-primary-soft-text: #1d4ed8;
+  --app-primary-ring: rgba(29, 78, 216, 0.25);
+  --app-accent: #b45309;
+  --app-accent-hover: #92400e;
+  --app-sidebar-bg: #ffffff;
+  --app-sidebar-border: #dbe4f0;
+  --app-sidebar-text: #334155;
+  --app-sidebar-strong: #0f172a;
+  --app-sidebar-muted: #64748b;
+  --app-sidebar-hover: #eff6ff;
+  --app-sidebar-group-active-bg: #eff6ff;
+  --app-sidebar-group-active-text: #1d4ed8;
+  --app-sidebar-sub-border: #dbe4f0;
+}
+
+[data-app-theme="royal-teal"] {
+  --app-canvas: #f4f8f9;
+  --app-header-bg: #ffffff;
+  --app-border: #dbe7ea;
+  --app-primary: #0f766e;
+  --app-primary-hover: #115e59;
+  --app-primary-soft: #f0fdfa;
+  --app-primary-soft-border: #99f6e4;
+  --app-primary-soft-text: #0f766e;
+  --app-primary-ring: rgba(15, 118, 110, 0.25);
+  --app-accent: #a87b1b;
+  --app-accent-hover: #855f12;
+  --app-sidebar-bg: #0f2933;
+  --app-sidebar-border: #1b3f4d;
+  --app-sidebar-text: #ccfbf1;
+  --app-sidebar-strong: #ffffff;
+  --app-sidebar-muted: #99f6e4;
+  --app-sidebar-hover: rgba(255, 255, 255, 0.09);
+  --app-sidebar-group-active-bg: rgba(255, 255, 255, 0.13);
+  --app-sidebar-group-active-text: #ffffff;
+  --app-sidebar-sub-border: rgba(255, 255, 255, 0.16);
+}
+
+[data-app-theme="warm-classic"] {
+  --app-canvas: #f8f6f0;
+  --app-header-bg: #fffdf9;
+  --app-border: #e5dfd3;
+  --app-primary: #15803d;
+  --app-primary-hover: #166534;
+  --app-primary-soft: #f0fdf4;
+  --app-primary-soft-border: #bbf7d0;
+  --app-primary-soft-text: #15803d;
+  --app-primary-ring: rgba(21, 128, 61, 0.25);
+  --app-accent: #9a6715;
+  --app-accent-hover: #7c510d;
+  --app-sidebar-bg: #1b241f;
+  --app-sidebar-border: #2c3831;
+  --app-sidebar-text: #e2e8e4;
+  --app-sidebar-strong: #ffffff;
+  --app-sidebar-muted: #b6c2ba;
+  --app-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --app-sidebar-group-active-bg: rgba(255, 255, 255, 0.12);
+  --app-sidebar-group-active-text: #ffffff;
+  --app-sidebar-sub-border: rgba(255, 255, 255, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: var(--app-canvas);
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

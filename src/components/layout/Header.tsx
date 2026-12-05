@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { ChevronRight, HelpCircle, LogOut, Menu, User } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
+import { useToast } from '../../hooks/useToast';
+import type { AppRouteKey } from '../../types/navigation';
+import { UserGuideModal } from '../ui/UserGuideModal';
+import { ROUTE_BREADCRUMBS } from './navigationConfig';
+
+interface HeaderProps {
+  activeRoute: AppRouteKey;
+  onOpenMobileMenu: () => void;
+  onNavigate: (route: AppRouteKey) => void;
+}
+
+export function Header({ activeRoute, onOpenMobileMenu, onNavigate }: HeaderProps) {
+  const { user, profile, signOut } = useAuth();
+  const { showToast } = useToast();
+  const [signingOut, setSigningOut] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+
+  const crumbs = ROUTE_BREADCRUMBS[activeRoute] ?? ['Dashboard'];
+  const displayName =
+    profile?.full_name ||
+    user?.displayName ||
+    user?.email?.split('@')[0] ||
+    'Guru MI';
+  const displayEmail = profile?.email || user?.email || '';
+
+  const initials = displayName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join('');
+
+  const handleLogout = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+      showToast({
+        variant: 'info',
+        title: 'Sesi berakhir',
+        description: 'Anda berhasil keluar dari SIPENA MI.',
+      });
+    } catch {
+      showToast({
+        variant: 'error',
+        title: 'Gagal keluar',
+        description: 'Silakan coba lagi.',
+      });
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  return (
+    <>
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[var(--app-border)] bg-[var(--app-header-bg)] px-4 sm:px-6 transition-colors duration-200">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label="Buka menu navigasi"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden cursor-pointer"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm min-w-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('dashboard')}
+              className="hidden sm:inline font-semibold text-[var(--app-primary)] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              SIPENA MI
+            </button>
+            {crumbs.map((crumb, idx) => {
+              const isLast = idx === crumbs.length - 1;
+              return (
+                <span key={crumb} className="flex items-center gap-1.5 min-w-0">
+                  <ChevronRight className="hidden sm:inline h-4 w-4 text-slate-300 shrink-0" />
+                  {idx > 0 && <ChevronRight className="sm:hidden h-4 w-4 text-slate-300 shrink-0" />}
+                  <span
+                    className={`truncate ${
+                      isLast ? 'font-semibold text-slate-900' : 'text-slate-500'
+                    }`}
+                  >
+                    {crumb}
+                  </span>
+                </span>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setGuideOpen(true)}
+            title="Panduan Penggunaan SIPENA MI (15 Langkah)"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary-soft-text)] hover:border-[var(--app-primary-soft-border)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <HelpCircle className="h-3.5 w-3.5 text-[var(--app-primary)]" />
+            <span className="hidden sm:inline">Panduan</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('pengaturan')}
+            className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-slate-50 transition-colors cursor-pointer"
+            title="Pengaturan profil & aplikasi"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--app-primary-soft)] text-xs font-bold text-[var(--app-primary-soft-text)] border border-[var(--app-primary-soft-border)]">
+              {initials || <User className="h-4 w-4" />}
+            </div>
+            <div className="hidden md:block min-w-0 max-w-[180px]">
+              <p className="text-sm font-semibold text-slate-900 truncate leading-tight">
+                {displayName}
+              </p>
+              {displayEmail && (
+                <p className="text-xs text-slate-500 truncate">{displayEmail}</p>
+              )}
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={signingOut}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{signingOut ? 'Keluar...' : 'Keluar'}</span>
+          </button>
+        </div>
+      </header>
+
+      <UserGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
+    </>
+  );
+}
