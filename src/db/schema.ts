@@ -839,3 +839,41 @@ export const bkSchedules = pgTable('bk_schedules', {
   createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
 });
+
+export const teacherPerformances = pgTable('teacher_performances', {
+  id: text('id').primaryKey().$defaultFn(newId),
+  userId: text('user_id').notNull(),
+  teacher_id: text('teacher_id'),
+  academic_year_id: text('academic_year_id'),
+  semester: text('semester').notNull().default('Ganjil'),
+  domain_pkb: text('domain_pkb').notNull().default('Pedagogik'),
+  indikator_kinerja: text('indikator_kinerja').notNull(),
+  bukti_fisik: text('bukti_fisik').notNull().default(''),
+  tautan_dokumen: text('tautan_dokumen').notNull().default(''),
+  catatan_refleksi: text('catatan_refleksi').notNull().default(''),
+  skor_penilaian: integer('skor_penilaian').notNull().default(85),
+  status: text('status').notNull().default('Terpenuhi / Baik'),
+  tanggal_unggah: text('tanggal_unggah').notNull(),
+  createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
+});
+
+export const teacherSchedules = pgTable('teacher_schedules', {
+  id: text('id').primaryKey().$defaultFn(newId),
+  userId: text('user_id').notNull(),
+  teacher_id: text('teacher_id'),
+  class_id: text('class_id'),
+  subject_id: text('subject_id'),
+  academic_year_id: text('academic_year_id'),
+  semester: text('semester').notNull().default('Ganjil'),
+  hari: text('hari').notNull().default('Senin'),
+  jam_ke: text('jam_ke').notNull().default('1-2'),
+  waktu_mulai: text('waktu_mulai').notNull().default('07:30'),
+  waktu_selesai: text('waktu_selesai').notNull().default('09:00'),
+  jp_count: integer('jp_count').notNull().default(2),
+  ruangan: text('ruangan').notNull().default('Kelas'),
+  catatan_materi: text('catatan_materi').notNull().default(''),
+  linked_tp_ids: jsonb('linked_tp_ids').$type<string[]>().notNull().default([]),
+  createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { mode: 'date', withTimezone: true }).defaultNow().notNull(),
+});

@@ -14,11 +14,11 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-[var(--app-primary)] text-white hover:bg-[var(--app-primary-hover)] border border-transparent shadow-xs',
   secondary:
-    'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200',
+    'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700',
   outline:
-    'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200',
+    'bg-white dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700',
   ghost:
-    'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent',
+    'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent',
   danger:
     'bg-red-600 text-white hover:bg-red-700 border border-transparent shadow-xs',
   gold:

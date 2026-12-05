@@ -930,11 +930,11 @@ export function CalendarRpePanels({
       {activeTab === 'program-kaldik' && (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           <div className="xl:col-span-8 min-w-0 space-y-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <Calendar className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     Generator Kalender Pendidikan Madrasah
                   </h2>
                 </div>
@@ -1001,27 +1001,27 @@ export function CalendarRpePanels({
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Hari Efektif Ganjil</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Hari Efektif Ganjil</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                     {kaldikTotals.hariGanjil} hr
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Hari Efektif Genap</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Hari Efektif Genap</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                     {kaldikTotals.hariGenap} hr
                   </p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Pekan Efektif Ganjil</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Pekan Efektif Ganjil</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                     {kaldikTotals.pekanGanjil} pkn
                   </p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Pekan Efektif Genap</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Pekan Efektif Genap</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                     {kaldikTotals.pekanGenap} pkn
                   </p>
                 </div>
@@ -1030,7 +1030,7 @@ export function CalendarRpePanels({
               {/* Monthly Breakdown Table */}
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Rekapitulasi Hari &amp; Pekan Efektif Bulanan ({kaldikMonthly.length} bulan)
                   </h3>
                   <Button
@@ -1062,13 +1062,13 @@ export function CalendarRpePanels({
                 </div>
 
                 {kaldikMonthly.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Klik &ldquo;Susun Kaldik dengan AI&rdquo; atau tambahkan baris bulan untuk menyusun Kalender Pendidikan.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                     <table className="w-full text-xs">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="p-2 text-left w-24">Semester</th>
                           <th className="p-2 text-left w-28">Bulan</th>
@@ -1084,7 +1084,7 @@ export function CalendarRpePanels({
                           <th className="p-2 w-8"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {kaldikMonthly.map((row, idx) => (
                           <tr key={idx} className="align-top">
                             <td className="p-1.5">
@@ -1097,7 +1097,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs bg-white"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs bg-white dark:bg-slate-900"
                               >
                                 <option value="Ganjil">Ganjil</option>
                                 <option value="Genap">Genap</option>
@@ -1112,7 +1112,7 @@ export function CalendarRpePanels({
                                     prev.map((r, i) => (i === idx ? { ...r, bulan: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1124,7 +1124,7 @@ export function CalendarRpePanels({
                                     prev.map((r, i) => (i === idx ? { ...r, tahun: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1145,7 +1145,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1166,7 +1166,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1187,10 +1187,10 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs tabular-nums"
                               />
                             </td>
-                            <td className="p-2 text-center font-semibold text-[#0f764a] tabular-nums">
+                            <td className="p-2 text-center font-semibold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                               {row.hari_efektif}
                             </td>
                             <td className="p-1.5">
@@ -1211,7 +1211,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1232,10 +1232,10 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-1.5 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-1.5 py-1.5 text-xs tabular-nums"
                               />
                             </td>
-                            <td className="p-2 text-center font-semibold text-[#0f764a] tabular-nums">
+                            <td className="p-2 text-center font-semibold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                               {row.pekan_efektif}
                             </td>
                             <td className="p-1.5">
@@ -1249,7 +1249,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-1.5">
@@ -1258,7 +1258,7 @@ export function CalendarRpePanels({
                                 onClick={() =>
                                   setKaldikMonthly((prev) => prev.filter((_, i) => i !== idx))
                                 }
-                                className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1275,7 +1275,7 @@ export function CalendarRpePanels({
               {kaldikMonthly.length > 0 && (
                 <div className="space-y-2.5 pt-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-slate-800">
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                       Agenda Penting &amp; Hari Libur Madrasah ({kaldikAgenda.length} agenda)
                     </h3>
                     <Button
@@ -1300,9 +1300,9 @@ export function CalendarRpePanels({
                   </div>
 
                   {kaldikAgenda.length > 0 && (
-                    <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                    <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                       <table className="w-full text-xs">
-                        <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                           <tr>
                             <th className="p-2.5 text-left w-36">Tanggal / Rentang</th>
                             <th className="p-2.5 text-left w-24">Semester</th>
@@ -1311,7 +1311,7 @@ export function CalendarRpePanels({
                             <th className="p-2.5 w-10"></th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {kaldikAgenda.map((item, idx) => (
                             <tr key={idx}>
                               <td className="p-2">
@@ -1324,7 +1324,7 @@ export function CalendarRpePanels({
                                       prev.map((a, i) => (i === idx ? { ...a, tanggal: e.target.value } : a))
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -1337,7 +1337,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                                 >
                                   <option value="Ganjil">Ganjil</option>
                                   <option value="Genap">Genap</option>
@@ -1355,7 +1355,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                                 >
                                   <option value="Kegiatan Madrasah">Kegiatan Madrasah</option>
                                   <option value="Asesmen">Asesmen</option>
@@ -1374,7 +1374,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -1383,7 +1383,7 @@ export function CalendarRpePanels({
                                   onClick={() =>
                                     setKaldikAgenda((prev) => prev.filter((_, i) => i !== idx))
                                   }
-                                  className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -1441,8 +1441,8 @@ export function CalendarRpePanels({
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Kalender Pendidikan Tersimpan ({kaldikList.length})
             </h2>
             <div className="relative">
@@ -1452,7 +1452,7 @@ export function CalendarRpePanels({
                 value={searchTerm}
                 onChange={(e) => onSearchTermChange(e.target.value)}
                 placeholder="Cari Kalender Pendidikan..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1465,7 +1465,7 @@ export function CalendarRpePanels({
                 description="Susun Kalender Pendidikan madrasah lalu simpan ke arsip."
               />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {filteredKaldik.map((k) => (
                   <li
                     key={k.id}
@@ -1478,12 +1478,12 @@ export function CalendarRpePanels({
                     >
                       <p
                         className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                          editingKaldikId === k.id ? 'text-[#0f764a]' : 'text-slate-900'
+                          editingKaldikId === k.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                         }`}
                       >
                         {k.judul}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                         {k.semester_cakupan} ·{' '}
                         {k.total_hari_efektif_ganjil + k.total_hari_efektif_genap} hari ·{' '}
                         {k.total_pekan_efektif_ganjil + k.total_pekan_efektif_genap} pekan · {k.status}
@@ -1501,7 +1501,7 @@ export function CalendarRpePanels({
                           judul: k.judul,
                         })
                       }
-                      className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                      className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1524,11 +1524,11 @@ export function CalendarRpePanels({
               onAcknowledgeSync={() => handleSaveRPE(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CalendarClock className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <CalendarClock className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     Generator Rincian Pekan Efektif (RPE)
                   </h2>
                 </div>
@@ -1668,33 +1668,33 @@ export function CalendarRpePanels({
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Total Pekan</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total Pekan</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                     {rpeMetrics.totalPekan}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Tidak Efektif</p>
-                  <p className="text-lg font-bold text-amber-700 tabular-nums">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tidak Efektif</p>
+                  <p className="text-lg font-bold text-amber-700 dark:text-amber-400 tabular-nums">
                     {rpeMetrics.pekanTidakEfektif}
                   </p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Pekan Efektif</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Pekan Efektif</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                     {rpeMetrics.pekanEfektif} pkn
                   </p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Total JP Efektif</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Total JP Efektif</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                     {rpeMetrics.totalJamEfektif} JP
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">JP Inti Materi</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">JP Inti Materi</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                     {rpeMetrics.jamPembelajaranEfektif} JP
                   </p>
                 </div>
@@ -1703,7 +1703,7 @@ export function CalendarRpePanels({
               {/* 1. Monthly Weeks Table */}
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     1. Distribusi Jumlah Pekan per Bulan ({rpeMonthly.length} bulan)
                   </h3>
                   <Button
@@ -1730,13 +1730,13 @@ export function CalendarRpePanels({
                 </div>
 
                 {rpeMonthly.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih Kalender Pendidikan atau klik &ldquo;Susun RPE dengan AI&rdquo; untuk menghitung pekan efektif.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                     <table className="w-full text-xs">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="p-2.5 text-left w-24">Semester</th>
                           <th className="p-2.5 text-left w-32">Bulan</th>
@@ -1747,7 +1747,7 @@ export function CalendarRpePanels({
                           <th className="p-2.5 w-10"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {rpeMonthly.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-2">
@@ -1760,7 +1760,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                               >
                                 <option value="Ganjil">Ganjil</option>
                                 <option value="Genap">Genap</option>
@@ -1775,7 +1775,7 @@ export function CalendarRpePanels({
                                     prev.map((r, i) => (i === idx ? { ...r, bulan: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1796,7 +1796,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-2">
@@ -1817,10 +1817,10 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                               />
                             </td>
-                            <td className="p-2 text-center font-semibold text-[#0f764a] tabular-nums">
+                            <td className="p-2 text-center font-semibold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                               {row.pekan_efektif}
                             </td>
                             <td className="p-2">
@@ -1834,7 +1834,7 @@ export function CalendarRpePanels({
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1843,7 +1843,7 @@ export function CalendarRpePanels({
                                 onClick={() =>
                                   setRpeMonthly((prev) => prev.filter((_, i) => i !== idx))
                                 }
-                                className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1861,10 +1861,10 @@ export function CalendarRpePanels({
                 <div className="space-y-2.5 pt-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-semibold text-slate-800">
+                      <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                         2. Rincian Pekan Tidak Efektif
                       </h3>
-                      <span className="text-xs text-slate-500 tabular-nums">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         Total terinci: {rpeMetrics.nonEffectiveSum} / {rpeMetrics.pekanTidakEfektif} pekan
                       </span>
                     </div>
@@ -1890,9 +1890,9 @@ export function CalendarRpePanels({
                   </div>
 
                   {rpeNonEffective.length > 0 && (
-                    <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                    <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                       <table className="w-full text-xs">
-                        <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                           <tr>
                             <th className="p-2.5 text-left w-24">Semester</th>
                             <th className="p-2.5 text-left w-32">Bulan</th>
@@ -1901,7 +1901,7 @@ export function CalendarRpePanels({
                             <th className="p-2.5 w-10"></th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {rpeNonEffective.map((row, idx) => (
                             <tr key={idx}>
                               <td className="p-2">
@@ -1914,7 +1914,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                                 >
                                   <option value="Ganjil">Ganjil</option>
                                   <option value="Genap">Genap</option>
@@ -1929,7 +1929,7 @@ export function CalendarRpePanels({
                                       prev.map((r, i) => (i === idx ? { ...r, bulan: e.target.value } : r))
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -1941,7 +1941,7 @@ export function CalendarRpePanels({
                                       prev.map((r, i) => (i === idx ? { ...r, kegiatan: e.target.value } : r))
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -1959,7 +1959,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                                 />
                               </td>
                               <td className="p-2">
@@ -1968,7 +1968,7 @@ export function CalendarRpePanels({
                                   onClick={() =>
                                     setRpeNonEffective((prev) => prev.filter((_, i) => i !== idx))
                                   }
-                                  className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -1987,10 +1987,10 @@ export function CalendarRpePanels({
                 <div className="space-y-2.5 pt-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-semibold text-slate-800">
+                      <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                         3. Distribusi Materi ke Pekan &amp; JP
                       </h3>
-                      <span className="text-xs font-medium text-[#0f764a] tabular-nums">
+                      <span className="text-xs font-medium text-[#0f764a] dark:text-emerald-400 tabular-nums">
                         Terbagi: {rpeMetrics.distributedJpSum} / {rpeMetrics.jamPembelajaranEfektif} JP Inti
                       </span>
                     </div>
@@ -2018,9 +2018,9 @@ export function CalendarRpePanels({
                   </div>
 
                   {rpeDistribution.length > 0 && (
-                    <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                    <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                       <table className="w-full text-xs">
-                        <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                           <tr>
                             <th className="p-2.5 text-left w-24">Semester</th>
                             <th className="p-2.5 text-left">Materi Pokok / Bab</th>
@@ -2030,7 +2030,7 @@ export function CalendarRpePanels({
                             <th className="p-2.5 w-10"></th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                           {rpeDistribution.map((row, idx) => (
                             <tr key={idx}>
                               <td className="p-2">
@@ -2043,7 +2043,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                                 >
                                   <option value="Ganjil">Ganjil</option>
                                   <option value="Genap">Genap</option>
@@ -2060,7 +2060,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -2083,7 +2083,7 @@ export function CalendarRpePanels({
                                       )
                                     );
                                   }}
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                                 />
                               </td>
                               <td className="p-2">
@@ -2101,7 +2101,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                                 />
                               </td>
                               <td className="p-2">
@@ -2115,7 +2115,7 @@ export function CalendarRpePanels({
                                       )
                                     )
                                   }
-                                  className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                  className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                                 />
                               </td>
                               <td className="p-2">
@@ -2124,7 +2124,7 @@ export function CalendarRpePanels({
                                   onClick={() =>
                                     setRpeDistribution((prev) => prev.filter((_, i) => i !== idx))
                                   }
-                                  className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -2178,8 +2178,8 @@ export function CalendarRpePanels({
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               RPE Tersimpan ({rpeList.length})
             </h2>
             <div className="relative">
@@ -2189,7 +2189,7 @@ export function CalendarRpePanels({
                 value={searchTerm}
                 onChange={(e) => onSearchTermChange(e.target.value)}
                 placeholder="Cari RPE..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -2202,7 +2202,7 @@ export function CalendarRpePanels({
                 description="Susun Rincian Pekan Efektif lalu simpan ke arsip."
               />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {filteredRpe.map((r) => {
                   const parentKaldik = r.kaldik_id
                     ? kaldikList.find((k) => k.id === r.kaldik_id)
@@ -2224,20 +2224,20 @@ export function CalendarRpePanels({
                       >
                         <p
                           className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                            editingRpeId === r.id ? 'text-[#0f764a]' : 'text-slate-900'
+                            editingRpeId === r.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                           }`}
                         >
                           {r.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                           {r.semester} · {r.pekan_efektif} pkn · {r.total_jam_efektif} JP · {r.status}
                         </p>
                         <p
                           className={`text-[11px] mt-0.5 ${
                             parentChanged
-                              ? 'font-semibold text-amber-700'
+                              ? 'font-semibold text-amber-700 dark:text-amber-400'
                               : parentKaldik
-                              ? 'text-[#0f764a]'
+                              ? 'text-[#0f764a] dark:text-emerald-400'
                               : 'text-slate-400'
                           }`}
                         >
@@ -2256,7 +2256,7 @@ export function CalendarRpePanels({
                         onClick={() =>
                           setDeleteTarget({ kind: 'RPE', id: r.id, judul: r.judul })
                         }
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

@@ -63,6 +63,8 @@ const QUICK_MODULE_ACCESS: Array<{
   { route: 'bahan-ajar', label: 'Bahan Ajar', subtitle: 'Materi & ringkasan', icon: FileText, category: 'pembelajaran' },
   { route: 'absensi-siswa', label: 'Absensi Siswa', subtitle: 'Presensi harian & rekap', icon: UserCheck, category: 'penilaian' },
   { route: 'bimbingan-konseling', label: 'Bimbingan & Konseling (BK)', subtitle: 'Konseling, poin & panggilan ortu', icon: HeartHandshake, category: 'penilaian' },
+  { route: 'pkb-kinerja', label: 'Bukti Kinerja & PKB Guru', subtitle: 'Portofolio kinerja & PKB', icon: Award, category: 'penilaian' },
+  { route: 'jadwal-mengajar', label: 'Jadwal Mengajar & Sinkron TP', subtitle: 'Jadwal guru & sinkron TP', icon: CalendarDays, category: 'pembelajaran' },
   { route: 'administrasi-guru', label: 'Administrasi Guru', subtitle: 'Jurnal & daftar hadir', icon: FileSpreadsheet, category: 'penilaian' },
   { route: 'laporan-hasil-belajar', label: 'Nilai Asesmen Formatif', subtitle: 'Formatif per TP', icon: Award, category: 'penilaian' },
   { route: 'input-nilai-rapot', label: 'Input Nilai & Rapor Siswa', subtitle: 'Nilai, leger & rapor', icon: BookOpenCheck, category: 'penilaian' },
@@ -102,10 +104,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-36 rounded-2xl border border-slate-200 bg-white p-6 animate-pulse" />
+        <div className="h-36 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 animate-pulse" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-28 rounded-xl border border-slate-200 bg-white p-5 animate-pulse" />
+            <div key={i} className="h-28 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 animate-pulse" />
           ))}
         </div>
         <LoadingState rows={4} />
@@ -151,10 +153,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   return (
     <div className="space-y-6 min-w-0">
       {stats.partialWarnings && stats.partialWarnings.length > 0 && (
-        <section className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="min-w-0 text-xs text-amber-900 space-y-0.5">
+        <section className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="min-w-0 text-xs text-amber-900 dark:text-amber-200 space-y-0.5">
             <p className="font-semibold">Sebagian ringkasan data belum dapat dimuat:</p>
-            <p className="text-amber-800 break-words">{stats.partialWarnings.join(' · ')}</p>
+            <p className="text-amber-800 dark:text-amber-300 break-words">{stats.partialWarnings.join(' · ')}</p>
           </div>
           <Button size="sm" variant="outline" onClick={loadDashboard}>
             Muat Ulang
@@ -234,18 +236,18 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               key={card.label}
               type="button"
               onClick={() => onNavigate(card.route)}
-              className="group rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-[#0f764a]/50 hover:shadow-md cursor-pointer"
+              className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-left transition-all hover:border-[#0f764a]/50 hover:shadow-md cursor-pointer"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-slate-600">{card.label}</span>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#0f764a] transition-transform group-hover:scale-105">
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">{card.label}</span>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400 transition-transform group-hover:scale-105">
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
-              <div className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              <div className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                 {card.value}
               </div>
-              <p className="mt-1 text-xs text-slate-500">{card.hint}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{card.hint}</p>
             </button>
           );
         })}
@@ -257,13 +259,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         !stats.activeAcademicYear ||
         stats.totalClasses === 0 ||
         stats.totalSubjects === 0) && (
-        <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 shadow-xs">
+        <section className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/40 p-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="min-w-0 space-y-1">
-              <h2 className="text-sm font-bold text-amber-900">
+              <h2 className="text-sm font-bold text-amber-900 dark:text-amber-200">
                 Lengkapi Data Induk Madrasah Ibtidaiyah
               </h2>
-              <p className="text-xs leading-relaxed text-amber-800">
+              <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-300">
                 Untuk kelancaran penyusunan perangkat ajar, lengkapi Data Madrasah, Data Guru, Tahun Pelajaran aktif, Data Kelas, dan Mata Pelajaran Anda.
               </p>
             </div>
@@ -296,16 +298,16 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       {/* Recent Documents & Recent Activity */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Dokumen Terbaru */}
-        <div className="lg:col-span-7 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/50 px-5 py-4">
+        <div className="lg:col-span-7 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/45 px-5 py-4">
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-slate-900">Dokumen Terbaru</h2>
-              <p className="text-xs text-slate-500">Perangkat ajar yang terakhir Anda kelola</p>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Dokumen Terbaru</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Perangkat ajar yang terakhir Anda kelola</p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('arsip-dokumen')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f764a] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Lihat Semua</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -329,7 +331,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 }
               />
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                 {stats.recentDocuments.map((doc) => (
                   <li
                     key={doc.id}
@@ -339,12 +341,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('arsip-dokumen')}
-                        className="w-full max-w-full text-sm font-semibold text-slate-900 hover:text-[#0f764a] text-left break-words [overflow-wrap:anywhere] line-clamp-2 cursor-pointer"
+                        className="w-full max-w-full text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#0f764a] dark:hover:text-emerald-400 text-left break-words [overflow-wrap:anywhere] line-clamp-2 cursor-pointer"
                       >
                         {dedupeClassText(doc.judul)}
                       </button>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
-                        <span className="font-medium text-slate-700">{doc.jenis_dokumen}</span>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-medium text-slate-700 dark:text-slate-300">{doc.jenis_dokumen}</span>
                         {doc.subject?.nama_mapel && (
                           <>
                             <span aria-hidden="true">·</span>
@@ -374,24 +376,24 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         </div>
 
         {/* Aktivitas Terakhir */}
-        <div className="lg:col-span-5 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-          <div className="border-b border-slate-200 bg-slate-50/50 px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-900">Aktivitas Terakhir</h2>
-            <p className="text-xs text-slate-500">Riwayat pembaruan data induk & arsip</p>
+        <div className="lg:col-span-5 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+          <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/45 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Aktivitas Terakhir</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Riwayat pembaruan data induk & arsip</p>
           </div>
           <div className="p-5">
             {stats.recentActivities.length === 0 ? (
-              <p className="py-8 text-center text-sm text-slate-500">
+              <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
                 Belum ada aktivitas tercatat di database Anda.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                 {stats.recentActivities.map((act) => (
                   <li key={act.id} className="py-3 first:pt-0 last:pb-0 min-w-0">
                     <div className="flex items-start justify-between gap-3 min-w-0">
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-slate-900 break-words [overflow-wrap:anywhere] line-clamp-2">{act.title}</p>
-                        <p className="mt-0.5 text-xs text-slate-500 break-words">
+                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 break-words [overflow-wrap:anywhere] line-clamp-2">{act.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 break-words">
                           {act.action} · {act.category}
                         </p>
                       </div>
@@ -408,10 +410,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       </section>
 
       {/* Akses Cepat ke Setiap Modul */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs">
         <div className="mb-5">
-          <h2 className="text-base font-semibold text-slate-900">Akses Cepat Modul Utama</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Akses Cepat Modul Utama</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Navigasi instan ke seluruh modul administrasi guru dan perangkat ajar Madrasah Ibtidaiyah
           </p>
         </div>
@@ -423,14 +425,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 key={item.route}
                 type="button"
                 onClick={() => onNavigate(item.route)}
-                className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 text-left transition-all hover:border-[#0f764a]/60 hover:bg-emerald-50/20 hover:shadow-xs cursor-pointer"
+                className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-left transition-all hover:border-[#0f764a]/60 hover:bg-emerald-50/20 dark:hover:bg-emerald-950/30 hover:shadow-xs cursor-pointer"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0f764a] transition-colors group-hover:bg-[#0f764a] group-hover:text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-[#0f764a] dark:text-emerald-400 transition-colors group-hover:bg-[#0f764a] group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900 truncate">{item.label}</p>
-                  <p className="text-xs text-slate-500 truncate mt-0.5">{item.subtitle}</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{item.label}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{item.subtitle}</p>
                 </div>
               </button>
             );

@@ -111,8 +111,8 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
     >
       <div className="space-y-4">
         <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 flex items-start gap-3 text-xs text-emerald-950">
-            <BookOpen className="h-4 w-4 text-[#0f764a] shrink-0 mt-0.5" />
+          <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/40 p-3.5 flex items-start gap-3 text-xs text-emerald-950 dark:text-emerald-100">
+            <BookOpen className="h-4 w-4 text-[#0f764a] dark:text-emerald-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               Ikuti 15 langkah berikut secara berurutan saat pertama kali menggunakan SIPENA MI agar kop
               surat, tanda tangan Kepala Madrasah, mata pelajaran, dan seluruh perangkat ajar Anda
@@ -124,25 +124,25 @@ export function UserGuideModal({ open, onClose }: UserGuideModalProps) {
             {GUIDE_STEPS.map((item) => (
               <li
                 key={item.step}
-                className="rounded-xl border border-slate-200 bg-white p-3.5 flex items-start gap-3"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 p-3.5 flex items-start gap-3"
               >
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0f764a] text-xs font-bold text-white mt-0.5">
                   {item.step}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                     <span>{item.title}</span>
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#a87b1b] shrink-0" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#a87b1b] dark:text-amber-400 shrink-0" />
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.detail}</p>
                 </div>
               </li>
             ))}
           </ol>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-          <span className="text-xs text-slate-500">
+        <div className="flex items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Satu Aplikasi, Semua Perangkat Ajar — Madrasah Ibtidaiyah Kelas 1–6
           </span>
           <Button type="button" onClick={onClose}>

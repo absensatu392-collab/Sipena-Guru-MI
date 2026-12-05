@@ -87,13 +87,13 @@ const GENDER_OPTIONS: Array<{ value: StudentGender; label: string }> = [
 function statusTextClass(status: StudentStatus): string {
   switch (status) {
     case 'Aktif':
-      return 'text-[#0f764a] font-semibold';
+      return 'text-[#0f764a] dark:text-emerald-400 font-semibold';
     case 'Lulus':
-      return 'text-sky-700 font-semibold';
+      return 'text-sky-700 dark:text-sky-400 font-semibold';
     case 'Pindah':
-      return 'text-[#a87b1b] font-semibold';
+      return 'text-[#a87b1b] dark:text-amber-400 font-semibold';
     case 'Nonaktif':
-      return 'text-slate-500 font-medium';
+      return 'text-slate-500 dark:text-slate-400 font-medium';
   }
 }
 
@@ -451,8 +451,8 @@ export function StudentsPage() {
     <div className="space-y-6 min-w-0">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Daftar Siswa</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Daftar Siswa</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola data peserta didik Madrasah Ibtidaiyah, pemetaan rombongan belajar, NIS/NISN, dan kontak orang tua.
           </p>
         </div>
@@ -468,7 +468,7 @@ export function StudentsPage() {
             variant="outline"
             size="sm"
             onClick={handleExportExcel}
-            icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a]" />}
+            icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
           >
             {filtered.length > 0 ? 'Ekspor Excel' : 'Template Excel'}
           </Button>
@@ -489,34 +489,34 @@ export function StudentsPage() {
 
       {/* Summary Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <span className="text-xs font-medium text-slate-500">Total Ditampilkan</span>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Ditampilkan</span>
+          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {summary.total}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <span className="text-xs font-medium text-slate-500">Siswa Aktif</span>
-          <div className="mt-1.5 text-2xl font-bold text-[#0f764a] tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Siswa Aktif</span>
+          <div className="mt-1.5 text-2xl font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
             {summary.aktif}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <span className="text-xs font-medium text-slate-500">Laki-laki (L)</span>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Laki-laki (L)</span>
+          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {summary.laki}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <span className="text-xs font-medium text-slate-500">Perempuan (P)</span>
-          <div className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Perempuan (P)</span>
+          <div className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {summary.perempuan}
           </div>
         </div>
       </section>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row gap-3 flex-1 min-w-0">
           <div className="relative flex-1 min-w-0 max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -525,7 +525,7 @@ export function StudentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama siswa, NIS, NISN, atau wali murid..."
-              className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
           </div>
           <div className="w-full sm:w-52">
@@ -553,7 +553,7 @@ export function StudentsPage() {
             />
           </div>
         </div>
-        <div className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+        <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">
           Menampilkan {filtered.length} dari {items.length} siswa
         </div>
       </div>
@@ -595,9 +595,9 @@ export function StudentsPage() {
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3 w-12">No</th>
                 <th className="px-4 py-3 min-w-[200px]">Nama Siswa</th>
@@ -609,42 +609,42 @@ export function StudentsPage() {
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((student, idx) => (
-                <tr key={student.id} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 text-xs text-slate-500 tabular-nums">
+                <tr key={student.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                  <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     {idx + 1}
                   </td>
                   <td className="px-4 py-3 min-w-0">
-                    <div className="font-semibold text-slate-900 break-words">
+                    <div className="font-semibold text-slate-900 dark:text-slate-100 break-words">
                       {student.nama_lengkap}
                     </div>
                     {(student.tempat_lahir || student.tanggal_lahir) && (
-                      <div className="mt-0.5 text-xs text-slate-500">
+                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         {[student.tempat_lahir, student.tanggal_lahir]
                           .filter(Boolean)
                           .join(', ')}
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-700 tabular-nums whitespace-nowrap">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
                     <div>{student.nis || '—'}</div>
                     {student.nisn && (
-                      <div className="text-[11px] text-slate-500">NISN: {student.nisn}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">NISN: {student.nisn}</div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-center font-semibold text-slate-700">
+                  <td className="px-4 py-3 text-center font-semibold text-slate-700 dark:text-slate-300">
                     {student.jenis_kelamin}
                   </td>
-                  <td className="px-4 py-3 text-slate-700 whitespace-nowrap">
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">
                     {student.school_class
                       ? formatClassLabel(student.school_class, 'dot')
                       : 'Belum ditetapkan'}
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-700">
+                  <td className="px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
                     <div>{student.nama_orang_tua || '—'}</div>
                     {student.telepon_orang_tua && (
-                      <div className="text-slate-500 tabular-nums">
+                      <div className="text-slate-500 dark:text-slate-400 tabular-nums">
                         {student.telepon_orang_tua}
                       </div>
                     )}
@@ -668,7 +668,7 @@ export function StudentsPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setDeleteTarget(student)}
-                        className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                         icon={<Trash2 className="h-3.5 w-3.5" />}
                       >
                         Hapus
@@ -814,7 +814,7 @@ export function StudentsPage() {
             error={fieldErrors.catatan}
           />
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>

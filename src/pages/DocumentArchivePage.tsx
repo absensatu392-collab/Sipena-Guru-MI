@@ -502,8 +502,8 @@ export function DocumentArchivePage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Arsip Dokumen</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Arsip Dokumen</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola folder perangkat ajar, edit isi di Editor Dokumen, pantau riwayat versi, dan ekspor ke Word (.docx) atau PDF.
           </p>
         </div>
@@ -513,7 +513,7 @@ export function DocumentArchivePage({
       </div>
 
       {/* Filter, Search, Sort & Grouping Controls */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-4">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-4">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -522,7 +522,7 @@ export function DocumentArchivePage({
               value={filters.search ?? ''}
               onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
               placeholder="Cari judul, folder, mapel, atau tag..."
-              className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
           </div>
 
@@ -616,8 +616,8 @@ export function DocumentArchivePage({
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-100 pt-3">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 max-w-full">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-3">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1 max-w-full">
             {(
               [
                 { id: 'none', label: 'Semua Daftar' },
@@ -633,8 +633,8 @@ export function DocumentArchivePage({
                 onClick={() => setGroupMode(tab.id)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   groupMode === tab.id
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {tab.label}
@@ -642,13 +642,13 @@ export function DocumentArchivePage({
             ))}
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span className="tabular-nums">{documents.length} dokumen ditemukan</span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="font-semibold text-[#0f764a] hover:underline cursor-pointer"
+                className="font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -687,15 +687,15 @@ export function DocumentArchivePage({
           {groupedDocuments.map((group) => (
             <div
               key={group.groupTitle || 'all'}
-              className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+              className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
             >
               {group.groupTitle && (
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
-                  <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 break-words">
-                    <FolderOpen className="h-4 w-4 shrink-0 text-[#0f764a]" />
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-4 py-3">
+                  <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100 break-words">
+                    <FolderOpen className="h-4 w-4 shrink-0 text-[#0f764a] dark:text-emerald-400" />
                     <span className="break-words">{group.groupTitle}</span>
                   </span>
-                  <span className="text-xs text-slate-500 tabular-nums shrink-0">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
                     {group.rows.length} dokumen
                   </span>
                 </div>
@@ -703,7 +703,7 @@ export function DocumentArchivePage({
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-600">
+                  <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3">Judul &amp; Folder</th>
                       <th className="px-4 py-3">Mapel &amp; Kelas</th>
@@ -713,11 +713,11 @@ export function DocumentArchivePage({
                       <th className="px-4 py-3 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {group.rows.map((doc) => (
-                      <tr key={doc.id} className="hover:bg-slate-50/70">
+                      <tr key={doc.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
                         <td className="px-4 py-3 max-w-xs sm:max-w-sm">
-                          <div className="font-semibold text-slate-900 flex items-start gap-1.5 min-w-0">
+                          <div className="font-semibold text-slate-900 dark:text-slate-100 flex items-start gap-1.5 min-w-0">
                             <span className="break-words">{dedupeClassText(doc.judul)}</span>
                             {doc.file_url && (
                               <Paperclip
@@ -726,22 +726,22 @@ export function DocumentArchivePage({
                               />
                             )}
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                          <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5">
                             <span>
                               {doc.jenis_dokumen} · v{doc.version_number}
                             </span>
                             {doc.folder_name && (
-                              <span className="text-[#0f764a] font-medium">
+                              <span className="text-[#0f764a] dark:text-emerald-400 font-medium">
                                 · Folder: {doc.folder_name}
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-xs text-slate-700">
-                          <div className="font-medium text-slate-800">
+                        <td className="px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                          <div className="font-medium text-slate-800 dark:text-slate-100">
                             {doc.subject?.nama_mapel || '—'}
                           </div>
-                          <div className="text-slate-500">
+                          <div className="text-slate-500 dark:text-slate-400">
                             {doc.school_class
                               ? `${formatClassLabel(doc.school_class, 'paren')} · Fase ${doc.school_class.fase}`
                               : doc.fase
@@ -749,7 +749,7 @@ export function DocumentArchivePage({
                               : '—'}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-xs text-slate-600 tabular-nums">
+                        <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                           <div>{doc.academic_year?.tahun_pelajaran || '—'}</div>
                           <div className="text-slate-400">
                             {doc.semester ? `Semester ${doc.semester}` : '—'}
@@ -759,16 +759,16 @@ export function DocumentArchivePage({
                           <span
                             className={
                               doc.status === 'Final' || doc.status === 'Disetujui guru'
-                                ? 'text-[#0f764a]'
+                                ? 'text-[#0f764a] dark:text-emerald-400'
                                 : doc.status === 'Arsip'
-                                ? 'text-slate-500'
-                                : 'text-[#a87b1b]'
+                                ? 'text-slate-500 dark:text-slate-400'
+                                : 'text-[#a87b1b] dark:text-amber-400'
                             }
                           >
                             {doc.status}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-xs text-slate-500 tabular-nums whitespace-nowrap">
+                        <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
                           {formatDateTimeId(doc.updatedAt)}
                         </td>
                         <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -778,7 +778,7 @@ export function DocumentArchivePage({
                               variant="outline"
                               onClick={() => setEditorDoc(doc)}
                               title="Buka di Editor Dokumen Profesional"
-                              icon={<FilePenLine className="h-3.5 w-3.5 text-[#0f764a]" />}
+                              icon={<FilePenLine className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                             >
                               Editor
                             </Button>
@@ -787,7 +787,7 @@ export function DocumentArchivePage({
                               variant="ghost"
                               onClick={() => setExportDoc(doc)}
                               title="Pratinjau & Unduh Word (.docx) / PDF"
-                              icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a]" />}
+                              icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                             >
                               Ekspor
                             </Button>
@@ -831,7 +831,7 @@ export function DocumentArchivePage({
                               size="sm"
                               variant="ghost"
                               onClick={() => setDeleteTarget(doc)}
-                              className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                              className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                               title="Hapus dokumen"
                               icon={<Trash2 className="h-3.5 w-3.5" />}
                             >
@@ -1025,7 +1025,7 @@ export function DocumentArchivePage({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>
@@ -1046,12 +1046,12 @@ export function DocumentArchivePage({
         {previewDoc && (
           <div className="space-y-5 text-sm">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#0f764a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">{dedupeClassText(previewDoc.judul)}</h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{dedupeClassText(previewDoc.judul)}</h3>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   {previewDoc.jenis_dokumen} · Status: <strong>{previewDoc.status}</strong> · Versi{' '}
                   {previewDoc.version_number}
                   {previewDoc.folder_name ? ` · Folder: ${previewDoc.folder_name}` : ''}
@@ -1059,17 +1059,17 @@ export function DocumentArchivePage({
               </div>
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-4 text-xs">
               <div>
                 <dt className="text-slate-400">Tahun Pelajaran &amp; Semester</dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
                   {previewDoc.academic_year?.tahun_pelajaran || '—'}{' '}
                   {previewDoc.semester ? `· Semester ${previewDoc.semester}` : ''}
                 </dd>
               </div>
               <div>
                 <dt className="text-slate-400">Kelas &amp; Fase</dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
                   {previewDoc.school_class
                     ? `${formatClassLabel(previewDoc.school_class, 'paren')} · Fase ${previewDoc.school_class.fase}`
                     : previewDoc.fase
@@ -1079,61 +1079,61 @@ export function DocumentArchivePage({
               </div>
               <div>
                 <dt className="text-slate-400">Mata Pelajaran</dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
                   {previewDoc.subject?.nama_mapel || '—'}
                 </dd>
               </div>
               <div>
                 <dt className="text-slate-400">Guru Penyusun</dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100">
                   {previewDoc.teacher?.nama_lengkap || '—'}
                 </dd>
               </div>
               <div>
                 <dt className="text-slate-400">Blok Isi Tersimpan</dt>
-                <dd className="mt-0.5 font-medium text-slate-800 tabular-nums">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100 tabular-nums">
                   {previewDoc.content_blocks?.length || 0} bagian terstruktur
                 </dd>
               </div>
               <div>
                 <dt className="text-slate-400">Terakhir Diperbarui</dt>
-                <dd className="mt-0.5 font-medium text-slate-800 tabular-nums">
+                <dd className="mt-0.5 font-medium text-slate-800 dark:text-slate-100 tabular-nums">
                   {formatDateTimeId(previewDoc.updatedAt)}
                 </dd>
               </div>
             </dl>
 
             <div>
-              <h4 className="text-xs font-semibold text-slate-500">Ringkasan</h4>
-              <p className="mt-1 text-sm leading-relaxed text-slate-700">
+              <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">Ringkasan</h4>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 {previewDoc.ringkasan || 'Tidak ada ringkasan tercatat.'}
               </p>
             </div>
 
             {previewDoc.tags && previewDoc.tags.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold text-slate-500">Kata Kunci</h4>
-                <p className="mt-1 text-xs text-slate-700">{previewDoc.tags.join(' · ')}</p>
+                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">Kata Kunci</h4>
+                <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">{previewDoc.tags.join(' · ')}</p>
               </div>
             )}
 
             {previewDoc.file_url && isSafeUrl(previewDoc.file_url) && (
-              <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3">
-                <span className="text-xs font-medium text-[#0c5e3b]">
+              <div className="flex items-center justify-between rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 px-4 py-3">
+                <span className="text-xs font-medium text-[#0c5e3b] dark:text-emerald-300">
                   Tautan berkas dokumen tersedia
                 </span>
                 <a
                   href={previewDoc.file_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-[#0f764a] underline underline-offset-2"
+                  className="text-xs font-semibold text-[#0f764a] dark:text-emerald-400 underline underline-offset-2"
                 >
                   Buka Berkas
                 </a>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800 pt-4">
               <Button
                 variant="outline"
                 onClick={() => {
@@ -1141,7 +1141,7 @@ export function DocumentArchivePage({
                   setPreviewDoc(null);
                   setExportDoc(target);
                 }}
-                icon={<FileDown className="h-4 w-4 text-[#0f764a]" />}
+                icon={<FileDown className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />}
               >
                 Ekspor DOCX / PDF
               </Button>
@@ -1181,20 +1181,20 @@ export function DocumentArchivePage({
             {versions.map((ver) => (
               <div
                 key={ver.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3.5 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-[#0f764a] tabular-nums">
+                    <span className="font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                       Versi v{ver.version_number}
                     </span>
                     <span className="text-slate-400">·</span>
-                    <span className="text-slate-500 tabular-nums">
+                    <span className="text-slate-500 dark:text-slate-400 tabular-nums">
                       {formatDateTimeId(ver.createdAt)}
                     </span>
                   </div>
-                  <p className="font-semibold text-slate-900">{ver.judul}</p>
-                  <p className="text-slate-600">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">{ver.judul}</p>
+                  <p className="text-slate-600 dark:text-slate-300">
                     {ver.catatan_perubahan || 'Perubahan perangkat ajar tersimpan.'}
                   </p>
                   {ver.snapshot_blocks && ver.snapshot_blocks.length > 0 && (
@@ -1210,7 +1210,7 @@ export function DocumentArchivePage({
                     variant="outline"
                     loading={restoringVersionId === ver.id}
                     onClick={() => handleRestoreVersion(ver)}
-                    icon={<RotateCcw className="h-3.5 w-3.5 text-[#0f764a]" />}
+                    icon={<RotateCcw className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                   >
                     Pulihkan Versi
                   </Button>

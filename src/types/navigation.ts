@@ -20,6 +20,8 @@ export type AppRouteKey =
   | 'bahan-ajar'
   | 'absensi-siswa'
   | 'bimbingan-konseling'
+  | 'pkb-kinerja'
+  | 'jadwal-mengajar'
   | 'administrasi-guru'
   | 'laporan-hasil-belajar'
   | 'input-nilai-rapot'

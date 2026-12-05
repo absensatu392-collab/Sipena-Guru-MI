@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Award, BookOpen, CheckCircle2, GraduationCap, Lock, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, BookOpen, CheckCircle2, GraduationCap, Lock, Moon, ShieldCheck, Sparkles, Sun } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { useColorMode } from '../hooks/useColorMode';
 import { useToast } from '../hooks/useToast';
 import { authService } from '../services/authService';
 import { extractErrorMessage } from '../utils/format';
 
 export function LoginPage() {
   const { showToast } = useToast();
+  const { isDark, toggleColorMode } = useColorMode();
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -33,11 +35,10 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--app-canvas,linear-gradient(to_bottom,#f0fdf4,#f8fafc))] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-emerald-900/10 bg-white shadow-xl overflow-hidden">
+    <div className="min-h-screen bg-[var(--app-canvas)] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+      <div className="mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-emerald-900/10 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
         {/* Left Madrasah Identity & Features Panel */}
-        <div className="lg:col-span-7 bg-gradient-to-br from-[#064e3b] via-[#0f764a] to-[#047857] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-          {/* Decorative subtle background pattern overlay */}
+        <div className="lg:col-span-7 bg-gradient-to-br from-[#064e3b] via-[#0f764a] to-[#047857] dark:from-[#042f24] dark:via-[#064e3b] dark:to-[#065f46] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none" />
           <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
 
@@ -104,28 +105,46 @@ export function LoginPage() {
         </div>
 
         {/* Right Sign-In Panel */}
-        <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center bg-white">
+        <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center bg-white dark:bg-slate-900">
           <div className="space-y-6">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-[#0f764a] border border-emerald-200 mb-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 text-xs font-semibold text-[#0f764a] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                 <Sparkles className="h-3.5 w-3.5" />
                 Autentikasi Guru Madrasah
               </span>
-              <h3 className="text-2xl font-bold tracking-tight text-slate-900">Masuk ke Akun Anda</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+              <button
+                type="button"
+                onClick={toggleColorMode}
+                aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                {isDark ? (
+                  <Sun className="h-3.5 w-3.5 text-amber-400" />
+                ) : (
+                  <Moon className="h-3.5 w-3.5 text-[#0f764a]" />
+                )}
+                <span>{isDark ? 'Terang' : 'Gelap'}</span>
+              </button>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                Masuk ke Akun Anda
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                 Masuk menggunakan akun Google terverifikasi Anda untuk mengakses seluruh data perangkat ajar dan nilai siswa.
               </p>
             </div>
 
             {errorMessage && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 leading-relaxed">
+              <div className="rounded-xl border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/50 p-3.5 text-xs text-red-700 dark:text-red-300 leading-relaxed">
                 {errorMessage}
               </div>
             )}
 
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600">
-              <div className="flex items-center gap-2 font-bold text-slate-800">
-                <CheckCircle2 className="h-4 w-4 text-[#0f764a] shrink-0" />
+            <div className="space-y-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-300">
+              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100">
+                <CheckCircle2 className="h-4 w-4 text-[#0f764a] dark:text-emerald-400 shrink-0" />
                 <span>Penyimpanan Cloud Otomatis</span>
               </div>
               <p className="leading-relaxed">
@@ -143,12 +162,12 @@ export function LoginPage() {
               Masuk dengan Akun Google
             </Button>
 
-            <div className="flex items-center justify-between pt-4 text-xs text-slate-500 border-t border-slate-100">
+            <div className="flex items-center justify-between pt-4 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
               <span className="inline-flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-slate-400" />
+                <Lock className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
                 SSL 256-bit Secure
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#0f764a] font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[#0f764a] dark:text-emerald-400 font-semibold">
                 <BookOpen className="h-3.5 w-3.5" />
                 Khusus Guru MI
               </span>
@@ -159,4 +178,3 @@ export function LoginPage() {
     </div>
   );
 }
-

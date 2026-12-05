@@ -17,6 +17,7 @@ import { AsesmenPage } from './pages/AsesmenPage';
 import { BahanAjarPage } from './pages/BahanAjarPage';
 import { BkPage } from './pages/BkPage';
 import { ClassesPage } from './pages/ClassesPage';
+import { PkbKinerjaPage } from './pages/PkbKinerjaPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { DocumentArchivePage } from './pages/DocumentArchivePage';
 import { GradeAndRaportPage } from './pages/GradeAndRaportPage';
@@ -32,6 +33,7 @@ import { StudentReportPage } from './pages/StudentReportPage';
 import { StudentsPage } from './pages/StudentsPage';
 import { SubjectsPage } from './pages/SubjectsPage';
 import { TeacherAdminPage } from './pages/TeacherAdminPage';
+import { TeacherSchedulePage } from './pages/TeacherSchedulePage';
 import { TeachersPage } from './pages/TeachersPage';
 import { TemplatesPage } from './pages/TemplatesPage';
 import type { AppRouteKey } from './types/navigation';
@@ -58,6 +60,8 @@ const VALID_ROUTES: Set<AppRouteKey> = new Set([
   'bahan-ajar',
   'absensi-siswa',
   'bimbingan-konseling',
+  'pkb-kinerja',
+  'jadwal-mengajar',
   'administrasi-guru',
   'laporan-hasil-belajar',
   'input-nilai-rapot',
@@ -111,12 +115,12 @@ function ProtectedRouter() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f7f6] flex flex-col items-center justify-center gap-3 p-6">
+      <div className="min-h-screen bg-[#f5f7f6] dark:bg-[#0b1117] flex flex-col items-center justify-center gap-3 p-6 transition-colors duration-200">
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0f764a] text-white">
           <BookMarked className="h-6 w-6" />
         </div>
-        <p className="text-sm font-semibold text-slate-800">Memuat SIPENA MI...</p>
-        <p className="text-xs text-slate-500">Menghubungkan ke Firebase Authentication &amp; Firestore</p>
+        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Memuat SIPENA MI...</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Menghubungkan ke Firebase Authentication &amp; Firestore</p>
       </div>
     );
   }
@@ -163,6 +167,10 @@ function ProtectedRouter() {
         return <StudentAttendancePage />;
       case 'bimbingan-konseling':
         return <BkPage />;
+      case 'pkb-kinerja':
+        return <PkbKinerjaPage />;
+      case 'jadwal-mengajar':
+        return <TeacherSchedulePage onNavigate={handleNavigate} />;
       case 'administrasi-guru':
         return <TeacherAdminPage mode="administrasi-guru" />;
       case 'laporan-hasil-belajar':

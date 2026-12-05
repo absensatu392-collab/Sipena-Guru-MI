@@ -15,11 +15,13 @@ import {
   Download,
   Eye,
   EyeOff,
+  Moon,
   Palette,
   PlugZap,
   Save,
   ShieldCheck,
   Sparkles,
+  Sun,
   Upload,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -31,6 +33,7 @@ import { Select } from '../components/ui/Select';
 import { UserGuideModal } from '../components/ui/UserGuideModal';
 import { KopDokumenConfigurator } from '../components/settings/KopDokumenConfigurator';
 import { useAuth } from '../hooks/useAuth';
+import { useColorMode } from '../hooks/useColorMode';
 import { useLearningContext } from '../hooks/useLearningContext';
 import { useToast } from '../hooks/useToast';
 import { settingsSchema } from '../lib/validators';
@@ -73,6 +76,7 @@ import { DEFAULT_KOP_CONFIG, normalizeKopConfig } from '../utils/kopDokumen';
 
 export function SettingsPage() {
   const { user, profile, refreshProfile } = useAuth();
+  const { colorMode, setColorMode } = useColorMode();
   const { refreshWorkspaceData } = useLearningContext();
   const { showToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -478,15 +482,15 @@ export function SettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Pengaturan</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Atur profil pengguna, standar desain cetak DOCX/PDF, cadangan database, dan panduan kerja.
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Pengaturan</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Atur profil pengguna, mode gelap/terang, tema warna, standar desain cetak DOCX/PDF, dan cadangan database.
           </p>
         </div>
         <Button
           type="button"
           variant="outline"
-          icon={<BookOpen className="h-4 w-4 text-[#0f764a]" />}
+          icon={<BookOpen className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />}
           onClick={() => setGuideOpen(true)}
         >
           Panduan Guru (15 Langkah)
@@ -495,8 +499,8 @@ export function SettingsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form onSubmit={handleSave} className="lg:col-span-7 min-w-0 space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">Profil Akun Pengguna</h2>
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Profil Akun Pengguna</h2>
             <Input
               label="Nama Tampilan"
               name="full_name"
@@ -513,8 +517,8 @@ export function SettingsPage() {
             />
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Preferensi Standar Perangkat Ajar & Ekspor
             </h2>
 
@@ -528,14 +532,14 @@ export function SettingsPage() {
               />
 
               {selectedMadrasah && (
-                <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+                <div className="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5">
                   <div className="flex items-center gap-1.5 shrink-0">
                     {isSafeUrl(selectedMadrasah.logo_url) ? (
                       <img
                         src={selectedMadrasah.logo_url ?? ''}
                         alt={`Logo Kiri ${selectedMadrasah.nama_madrasah}`}
                         referrerPolicy="no-referrer"
-                        className="h-10 w-10 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+                        className="h-10 w-10 rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700 p-0.5 shrink-0"
                       />
                     ) : (
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--app-primary-soft)] text-xs font-bold text-[var(--app-primary-soft-text)]">
@@ -547,15 +551,15 @@ export function SettingsPage() {
                         src={selectedMadrasah.logo_kanan_url ?? ''}
                         alt={`Logo Kanan ${selectedMadrasah.nama_madrasah}`}
                         referrerPolicy="no-referrer"
-                        className="h-10 w-10 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+                        className="h-10 w-10 rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700 p-0.5 shrink-0"
                       />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-slate-900 truncate">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                       {selectedMadrasah.nama_madrasah}
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       Kepala: {selectedMadrasah.nama_kepala_madrasah || 'Belum diisi'}
                     </p>
                   </div>
@@ -612,7 +616,7 @@ export function SettingsPage() {
                   />
                 )}
                 {selectedCurriculumSpec && !isCustomKurikulum && (
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     {selectedCurriculumSpec.regulasi} · {selectedCurriculumSpec.profil}
                   </p>
                 )}
@@ -653,18 +657,18 @@ export function SettingsPage() {
               />
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 p-4 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Konfigurasi Mesin & API Key AI (Semua Provider)
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Gunakan Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, Claude, Mistral, Grok, atau endpoint OpenAI-compatible lainnya.
                   </p>
                 </div>
                 {geminiApiKey.trim() && (
-                  <span className="inline-flex items-center self-start rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-medium text-[#0f764a]">
+                  <span className="inline-flex items-center self-start rounded-full bg-emerald-100 dark:bg-emerald-950/70 px-2.5 py-0.5 text-[11px] font-medium text-[#0f764a] dark:text-emerald-300">
                     Aktif: {activeProviderSpec.label.split(' (')[0]}
                   </span>
                 )}
@@ -751,7 +755,7 @@ export function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => setShowCustomBaseUrl(true)}
-                    className="text-xs font-medium text-[#0f764a] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                   >
                     + Ubah / Atur Custom Base URL (Opsional)
                   </button>
@@ -775,7 +779,7 @@ export function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => setShowApiKey((v) => !v)}
-                    className="absolute right-2.5 top-[34px] p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-2.5 top-[34px] p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                     aria-label={showApiKey ? 'Sembunyikan API Key' : 'Tampilkan API Key'}
                   >
                     {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -783,7 +787,7 @@ export function SettingsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     Uji koneksi sebelum menyimpan untuk memastikan API Key & Model aktif.
                   </span>
                   <Button
@@ -791,7 +795,7 @@ export function SettingsPage() {
                     variant="outline"
                     size="sm"
                     loading={testingKey}
-                    icon={<PlugZap className="h-3.5 w-3.5 text-[#0f764a]" />}
+                    icon={<PlugZap className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                     onClick={handleTestApiKey}
                   >
                     Cek Koneksi API Key
@@ -802,14 +806,14 @@ export function SettingsPage() {
                   <div
                     className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-xs ${
                       connectionResult.ok
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                        : 'border-red-200 bg-red-50 text-red-800'
+                        ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200'
+                        : 'border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/50 text-red-800 dark:text-red-300'
                     }`}
                   >
                     {connectionResult.ok ? (
-                      <CheckCircle2 className="h-4 w-4 text-[#0f764a] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#0f764a] dark:text-emerald-400 shrink-0 mt-0.5" />
                     ) : (
-                      <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                      <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                     )}
                     <span className="leading-relaxed break-words">{connectionResult.message}</span>
                   </div>
@@ -835,14 +839,16 @@ export function SettingsPage() {
             savingLogoSide={savingLogoSide}
           />
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <Palette className="h-5 w-5 text-[var(--app-primary)]" />
                 <div>
-                  <h2 className="text-base font-semibold text-slate-900">Tema Tampilan Aplikasi</h2>
-                  <p className="text-xs text-slate-500">
-                    Pilih nuansa warna menu navigasi, latar kerja, dan aksen tombol aplikasi.
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                    Mode &amp; Tema Tampilan Aplikasi
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Atur mode terang atau gelap serta pilih palet warna navigasi dan ruang kerja.
                   </p>
                 </div>
               </div>
@@ -851,79 +857,145 @@ export function SettingsPage() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {APP_THEMES.map((themeItem) => {
-                const isSelected = appTheme === themeItem.id;
-                return (
-                  <button
-                    key={themeItem.id}
-                    type="button"
-                    onClick={() => handleSelectTheme(themeItem.id)}
-                    className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-[var(--app-primary)] bg-[var(--app-primary-soft)] ring-2 ring-[var(--app-primary-ring)]'
-                        : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70'
-                    }`}
-                  >
-                    {/* Mini layout swatch preview */}
-                    <div
-                      className="flex h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-300/80 shadow-xs"
-                      style={{ backgroundColor: themeItem.previewCanvas }}
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Mode Tampilan Layar
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setColorMode('light')}
+                  className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                    colorMode === 'light'
+                      ? 'border-[var(--app-primary)] bg-[var(--app-primary-soft)] ring-2 ring-[var(--app-primary-ring)]'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
+                  }`}
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-600">
+                    <Sun className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Mode Terang
+                      </span>
+                      {colorMode === 'light' && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--app-primary)]" />
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      Tampilan cerah dan bersih untuk kondisi cahaya terang.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setColorMode('dark')}
+                  className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                    colorMode === 'dark'
+                      ? 'border-[var(--app-primary)] bg-[var(--app-primary-soft)] ring-2 ring-[var(--app-primary-ring)]'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600'
+                  }`}
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-amber-400">
+                    <Moon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Mode Gelap
+                      </span>
+                      {colorMode === 'dark' && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--app-primary)]" />
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      Latar gelap nyaman di mata untuk bekerja di malam hari.
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Palet Warna Aplikasi
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {APP_THEMES.map((themeItem) => {
+                  const isSelected = appTheme === themeItem.id;
+                  return (
+                    <button
+                      key={themeItem.id}
+                      type="button"
+                      onClick={() => handleSelectTheme(themeItem.id)}
+                      className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-[var(--app-primary)] bg-[var(--app-primary-soft)] ring-2 ring-[var(--app-primary-ring)]'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50/70 dark:hover:bg-slate-800'
+                      }`}
                     >
+                      {/* Mini layout swatch preview */}
                       <div
-                        className="w-5 h-full border-r border-slate-200/50"
-                        style={{ backgroundColor: themeItem.previewSidebar }}
-                      />
-                      <div className="flex-1 p-1.5 space-y-1">
+                        className="flex h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-300/80 dark:border-slate-600 shadow-xs"
+                        style={{ backgroundColor: themeItem.previewCanvas }}
+                      >
                         <div
-                          className="h-2 w-full rounded-xs"
-                          style={{ backgroundColor: themeItem.previewPrimary }}
+                          className="w-5 h-full border-r border-slate-200/50"
+                          style={{ backgroundColor: themeItem.previewSidebar }}
                         />
-                        <div className="flex items-center gap-1">
+                        <div className="flex-1 p-1.5 space-y-1">
                           <div
-                            className="h-1.5 w-4 rounded-xs"
-                            style={{ backgroundColor: themeItem.previewAccent }}
+                            className="h-2 w-full rounded-xs"
+                            style={{ backgroundColor: themeItem.previewPrimary }}
                           />
-                          <div className="h-1.5 flex-1 rounded-xs bg-slate-300/80" />
+                          <div className="flex items-center gap-1">
+                            <div
+                              className="h-1.5 w-4 rounded-xs"
+                              style={{ backgroundColor: themeItem.previewAccent }}
+                            />
+                            <div className="h-1.5 flex-1 rounded-xs bg-slate-300/80" />
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 truncate">
-                          {themeItem.name}
-                        </span>
-                        {isSelected && (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--app-primary)]" />
-                        )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                            {themeItem.name}
+                          </span>
+                          {isSelected && (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--app-primary)]" />
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                          {themeItem.description}
+                        </p>
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
-                        {themeItem.description}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </section>
         </form>
 
         <div className="lg:col-span-5 min-w-0 space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <Database className="h-5 w-5 text-[#0f764a]" />
+              <Database className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Cadangan & Pemulihan Database (JSON)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Unduh seluruh data master, perangkat ajar, arsip, dan rapor nilai sebagai arsip lokal.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+            <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 space-y-3">
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <Button
                   type="button"
@@ -952,28 +1024,28 @@ export function SettingsPage() {
                 onChange={handleBackupFileSelected}
                 className="hidden"
               />
-              <p className="text-[11px] leading-relaxed text-slate-600">
+              <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
                 File backup tervalidasi skema sebelum dipulihkan ke akun Anda. Gunakan fitur ini sebelum
                 pergantian semester atau saat berpindah perangkat.
               </p>
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-5 w-5 text-[#0f764a]" />
-              <h2 className="text-base font-semibold text-slate-900">
+              <ShieldCheck className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Koneksi Layanan & Keamanan
               </h2>
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="flex items-center gap-2 text-[#0f764a] font-medium">
+              <div className="flex items-center gap-2 text-[#0f764a] dark:text-emerald-400 font-medium">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Terautentikasi sebagai {user?.email}</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-700 font-medium">
-                <Sparkles className="h-4 w-4 shrink-0 text-[#a87b1b]" />
+              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-medium">
+                <Sparkles className="h-4 w-4 shrink-0 text-[#a87b1b] dark:text-amber-400" />
                 <span>
                   Layanan AI Generator:{' '}
                   {geminiApiKey.trim()
@@ -987,7 +1059,7 @@ export function SettingsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-300">
               <p className="leading-relaxed">
                 Seluruh data akun, perangkat ajar, dan riwayat dokumen tersimpan aman serta terisolasi khusus untuk akun Google terverifikasi Anda.
               </p>

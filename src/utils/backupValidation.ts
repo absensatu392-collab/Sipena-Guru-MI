@@ -29,6 +29,8 @@ export const BACKUP_COLLECTIONS = [
   'student_raport_cards',
   'bk_cases',
   'bk_schedules',
+  'teacher_performances',
+  'teacher_schedules',
   'app_settings',
 ] as const;
 

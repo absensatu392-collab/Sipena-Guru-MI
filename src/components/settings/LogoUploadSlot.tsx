@@ -52,17 +52,17 @@ export function LogoUploadSlot({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-3">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 p-3.5 space-y-3">
       <div className="flex items-start gap-3">
         {hasValidLogo ? (
           <img
             src={value}
             alt={label}
             referrerPolicy="no-referrer"
-            className="h-16 w-16 shrink-0 rounded-lg border border-slate-200 bg-white p-1 object-contain"
+            className="h-16 w-16 shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-1 object-contain"
           />
         ) : (
-          <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white text-slate-400">
+          <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500">
             <ImagePlus className="h-5 w-5" />
             <span className="mt-0.5 text-[10px] font-medium">Kosong</span>
           </div>
@@ -70,8 +70,8 @@ export function LogoUploadSlot({
 
         <div className="min-w-0 flex-1 space-y-2">
           <div>
-            <p className="text-sm font-semibold text-slate-800">{label}</p>
-            {hint && <p className="text-[11px] leading-snug text-slate-500">{hint}</p>}
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{label}</p>
+            {hint && <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">{hint}</p>}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -105,7 +105,7 @@ export function LogoUploadSlot({
                 variant="ghost"
                 disabled={disabled || uploading}
                 onClick={handleClear}
-                className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                 icon={<Trash2 className="h-3.5 w-3.5" />}
               >
                 Hapus

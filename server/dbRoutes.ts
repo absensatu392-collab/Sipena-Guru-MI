@@ -35,6 +35,8 @@ import {
   subjects,
   teacherJournals,
   teachers,
+  teacherPerformances,
+  teacherSchedules,
   teachingMaterials,
   teachingModules,
   templates,
@@ -126,7 +128,7 @@ const CURRICULUM_ENTITY_MAP = {
 
 type CurriculumEntityKey = keyof typeof CURRICULUM_ENTITY_MAP;
 
-const BACKUP_TABLE_MAP: Record<BackupCollectionName, (typeof CURRICULUM_ENTITY_MAP)[CurriculumEntityKey] | typeof madrasah | typeof teachers | typeof academicYears | typeof classes | typeof students | typeof subjects | typeof learningContexts | typeof documents | typeof assessmentQuestions | typeof studentReports | typeof studentAttendanceSessions | typeof studentRaportCards | typeof bkCases | typeof bkSchedules | typeof appSettings> = {
+const BACKUP_TABLE_MAP: Record<BackupCollectionName, (typeof CURRICULUM_ENTITY_MAP)[CurriculumEntityKey] | typeof madrasah | typeof teachers | typeof academicYears | typeof classes | typeof students | typeof subjects | typeof learningContexts | typeof documents | typeof assessmentQuestions | typeof studentReports | typeof studentAttendanceSessions | typeof studentRaportCards | typeof bkCases | typeof bkSchedules | typeof teacherPerformances | typeof teacherSchedules | typeof appSettings> = {
   madrasah,
   teachers,
   academic_years: academicYears,
@@ -155,6 +157,8 @@ const BACKUP_TABLE_MAP: Record<BackupCollectionName, (typeof CURRICULUM_ENTITY_M
   student_raport_cards: studentRaportCards,
   bk_cases: bkCases,
   bk_schedules: bkSchedules,
+  teacher_performances: teacherPerformances,
+  teacher_schedules: teacherSchedules,
   app_settings: appSettings,
 };
 
@@ -2883,6 +2887,280 @@ export function createDbRouter() {
     } catch (error) {
       console.error('Error deleting BK schedule:', error);
       next(new Error('Gagal menghapus jadwal layanan BK.', { cause: error }));
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 13c. Bukti Kinerja & PKB Guru
+  // -------------------------------------------------------------------------
+  const VALID_PKB_DOMAINS = new Set([
+    'Pedagogik',
+    'Profesional',
+    'Kepribadian',
+    'Sosial',
+    'Pengembangan Keprofesian Berkelanjutan (PKB)',
+  ]);
+  const VALID_KINERJA_STATUS = new Set([
+    'Belum Dinilai',
+    'Dalam Proses',
+    'Terpenuhi / Baik',
+    'Sangat Baik',
+  ]);
+
+  function sanitizeTeacherPerformancePayload(body: Record<string, unknown>) {
+    const domain_pkb =
+      typeof body.domain_pkb === 'string' && VALID_PKB_DOMAINS.has(body.domain_pkb)
+        ? body.domain_pkb
+        : 'Pedagogik';
+    const status =
+      typeof body.status === 'string' && VALID_KINERJA_STATUS.has(body.status)
+        ? body.status
+        : 'Terpenuhi / Baik';
+
+    return {
+      teacher_id: safeOptId(body.teacher_id),
+      academic_year_id: safeOptId(body.academic_year_id),
+      semester: safeReqSemester(body.semester, 'Ganjil'),
+      domain_pkb,
+      indikator_kinerja: safeReqStr(body.indikator_kinerja, '', 1, 250),
+      bukti_fisik: safeStr(body.bukti_fisik, 300),
+      tautan_dokumen: safeStr(body.tautan_dokumen, 500),
+      catatan_refleksi: safeStr(body.catatan_refleksi, 2000),
+      skor_penilaian: safeInt(body.skor_penilaian, 85, 0, 100),
+      status,
+      tanggal_unggah: safeReqStr(body.tanggal_unggah, new Date().toISOString().slice(0, 10), 4, 20),
+    };
+  }
+
+  router.get('/teacher-performances', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const teacherId = getParam(req.query.teacherId);
+      const semester = getParam(req.query.semester);
+      const academicYearId = getParam(req.query.academicYearId);
+      const domain = getParam(req.query.domain);
+
+      const rows = await db
+        .select()
+        .from(teacherPerformances)
+        .where(eq(teacherPerformances.userId, uid))
+        .orderBy(desc(teacherPerformances.tanggal_unggah), desc(teacherPerformances.updatedAt));
+
+      const filtered = serializeRows(rows).filter((row) => {
+        if (teacherId && row.teacher_id && row.teacher_id !== teacherId) return false;
+        if (semester && row.semester !== semester) return false;
+        if (academicYearId && row.academic_year_id && row.academic_year_id !== academicYearId) {
+          return false;
+        }
+        if (domain && row.domain_pkb !== domain) return false;
+        return true;
+      });
+      res.json({ data: filtered });
+    } catch (error) {
+      console.error('Error listing teacher performances:', error);
+      next(new Error('Gagal memuat data Bukti Kinerja & PKB Guru.', { cause: error }));
+    }
+  });
+
+  router.post('/teacher-performances', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const body = stripProtectedKeys(req.body);
+      const sanitized = sanitizeTeacherPerformancePayload(body);
+      if (sanitized.indikator_kinerja.length < 3) {
+        res.status(400).json({ error: 'Indikator kinerja minimal 3 karakter.' });
+        return;
+      }
+      const now = new Date();
+      const [created] = await db
+        .insert(teacherPerformances)
+        .values({
+          ...sanitized,
+          userId: uid,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .returning();
+      res.status(201).json({ data: serializeRow(created) });
+    } catch (error) {
+      console.error('Error creating teacher performance:', error);
+      next(new Error('Gagal menyimpan bukti kinerja guru.', { cause: error }));
+    }
+  });
+
+  router.put('/teacher-performances/:id', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const id = getParam(req.params.id);
+      const body = stripProtectedKeys(req.body);
+      const sanitized = sanitizeTeacherPerformancePayload(body);
+      if (sanitized.indikator_kinerja.length < 3) {
+        res.status(400).json({ error: 'Indikator kinerja minimal 3 karakter.' });
+        return;
+      }
+      const [updated] = await db
+        .update(teacherPerformances)
+        .set({
+          ...sanitized,
+          updatedAt: new Date(),
+        })
+        .where(and(eq(teacherPerformances.id, id), eq(teacherPerformances.userId, uid)))
+        .returning();
+      if (!updated) {
+        res.status(404).json({ error: 'Data bukti kinerja tidak ditemukan.' });
+        return;
+      }
+      res.json({ data: serializeRow(updated) });
+    } catch (error) {
+      console.error('Error updating teacher performance:', error);
+      next(new Error('Gagal memperbarui bukti kinerja guru.', { cause: error }));
+    }
+  });
+
+  router.delete('/teacher-performances/:id', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const id = getParam(req.params.id);
+      const deleted = await db
+        .delete(teacherPerformances)
+        .where(and(eq(teacherPerformances.id, id), eq(teacherPerformances.userId, uid)))
+        .returning({ id: teacherPerformances.id });
+      if (deleted.length === 0) {
+        res.status(404).json({ error: 'Data bukti kinerja tidak ditemukan.' });
+        return;
+      }
+      res.json({ ok: true });
+    } catch (error) {
+      console.error('Error deleting teacher performance:', error);
+      next(new Error('Gagal menghapus bukti kinerja guru.', { cause: error }));
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 13d. Jadwal Mengajar & TP Synchronization
+  // -------------------------------------------------------------------------
+  const VALID_DAYS = new Set(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']);
+
+  function sanitizeTeacherSchedulePayload(body: Record<string, unknown>) {
+    const hari =
+      typeof body.hari === 'string' && VALID_DAYS.has(body.hari) ? body.hari : 'Senin';
+    const linkedTpRaw = body.linked_tp_ids;
+    const linked_tp_ids = Array.isArray(linkedTpRaw)
+      ? linkedTpRaw.map((id) => safeStr(id, 128)).filter(Boolean)
+      : [];
+
+    return {
+      teacher_id: safeOptId(body.teacher_id),
+      class_id: safeOptId(body.class_id),
+      subject_id: safeOptId(body.subject_id),
+      academic_year_id: safeOptId(body.academic_year_id),
+      semester: safeReqSemester(body.semester, 'Ganjil'),
+      hari,
+      jam_ke: safeReqStr(body.jam_ke, '1-2', 1, 30),
+      waktu_mulai: safeReqStr(body.waktu_mulai, '07:30', 1, 20),
+      waktu_selesai: safeReqStr(body.waktu_selesai, '09:00', 1, 20),
+      jp_count: safeInt(body.jp_count, 2, 1, 12),
+      ruangan: safeReqStr(body.ruangan, 'Kelas', 1, 80),
+      catatan_materi: safeStr(body.catatan_materi, 1000),
+      linked_tp_ids,
+    };
+  }
+
+  router.get('/teacher-schedules', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const teacherId = getParam(req.query.teacherId);
+      const classId = getParam(req.query.classId);
+      const subjectId = getParam(req.query.subjectId);
+      const semester = getParam(req.query.semester);
+      const academicYearId = getParam(req.query.academicYearId);
+      const hari = getParam(req.query.hari);
+
+      const rows = await db
+        .select()
+        .from(teacherSchedules)
+        .where(eq(teacherSchedules.userId, uid))
+        .orderBy(desc(teacherSchedules.updatedAt));
+
+      const filtered = serializeRows(rows).filter((row) => {
+        if (teacherId && row.teacher_id !== teacherId) return false;
+        if (classId && row.class_id !== classId) return false;
+        if (subjectId && row.subject_id !== subjectId) return false;
+        if (semester && row.semester !== semester) return false;
+        if (academicYearId && row.academic_year_id !== academicYearId) return false;
+        if (hari && row.hari !== hari) return false;
+        return true;
+      });
+      res.json({ data: filtered });
+    } catch (error) {
+      console.error('Error listing teacher schedules:', error);
+      next(new Error('Gagal memuat data jadwal mengajar.', { cause: error }));
+    }
+  });
+
+  router.post('/teacher-schedules', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const body = stripProtectedKeys(req.body);
+      const sanitized = sanitizeTeacherSchedulePayload(body);
+      const now = new Date();
+      const [created] = await db
+        .insert(teacherSchedules)
+        .values({
+          ...sanitized,
+          userId: uid,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .returning();
+      res.status(201).json({ data: serializeRow(created) });
+    } catch (error) {
+      console.error('Error creating teacher schedule:', error);
+      next(new Error('Gagal menyimpan jadwal mengajar.', { cause: error }));
+    }
+  });
+
+  router.put('/teacher-schedules/:id', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const id = getParam(req.params.id);
+      const body = stripProtectedKeys(req.body);
+      const sanitized = sanitizeTeacherSchedulePayload(body);
+      const [updated] = await db
+        .update(teacherSchedules)
+        .set({
+          ...sanitized,
+          updatedAt: new Date(),
+        })
+        .where(and(eq(teacherSchedules.id, id), eq(teacherSchedules.userId, uid)))
+        .returning();
+      if (!updated) {
+        res.status(404).json({ error: 'Jadwal mengajar tidak ditemukan.' });
+        return;
+      }
+      res.json({ data: serializeRow(updated) });
+    } catch (error) {
+      console.error('Error updating teacher schedule:', error);
+      next(new Error('Gagal memperbarui jadwal mengajar.', { cause: error }));
+    }
+  });
+
+  router.delete('/teacher-schedules/:id', async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const uid = requireUid(req);
+      const id = getParam(req.params.id);
+      const deleted = await db
+        .delete(teacherSchedules)
+        .where(and(eq(teacherSchedules.id, id), eq(teacherSchedules.userId, uid)))
+        .returning({ id: teacherSchedules.id });
+      if (deleted.length === 0) {
+        res.status(404).json({ error: 'Jadwal mengajar tidak ditemukan.' });
+        return;
+      }
+      res.json({ ok: true });
+    } catch (error) {
+      console.error('Error deleting teacher schedule:', error);
+      next(new Error('Gagal menghapus jadwal mengajar.', { cause: error }));
     }
   });
 

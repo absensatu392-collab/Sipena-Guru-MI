@@ -1293,9 +1293,9 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
   if (classes.length === 0 || subjects.length === 0) {
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h1 className="text-xl font-bold text-slate-900">Input Nilai & Rapor Siswa</h1>
-          <p className="mt-1 text-sm text-slate-600">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Input Nilai & Rapor Siswa</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             Pengolahan nilai terpadu yang tersinkronisasi dengan Daftar Siswa, Mata Pelajaran,
             Laporan Hasil Belajar, Absensi Siswa, dan Arsip Dokumen.
           </p>
@@ -1331,17 +1331,17 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
   return (
     <div className="space-y-6">
       {/* Header & Integrated Sync Context Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0f764a]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0f764a] dark:text-emerald-400">
               <GraduationCap className="h-4 w-4" />
               <span>Penilaian Terintegrasi MI</span>
             </div>
-            <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
               Input Nilai & Rapor Siswa
             </h1>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600">
+            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
               Satu alur kerja untuk mengolah nilai per mata pelajaran, memantau leger nilai kelas,
               dan menerbitkan rapor resmi dengan data absensi dan identitas siswa tersinkronisasi
               otomatis.
@@ -1405,41 +1405,41 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
         </div>
 
         {/* Inline Sync Telemetry Strip (Zero Pills, Flat Tabular Text) */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600 tabular-nums">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
           <span>
-            Siswa Aktif: <strong className="text-slate-900">{classRoster.length} siswa</strong>
+            Siswa Aktif: <strong className="text-slate-900 dark:text-slate-100">{classRoster.length} siswa</strong>
           </span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
           <span>
             Mapel Terisi:{' '}
-            <strong className="text-[#0f764a]">
+            <strong className="text-[#0f764a] dark:text-emerald-400">
               {completedSubjectCount}/{subjects.length} mapel
             </strong>
           </span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
           <span>
             Absensi Tersinkron:{' '}
-            <strong className="text-slate-900">
+            <strong className="text-slate-900 dark:text-slate-100">
               {leger.attendanceSourceType === 'Belum Ada'
                 ? '0 sesi'
                 : `${leger.attendanceSessionsUsedCount} sesi ${leger.attendanceSourceType}`}
             </strong>
           </span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
           <span>
             Wali Kelas:{' '}
-            <strong className="text-slate-900">{waliKelas?.nama_lengkap || 'Belum diatur'}</strong>
+            <strong className="text-slate-900 dark:text-slate-100">{waliKelas?.nama_lengkap || 'Belum diatur'}</strong>
           </span>
-          <span className="text-slate-300">·</span>
+          <span className="text-slate-300 dark:text-slate-600">·</span>
           <span>
             Rapor Tersimpan:{' '}
-            <strong className="text-slate-900">
+            <strong className="text-slate-900 dark:text-slate-100">
               {savedRaportCount}/{classRoster.length} siswa
             </strong>
           </span>
           {lastSyncedAt && (
             <>
-              <span className="text-slate-300">·</span>
+              <span className="text-slate-300 dark:text-slate-600">·</span>
               <span className="text-slate-400">
                 Pembaruan {formatDateTimeId(lastSyncedAt)}
               </span>
@@ -1465,14 +1465,14 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
       ) : (
         <>
           {/* 3-Tab Workspace Switcher */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
             <button
               type="button"
               onClick={() => setActiveTab('input-nilai')}
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === 'input-nilai'
                   ? 'bg-[#0f764a] text-white shadow-xs'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <ClipboardCheck className="h-4 w-4" />
@@ -1484,7 +1484,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === 'leger'
                   ? 'bg-[#0f764a] text-white shadow-xs'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <FileSpreadsheet className="h-4 w-4" />
@@ -1496,7 +1496,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === 'rapor'
                   ? 'bg-[#0f764a] text-white shadow-xs'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <BookOpenCheck className="h-4 w-4" />
@@ -1510,19 +1510,19 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
           {activeTab === 'input-nilai' && (
             <div className="space-y-5">
               {/* Subject Selector Strip */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-900">
+                    <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       Pilih Mata Pelajaran ({subjects.length} mapel)
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Mapel bertanda centang hijau sudah memiliki rekap nilai tersimpan di{' '}
                       {classDisplayName} ({semester}).
                     </p>
                   </div>
-                  <div className="text-xs text-slate-500 tabular-nums">
-                    Terisi: <strong className="text-slate-900">{completedSubjectCount}</strong> /{' '}
+                  <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    Terisi: <strong className="text-slate-900 dark:text-slate-100">{completedSubjectCount}</strong> /{' '}
                     {subjects.length} mapel
                   </div>
                 </div>
@@ -1538,13 +1538,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         onClick={() => setSubjectId(subj.id)}
                         className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'border-[#0f764a] bg-emerald-50 text-[#0f764a] font-semibold'
+                            ? 'border-[#0f764a] dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400 font-semibold'
                             : hasData
-                            ? 'border-slate-200 bg-slate-50 text-slate-800 hover:border-emerald-300'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                            ? 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-100 hover:border-emerald-300 dark:hover:border-emerald-700'
+                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
                         }`}
                       >
-                        {hasData && <Check className="h-3.5 w-3.5 text-[#0f764a]" />}
+                        {hasData && <Check className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                         <span>{subj.nama_mapel}</span>
                       </button>
                     );
@@ -1553,13 +1553,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
               </div>
 
               {/* Assessment Weights, KKM, & Synced Curriculum Context */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-3">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">
+                    <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                       {selectedSubject?.nama_mapel || 'Mata Pelajaran'} — {classDisplayName}
                     </h2>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       <span>Fase {resolvedFase}</span>
                       <span>·</span>
                       <span>Semester {semester}</span>
@@ -1572,7 +1572,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       {relatedCurriculum.tps.length > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-[#0f764a]">
+                          <span className="text-[#0f764a] dark:text-emerald-400">
                             {relatedCurriculum.tps.length} TP tersinkron
                           </span>
                         </>
@@ -1580,7 +1580,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       {relatedCurriculum.kktps.length > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-[#0f764a]">
+                          <span className="text-[#0f764a] dark:text-emerald-400">
                             {relatedCurriculum.kktps.length} KKTP (Ref KKM:{' '}
                             {relatedCurriculum.kkmFromKktp ?? kkm})
                           </span>
@@ -1589,7 +1589,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       {relatedCurriculum.assessments.length > 0 && (
                         <>
                           <span>·</span>
-                          <span className="text-[#0f764a]">
+                          <span className="text-[#0f764a] dark:text-emerald-400">
                             {relatedCurriculum.assessments.length} Perangkat Asesmen
                           </span>
                         </>
@@ -1652,10 +1652,10 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 border-t border-slate-100 pt-2.5 tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-2.5 tabular-nums">
                   <span>
                     Rumus Nilai Akhir:{' '}
-                    <strong className="text-slate-900">
+                    <strong className="text-slate-900 dark:text-slate-100">
                       Rata-rata Sumatif ({jumlahBab} BAB) × {bobotSumatif}% + Nilai SAS × {bobotSas}%
                     </strong>
                   </span>
@@ -1663,8 +1663,8 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                     <span
                       className={
                         bobotSumatif + bobotSas === 100
-                          ? 'font-semibold text-[#0f764a]'
-                          : 'font-semibold text-amber-700'
+                          ? 'font-semibold text-[#0f764a] dark:text-emerald-400'
+                          : 'font-semibold text-amber-700 dark:text-amber-400'
                       }
                     >
                       Total Bobot: {bobotSumatif + bobotSas}%
@@ -1673,7 +1673,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       <button
                         type="button"
                         onClick={handleBalanceWeights}
-                        className="font-semibold text-[#0f764a] hover:underline cursor-pointer"
+                        className="font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                       >
                         Seimbangkan 100%
                       </button>
@@ -1720,7 +1720,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         aria-label="Sikap massal"
                         value={bulkSikap}
                         onChange={(e) => setBulkSikap(e.target.value)}
-                        className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#0f764a] focus:outline-none"
+                        className="h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 text-xs text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                       >
                         {SIKAP_PRESETS.map((p) => (
                           <option key={p} value={p}>
@@ -1757,13 +1757,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
               </div>
 
               {/* Spreadsheet Grade Table */}
-              <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-max min-w-full text-left text-sm tabular-nums">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-3 py-3 min-w-[44px] text-center">No</th>
-                        <th className="sticky left-0 z-10 bg-slate-50 px-3 py-3 min-w-[160px] sm:min-w-[190px] border-r border-slate-200">
+                        <th className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800/70 px-3 py-3 min-w-[160px] sm:min-w-[190px] border-r border-slate-200 dark:border-slate-800">
                           Nama Siswa / NISN
                         </th>
                         {babIndices.map((babNum) => (
@@ -1774,10 +1774,10 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                             Sumatif BAB {babNum}
                           </th>
                         ))}
-                        <th className="px-2.5 py-3 min-w-[92px] text-center bg-slate-100/80 text-slate-800 whitespace-nowrap">
+                        <th className="px-2.5 py-3 min-w-[92px] text-center bg-slate-100/80 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 whitespace-nowrap">
                           Rata2 Sumatif
                         </th>
-                        <th className="px-2 py-3 min-w-[92px] text-center whitespace-nowrap bg-emerald-50/50 text-[#0f764a]">
+                        <th className="px-2 py-3 min-w-[92px] text-center whitespace-nowrap bg-emerald-50/50 dark:bg-emerald-950/40 text-[#0f764a] dark:text-emerald-400">
                           Nilai SAS
                         </th>
                         <th className="px-2 py-3 min-w-[144px] whitespace-nowrap">Sikap</th>
@@ -1787,7 +1787,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         <th className="px-3 py-3 min-w-[240px]">Deskripsi Capaian Rapor</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {gradeRows.map((row, idx) => {
                         const isExpanded = expandedRowId === row.id;
                         const currentSikap = normalizeSikapValue(row.nilai_sikap);
@@ -1795,19 +1795,19 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                           ? SIKAP_PRESETS
                           : [currentSikap, ...SIKAP_PRESETS];
                         return (
-                          <tr key={row.id} className="hover:bg-slate-50/70 align-top">
-                            <td className="px-3 py-2.5 text-center text-xs text-slate-500">
+                          <tr key={row.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 align-top">
+                            <td className="px-3 py-2.5 text-center text-xs text-slate-500 dark:text-slate-400">
                               {idx + 1}
                             </td>
-                            <td className="sticky left-0 z-10 bg-white px-3 py-2.5 border-r border-slate-100">
-                              <div className="font-semibold text-slate-900">{row.nama_siswa}</div>
-                              <div className="text-xs text-slate-500">
+                            <td className="sticky left-0 z-10 bg-white dark:bg-slate-900 px-3 py-2.5 border-r border-slate-100 dark:border-slate-800">
+                              <div className="font-semibold text-slate-900 dark:text-slate-100">{row.nama_siswa}</div>
+                              <div className="text-xs text-slate-500 dark:text-slate-400">
                                 {row.nisn ? `NIS/NISN: ${row.nisn}` : 'Belum ada NISN'}
                               </div>
                               <button
                                 type="button"
                                 onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
-                                className="mt-1 text-[11px] font-medium text-[#0f764a] hover:underline cursor-pointer"
+                                className="mt-1 text-[11px] font-medium text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                               >
                                 {isExpanded ? 'Tutup catatan guru' : '+ Catatan guru mapel'}
                               </button>
@@ -1825,15 +1825,15 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                     onChange={(e) =>
                                       handleUpdateBabScore(row.id, babNum, e.target.value)
                                     }
-                                    className="w-full min-w-[74px] rounded-md border border-slate-200 px-2 py-1.5 text-center text-sm font-medium text-slate-900 placeholder:text-slate-300 focus:border-[#0f764a] focus:outline-none"
+                                    className="w-full min-w-[74px] rounded-md border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-center text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                                   />
                                 </td>
                               );
                             })}
-                            <td className="px-2.5 py-2.5 text-center font-semibold text-slate-700 bg-slate-50/70">
+                            <td className="px-2.5 py-2.5 text-center font-semibold text-slate-700 dark:text-slate-300 bg-slate-50/70 dark:bg-slate-800/55">
                               {row.nilai_sumatif}
                             </td>
-                            <td className="px-1.5 py-2 bg-emerald-50/20">
+                            <td className="px-1.5 py-2 bg-emerald-50/20 dark:bg-emerald-950/25">
                               <input
                                 type="number"
                                 min={0}
@@ -1841,7 +1841,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                 value={row.nilai_sas !== undefined ? String(row.nilai_sas) : ''}
                                 placeholder="0–100"
                                 onChange={(e) => handleUpdateSasScore(row.id, e.target.value)}
-                                className="w-full min-w-[78px] rounded-md border border-emerald-200 bg-white px-2 py-1.5 text-center text-sm font-semibold text-slate-900 placeholder:text-slate-300 focus:border-[#0f764a] focus:outline-none"
+                                className="w-full min-w-[78px] rounded-md border border-emerald-200 dark:border-emerald-800/70 bg-white dark:bg-slate-900 px-2 py-1.5 text-center text-sm font-semibold text-slate-900 dark:text-slate-100 placeholder:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                               />
                             </td>
                             <td className="px-2 py-2">
@@ -1851,7 +1851,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                 onChange={(e) =>
                                   handleUpdateScoreCell(row.id, { nilai_sikap: e.target.value })
                                 }
-                                className="w-full min-w-[132px] rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                                className="w-full min-w-[132px] rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                               >
                                 {sikapOptions.map((opt) => (
                                   <option key={opt} value={opt}>
@@ -1860,18 +1860,18 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                 ))}
                               </select>
                             </td>
-                            <td className="px-3 py-2.5 text-center font-bold text-slate-900">
+                            <td className="px-3 py-2.5 text-center font-bold text-slate-900 dark:text-slate-100">
                               {row.nilai_akhir}
                             </td>
-                            <td className="px-2 py-2.5 text-center font-semibold text-slate-700">
+                            <td className="px-2 py-2.5 text-center font-semibold text-slate-700 dark:text-slate-300">
                               {row.predikat}
                             </td>
                             <td className="px-3 py-2.5 text-xs font-semibold whitespace-nowrap">
                               <span
                                 className={
                                   row.status_kktp === 'Tuntas'
-                                    ? 'text-[#0f764a]'
-                                    : 'text-amber-700'
+                                    ? 'text-[#0f764a] dark:text-emerald-400'
+                                    : 'text-amber-700 dark:text-amber-400'
                                 }
                               >
                                 {row.status_kktp}
@@ -1887,7 +1887,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                   })
                                 }
                                 placeholder="Deskripsi capaian kompetensi pada rapor..."
-                                className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#0f764a] focus:outline-none"
+                                className="w-full rounded-md border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                               />
                               {isExpanded && (
                                 <input
@@ -1899,7 +1899,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                     })
                                   }
                                   placeholder="Catatan guru mata pelajaran (opsional)..."
-                                  className="w-full rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 focus:border-[#0f764a] focus:outline-none"
+                                  className="w-full rounded-md border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                                 />
                               )}
                             </td>
@@ -1911,27 +1911,27 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
 
                 {/* Live Summary & Class Notes */}
-                <div className="border-t border-slate-200 bg-slate-50/70 p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 tabular-nums">
+                <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span>
                         Rata-Rata Kelas:{' '}
-                        <strong className="text-slate-900">{subjectAnalytics.avg}</strong>
+                        <strong className="text-slate-900 dark:text-slate-100">{subjectAnalytics.avg}</strong>
                       </span>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300 dark:text-slate-600">·</span>
                       <span>
                         Tertinggi:{' '}
-                        <strong className="text-slate-900">{subjectAnalytics.max}</strong>
+                        <strong className="text-slate-900 dark:text-slate-100">{subjectAnalytics.max}</strong>
                       </span>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300 dark:text-slate-600">·</span>
                       <span>
                         Terendah:{' '}
-                        <strong className="text-slate-900">{subjectAnalytics.min}</strong>
+                        <strong className="text-slate-900 dark:text-slate-100">{subjectAnalytics.min}</strong>
                       </span>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300 dark:text-slate-600">·</span>
                       <span>
                         Ketuntasan KKTP ({kkm}):{' '}
-                        <strong className="text-[#0f764a]">
+                        <strong className="text-[#0f764a] dark:text-emerald-400">
                           {subjectAnalytics.tuntas}/{subjectAnalytics.total} siswa (
                           {subjectAnalytics.tuntasPct}%)
                         </strong>
@@ -1955,14 +1955,14 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
           {/* ================================================================= */}
           {activeTab === 'leger' && (
             <div className="space-y-4">
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                     Leger Nilai Kelas — {classDisplayName} (Semester {semester})
                   </h2>
-                  <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                     Menampilkan seluruh mata pelajaran terhubung · Rata-rata kelas:{' '}
-                    <strong className="text-slate-900">
+                    <strong className="text-slate-900 dark:text-slate-100">
                       {leger.classAverage > 0 ? leger.classAverage : '—'}
                     </strong>{' '}
                     · Klik nama mata pelajaran untuk langsung mengedit nilainya.
@@ -1988,13 +1988,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-700">
+                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 font-semibold text-slate-700 dark:text-slate-300">
                       <tr>
                         <th className="px-3 py-3 w-10 text-center">No</th>
-                        <th className="sticky left-0 z-10 bg-slate-50 px-3 py-3 min-w-[190px] border-r border-slate-200">
+                        <th className="sticky left-0 z-10 bg-slate-50 dark:bg-slate-800/70 px-3 py-3 min-w-[190px] border-r border-slate-200 dark:border-slate-800">
                           Nama Peserta Didik
                         </th>
                         {subjects.map((subj) => {
@@ -2012,7 +2012,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                 }}
                                 title={`Klik untuk input/edit nilai ${subj.nama_mapel}`}
                                 className={`block w-full text-center font-semibold hover:underline cursor-pointer ${
-                                  hasMapel ? 'text-[#0f764a]' : 'text-slate-400'
+                                  hasMapel ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'
                                 }`}
                               >
                                 <span className="line-clamp-2 leading-tight">
@@ -2022,13 +2022,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                             </th>
                           );
                         })}
-                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 text-slate-900">
+                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100">
                           Jml
                         </th>
-                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 text-slate-900">
+                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100">
                           Rata2
                         </th>
-                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 text-slate-900">
+                        <th className="px-2.5 py-3 text-center bg-emerald-50/50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100">
                           Rank
                         </th>
                         <th className="px-2 py-3 text-center">Tuntas</th>
@@ -2044,12 +2044,12 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         <th className="px-3 py-3 text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {leger.rows.map((row, idx) => (
-                        <tr key={row.key} className="hover:bg-slate-50/70">
-                          <td className="px-3 py-2.5 text-center text-slate-500">{idx + 1}</td>
-                          <td className="sticky left-0 z-10 bg-white px-3 py-2.5 border-r border-slate-100">
-                            <div className="font-semibold text-slate-900">
+                        <tr key={row.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                          <td className="px-3 py-2.5 text-center text-slate-500 dark:text-slate-400">{idx + 1}</td>
+                          <td className="sticky left-0 z-10 bg-white dark:bg-slate-900 px-3 py-2.5 border-r border-slate-100 dark:border-slate-800">
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">
                               {row.student.nama_lengkap}
                             </div>
                             <div className="text-[11px] text-slate-400">
@@ -2064,35 +2064,35 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                 key={subj.id}
                                 className={`px-2 py-2.5 text-center ${
                                   hasVal && gr?.status_kktp === 'Perlu Bimbingan'
-                                    ? 'font-semibold text-amber-700'
+                                    ? 'font-semibold text-amber-700 dark:text-amber-400'
                                     : hasVal
-                                    ? 'font-medium text-slate-900'
-                                    : 'text-slate-300'
+                                    ? 'font-medium text-slate-900 dark:text-slate-100'
+                                    : 'text-slate-300 dark:text-slate-600'
                                 }`}
                               >
                                 {hasVal && gr ? gr.nilai_akhir : '—'}
                               </td>
                             );
                           })}
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-slate-900 bg-emerald-50/20">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-slate-900 dark:text-slate-100 bg-emerald-50/20 dark:bg-emerald-950/25">
                             {row.filledSubjectsCount > 0 ? row.totalNilai : '—'}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-bold text-[#0f764a] bg-emerald-50/20">
+                          <td className="px-2.5 py-2.5 text-center font-bold text-[#0f764a] dark:text-emerald-400 bg-emerald-50/20 dark:bg-emerald-950/25">
                             {row.filledSubjectsCount > 0 ? row.rataRata : '—'}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-bold text-slate-900 bg-emerald-50/20">
+                          <td className="px-2.5 py-2.5 text-center font-bold text-slate-900 dark:text-slate-100 bg-emerald-50/20 dark:bg-emerald-950/25">
                             {row.peringkat ? `#${row.peringkat}` : '—'}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-slate-600">
+                          <td className="px-2 py-2.5 text-center text-slate-600 dark:text-slate-300">
                             {row.tuntasCount}/{subjects.length}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-slate-700">
+                          <td className="px-2 py-2.5 text-center text-slate-700 dark:text-slate-300">
                             {row.attendanceEffective.sakit}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-slate-700">
+                          <td className="px-2 py-2.5 text-center text-slate-700 dark:text-slate-300">
                             {row.attendanceEffective.izin}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-slate-700">
+                          <td className="px-2 py-2.5 text-center text-slate-700 dark:text-slate-300">
                             {row.attendanceEffective.alpa}
                           </td>
                           <td className="px-3 py-2 text-right">
@@ -2122,9 +2122,9 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
           {activeTab === 'rapor' && activeLegerStudent && (
             <div className="grid gap-5 lg:grid-cols-[290px_minmax(0,1fr)]">
               {/* Left Roster Navigator */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3 h-fit">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 h-fit">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold text-slate-900">
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                     Daftar Siswa ({leger.rows.length})
                   </h2>
                   <Button
@@ -2144,7 +2144,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder="Cari nama / NISN siswa..."
-                    className="w-full rounded-lg border border-slate-200 pl-8 pr-3 py-1.5 text-xs text-slate-700 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
 
@@ -2158,21 +2158,21 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         onClick={() => setSelectedStudentId(row.student.id)}
                         className={`w-full rounded-lg border p-2.5 text-left transition-colors cursor-pointer ${
                           isActive
-                            ? 'border-[#0f764a] bg-emerald-50/70'
-                            : 'border-slate-200 bg-white hover:bg-slate-50'
+                            ? 'border-[#0f764a] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/50'
+                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-900 leading-snug">
+                          <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                             {row.student.nama_lengkap}
                           </span>
                           {row.raportCard && (
-                            <span className="text-[11px] font-semibold text-[#0f764a] shrink-0">
+                            <span className="text-[11px] font-semibold text-[#0f764a] dark:text-emerald-400 shrink-0">
                               {row.raportCard.status}
                             </span>
                           )}
                         </div>
-                        <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+                        <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                           <span>
                             {row.filledSubjectsCount}/{subjects.length} mapel · Avg {row.rataRata}
                           </span>
@@ -2190,7 +2190,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
               {/* Right Rapor Sheet & Sync Editor */}
               <div className="space-y-5 min-w-0 overflow-hidden">
                 {/* Student Header & Quick Actions */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 overflow-hidden">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 overflow-hidden">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
@@ -2201,12 +2201,12 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                             currentStudentIndex > 0 &&
                             setSelectedStudentId(leger.rows[currentStudentIndex - 1].student.id)
                           }
-                          className="rounded-md border border-slate-200 p-1 text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                          className="rounded-md border border-slate-200 dark:border-slate-800 p-1 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 disabled:opacity-40 cursor-pointer"
                           aria-label="Siswa sebelumnya"
                         >
                           <ChevronLeft className="h-4 w-4" />
                         </button>
-                        <span className="text-xs font-medium text-slate-500 tabular-nums">
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                           Siswa {currentStudentIndex + 1} dari {leger.rows.length}
                         </span>
                         <button
@@ -2218,19 +2218,19 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                             currentStudentIndex < leger.rows.length - 1 &&
                             setSelectedStudentId(leger.rows[currentStudentIndex + 1].student.id)
                           }
-                          className="rounded-md border border-slate-200 p-1 text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                          className="rounded-md border border-slate-200 dark:border-slate-800 p-1 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 disabled:opacity-40 cursor-pointer"
                           aria-label="Siswa berikutnya"
                         >
                           <ChevronRight className="h-4 w-4" />
                         </button>
                       </div>
-                      <h2 className="mt-2 text-lg font-bold text-slate-900 truncate">
+                      <h2 className="mt-2 text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
                         {activeLegerStudent.student.nama_lengkap}
                       </h2>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 tabular-nums">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                         <span>
                           NIS / NISN:{' '}
-                          <strong className="text-slate-900">
+                          <strong className="text-slate-900 dark:text-slate-100">
                             {[activeLegerStudent.student.nis, activeLegerStudent.student.nisn]
                               .filter(Boolean)
                               .join(' / ') || '—'}
@@ -2239,21 +2239,21 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                         <span>·</span>
                         <span>
                           Orang Tua/Wali:{' '}
-                          <strong className="text-slate-900">
+                          <strong className="text-slate-900 dark:text-slate-100">
                             {activeLegerStudent.student.nama_orang_tua || '—'}
                           </strong>
                         </span>
                         <span>·</span>
                         <span>
                           Rata-rata:{' '}
-                          <strong className="text-[#0f764a]">
+                          <strong className="text-[#0f764a] dark:text-emerald-400">
                             {activeLegerStudent.rataRata}
                           </strong>
                         </span>
                         <span>·</span>
                         <span>
                           Peringkat:{' '}
-                          <strong className="text-slate-900">
+                          <strong className="text-slate-900 dark:text-slate-100">
                             {activeLegerStudent.peringkat
                               ? `#${activeLegerStudent.peringkat} dari ${leger.rows.length}`
                               : '—'}
@@ -2297,8 +2297,8 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
 
                 {/* Section A: Sikap Spiritual & Sosial */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-                  <h3 className="text-sm font-bold text-slate-900">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                     A. Sikap Spiritual & Sosial
                   </h3>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -2322,13 +2322,13 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
 
                 {/* Section B: Nilai & Deskripsi Kompetensi (Synced Automatically) */}
-                <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                  <div className="flex flex-col gap-1 border-b border-slate-200 bg-slate-50 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+                  <div className="flex flex-col gap-1 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                         B. Nilai & Capaian Kompetensi (Otomatis dari Input Nilai Mapel)
                       </h3>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         Perubahan pada tab Input Nilai Mapel atau menu Laporan Hasil Belajar langsung
                         memperbarui tabel rapor ini.
                       </p>
@@ -2336,7 +2336,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs tabular-nums">
-                      <thead className="border-b border-slate-200 bg-slate-50/70 font-semibold text-slate-600">
+                      <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 font-semibold text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="px-3 py-2.5 w-10 text-center">No</th>
                           <th className="px-3 py-2.5 min-w-[170px]">Mata Pelajaran</th>
@@ -2347,26 +2347,26 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                           <th className="px-3 py-2.5 text-right w-24">Edit</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {subjects.map((subj, idx) => {
                           const gr = activeLegerStudent.subjectGrades[subj.id];
                           const matchedRep = subjectReportMap.get(subj.id);
                           const kkmVal = matchedRep?.kkm ?? subj.kkm ?? 75;
                           const hasScore = hasGradeRowInput(gr);
                           return (
-                            <tr key={subj.id} className="hover:bg-slate-50/60 align-top">
-                              <td className="px-3 py-2.5 text-center text-slate-500">{idx + 1}</td>
-                              <td className="px-3 py-2.5 font-semibold text-slate-900">
+                            <tr key={subj.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 align-top">
+                              <td className="px-3 py-2.5 text-center text-slate-500 dark:text-slate-400">{idx + 1}</td>
+                              <td className="px-3 py-2.5 font-semibold text-slate-900 dark:text-slate-100">
                                 {subj.nama_mapel}
                               </td>
-                              <td className="px-2 py-2.5 text-center text-slate-500">{kkmVal}</td>
-                              <td className="px-2 py-2.5 text-center font-bold text-slate-900">
+                              <td className="px-2 py-2.5 text-center text-slate-500 dark:text-slate-400">{kkmVal}</td>
+                              <td className="px-2 py-2.5 text-center font-bold text-slate-900 dark:text-slate-100">
                                 {hasScore && gr ? gr.nilai_akhir : '—'}
                               </td>
-                              <td className="px-2 py-2.5 text-center font-semibold text-slate-700">
+                              <td className="px-2 py-2.5 text-center font-semibold text-slate-700 dark:text-slate-300">
                                 {hasScore && gr ? gr.predikat : '—'}
                               </td>
-                              <td className="px-3 py-2.5 text-slate-600 leading-relaxed">
+                              <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300 leading-relaxed">
                                 {hasScore && gr
                                   ? gr.deskripsi_capaian.trim() ||
                                     `Ananda menunjukkan penguasaan ${
@@ -2381,7 +2381,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                                     setSubjectId(subj.id);
                                     setActiveTab('input-nilai');
                                   }}
-                                  className="text-xs font-semibold text-[#0f764a] hover:underline cursor-pointer"
+                                  className="text-xs font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                                 >
                                   {hasScore ? 'Ubah' : 'Isi Nilai'}
                                 </button>
@@ -2395,10 +2395,10 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
 
                 {/* Section C, D, E: Kokurikuler, Ekstrakurikuler, Prestasi */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <label className="text-sm font-bold text-slate-900">
+                      <label className="text-sm font-bold text-slate-900 dark:text-slate-100">
                         C. Kokurikuler / P5RA & KBC
                       </label>
                       <button
@@ -2408,7 +2408,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                             `${activeLegerStudent.student.nama_lengkap} berpartisipasi aktif dalam kegiatan kokurikuler madrasah, pembiasaan ibadah harian, serta penguatan profil pelajar Pancasila dan rahmatan lil alamin.`
                           )
                         }
-                        className="text-xs font-medium text-[#0f764a] hover:underline cursor-pointer"
+                        className="text-xs font-medium text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                       >
                         Isi Template Kokurikuler
                       </button>
@@ -2424,7 +2424,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                   {/* Ekstrakurikuler */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                         D. Kegiatan Ekstrakurikuler
                       </h3>
                       <Button
@@ -2442,7 +2442,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       </Button>
                     </div>
                     {ekstrakurikuler.length === 0 ? (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         Belum ada kegiatan ekstrakurikuler ditambahkan untuk siswa ini.
                       </p>
                     ) : (
@@ -2490,7 +2490,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                               onClick={() =>
                                 setEkstrakurikuler((prev) => prev.filter((_, i) => i !== idx))
                               }
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               aria-label="Hapus ekstrakurikuler"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -2502,10 +2502,10 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                   </div>
 
                   {/* Prestasi */}
-                  <div className="space-y-2.5 border-t border-slate-100 pt-4">
+                  <div className="space-y-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                        <Award className="h-4 w-4 text-[#a87b1b]" />
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                        <Award className="h-4 w-4 text-[#a87b1b] dark:text-amber-400" />
                         <span>E. Prestasi Peserta Didik (Opsional)</span>
                       </h3>
                       <Button
@@ -2520,7 +2520,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       </Button>
                     </div>
                     {prestasi.length === 0 ? (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         Belum ada catatan prestasi khusus pada semester ini.
                       </p>
                     ) : (
@@ -2557,7 +2557,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                               onClick={() =>
                                 setPrestasi((prev) => prev.filter((_, i) => i !== idx))
                               }
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               aria-label="Hapus prestasi"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -2570,14 +2570,14 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                 </div>
 
                 {/* Section F & G: Ketidakhadiran (Synced Absensi Siswa), Catatan Wali Kelas & Keputusan */}
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5">
                   <div className="space-y-3">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                           F. Ketidakhadiran (Terhubung ke Absensi Siswa)
                         </h3>
-                        <p className="text-xs text-slate-500 tabular-nums">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                           {activeLegerStudent.attendanceSynced.sourceLabel} · Hadir:{' '}
                           {activeLegerStudent.attendanceSynced.hadir} · Terlambat:{' '}
                           {activeLegerStudent.attendanceSynced.terlambat}
@@ -2641,7 +2641,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                     </div>
                   </div>
 
-                  <div className="space-y-4 border-t border-slate-100 pt-4">
+                  <div className="space-y-4 border-t border-slate-100 dark:border-slate-800 pt-4">
                     <Textarea
                       label="G. Catatan Wali Kelas"
                       rows={3}
@@ -2680,7 +2680,7 @@ export function GradeAndRaportPage({ onNavigate }: GradeAndRaportPageProps) {
                       />
                     </div>
 
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100 pt-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
                       <div className="w-full sm:w-48">
                         <Select
                           label="Status Rapor"

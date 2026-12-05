@@ -557,19 +557,19 @@ export function LearningContextPanel({
     : `Semester ${draftContext.semester || selectedYear?.semester || 'Ganjil'}`;
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
       {/* Header Strip */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-100 px-5 py-3.5 bg-slate-50/70">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-100 dark:border-slate-800 px-5 py-3.5 bg-slate-50/70 dark:bg-slate-800/55">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100/80 text-[#0f764a] shrink-0">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100/80 dark:bg-emerald-950/65 text-[#0f764a] dark:text-emerald-400 shrink-0">
             <SlidersHorizontal className="h-4 w-4" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {modeCfg.badgeLabel}
               </h2>
-              <span className="text-xs text-slate-500 truncate">
+              <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {curriculumProfile.shortLabel} ·{' '}
                 {selectedSubject?.nama_mapel || 'Belum pilih mapel'} ·{' '}
                 {selectedClass
@@ -580,7 +580,7 @@ export function LearningContextPanel({
               </span>
             </div>
             {linkedSourceLabel && (
-              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#0f764a]">
+              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">
                 <Link2 className="h-3 w-3 shrink-0" />
                 <span className="truncate">{linkedSourceLabel}</span>
               </p>
@@ -594,7 +594,7 @@ export function LearningContextPanel({
             size="sm"
             variant="outline"
             onClick={() => setRefModalOpen(true)}
-            icon={<FileUp className="h-3.5 w-3.5 text-[#0f764a]" />}
+            icon={<FileUp className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
           >
             Referensi ({selectedReferenceIds.length}/{referenceDocs.length})
           </Button>
@@ -611,7 +611,7 @@ export function LearningContextPanel({
       </div>
 
       {/* Saved Context Bar + AI Depth/Model */}
-      <div className="px-5 py-3 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white">
+      <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white dark:bg-slate-900">
         <div className="flex flex-wrap items-center gap-2 flex-1">
           <div className="w-full sm:w-72">
             <Select
@@ -669,7 +669,7 @@ export function LearningContextPanel({
 
         {!hideDepthAndModel && (
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-0.5">
               {(['Ringkas', 'Standar', 'Lengkap'] as DepthLevel[]).map((lvl) => (
                 <button
                   key={lvl}
@@ -678,7 +678,7 @@ export function LearningContextPanel({
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                     depth === lvl
                       ? 'bg-[#0f764a] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
                   {lvl}
@@ -700,14 +700,14 @@ export function LearningContextPanel({
 
       {/* Mode-Aware Editable Context Form */}
       {expanded && (
-        <div className="p-5 space-y-5 bg-white">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2.5">
-            <p className="text-xs text-slate-600 leading-relaxed">{modeCfg.hint}</p>
+        <div className="p-5 space-y-5 bg-white dark:bg-slate-900">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2.5">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{modeCfg.hint}</p>
             {hasFilteredFields && (
               <button
                 type="button"
                 onClick={() => setShowAllFields((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-[#0f764a] hover:text-[#0f764a] cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:border-[#0f764a] dark:hover:border-emerald-500 hover:text-[#0f764a] dark:hover:text-emerald-400 cursor-pointer shrink-0"
               >
                 {showAllFields ? (
                   <>
@@ -726,7 +726,7 @@ export function LearningContextPanel({
 
           {/* Section A: Identitas Satuan, Kelas & Kurikulum */}
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               1. Identitas Madrasah, Kelas &amp; Kurikulum
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -852,7 +852,7 @@ export function LearningContextPanel({
                   />
                 )}
                 {curriculumSpec && !isCustomCurriculum && (
-                  <p className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     {curriculumSpec.regulasi}
                   </p>
                 )}
@@ -862,8 +862,8 @@ export function LearningContextPanel({
 
           {/* Section B: Cakupan Waktu, Materi & Strategi Pembelajaran */}
           {showSectionB && (
-            <div className="space-y-3 border-t border-slate-100 pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <div className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 2. Cakupan Waktu, Materi &amp; Strategi Pembelajaran
               </h3>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -982,7 +982,7 @@ export function LearningContextPanel({
                         />
                       )}
                       {modelSpec && !isCustomModel && (
-                        <p className="text-[11px] leading-relaxed text-slate-500">
+                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                           Sintaks: {modelSpec.sintaks}
                         </p>
                       )}
@@ -1040,7 +1040,7 @@ export function LearningContextPanel({
                                 metode_pembelajaran: modelSpec.metodeRekomendasi,
                               }));
                             }}
-                            className="text-[11px] font-medium text-[#0f764a] hover:underline cursor-pointer text-left"
+                            className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer text-left"
                           >
                             Terapkan metode rekomendasi model ini
                           </button>
@@ -1053,8 +1053,8 @@ export function LearningContextPanel({
           )}
 
           {/* Section C: Acuan Kompetensi, Profil Siswa & Catatan */}
-          <div className="space-y-3 border-t border-slate-100 pt-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {showSectionB ? '3.' : '2.'} Acuan Kompetensi &amp; Catatan Tambahan
             </h3>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -1119,9 +1119,9 @@ export function LearningContextPanel({
           </div>
 
           {selectedReferenceIds.length > 0 && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-emerald-900">
+            <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/45 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-emerald-900 dark:text-emerald-200">
               <span className="inline-flex items-center gap-1.5">
-                <BookOpenCheck className="h-4 w-4 text-[#0f764a]" />
+                <BookOpenCheck className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />
                 Referensi aktif:{' '}
                 <strong>
                   {referenceDocs
@@ -1133,7 +1133,7 @@ export function LearningContextPanel({
               <button
                 type="button"
                 onClick={() => setRefModalOpen(true)}
-                className="font-semibold text-[#0f764a] hover:underline cursor-pointer shrink-0"
+                className="font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer shrink-0"
               >
                 Kelola
               </button>

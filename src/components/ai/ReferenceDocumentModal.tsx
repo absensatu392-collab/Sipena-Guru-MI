@@ -147,11 +147,11 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
       <div className="space-y-6">
         <form
           onSubmit={handleUpload}
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-4"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-4 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Pilih Berkas (PDF / DOCX / TXT, maks. 10 MB)
               </label>
               <input
@@ -159,7 +159,7 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
                 type="file"
                 accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
                 onChange={handleFileChange}
-                className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700 hover:file:bg-slate-100"
+                className="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:rounded-lg file:border file:border-slate-300 dark:file:border-slate-600 file:bg-white dark:file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700 dark:file:text-slate-200 hover:file:bg-slate-100 dark:hover:file:bg-slate-700"
                 required
               />
             </div>
@@ -173,15 +173,15 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={analyzeWithAi}
                 onChange={(e) => setAnalyzeWithAi(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0f764a] focus:ring-[#0f764a]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400 focus:ring-[#0f764a]"
               />
               <span className="inline-flex items-center gap-1">
-                <Sparkles className="h-3.5 w-3.5 text-[#a87b1b]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#a87b1b] dark:text-amber-400" />
                 Analisis ringkasan &amp; poin penting otomatis dengan Gemini AI
               </span>
             </label>
@@ -200,20 +200,20 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Pustaka Referensi Tersimpan ({referenceDocs.length})
             </h3>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Centang hingga 5 dokumen untuk disertakan ke prompt AI
             </span>
           </div>
 
           {referenceDocs.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
+            <p className="rounded-lg border border-dashed border-slate-200 dark:border-slate-800 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
               Belum ada dokumen referensi yang diunggah.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white max-h-80 overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-h-80 overflow-y-auto">
               {referenceDocs.map((ref) => {
                 const checked = selectedReferenceIds.includes(ref.id);
                 return (
@@ -223,20 +223,20 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleSelect(ref.id)}
-                        className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0f764a] focus:ring-[#0f764a]"
+                        className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400 focus:ring-[#0f764a]"
                       />
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-2">
-                          <FileText className="h-4 w-4 text-[#0f764a] shrink-0" />
-                          <span className="text-sm font-semibold text-slate-900 truncate">
+                          <FileText className="h-4 w-4 text-[#0f764a] dark:text-emerald-400 shrink-0" />
+                          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                             {ref.title}
                           </span>
-                          <span className="text-xs font-mono uppercase text-slate-500">
+                          <span className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
                             {ref.file_type}
                           </span>
                         </div>
                         {ref.summary && (
-                          <p className="text-xs text-slate-600 line-clamp-2">{ref.summary}</p>
+                          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">{ref.summary}</p>
                         )}
                         <p className="text-xs text-slate-400 tabular-nums">
                           {ref.detected_subject ? `${ref.detected_subject} · ` : ''}
@@ -249,7 +249,7 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
                     <button
                       type="button"
                       onClick={() => handleDelete(ref.id)}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       title="Hapus dokumen referensi"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -261,7 +261,7 @@ export function ReferenceDocumentModal({ open, onClose }: ReferenceDocumentModal
           )}
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 pt-3">
+        <div className="flex justify-end border-t border-slate-100 dark:border-slate-800 pt-3">
           <Button onClick={onClose}>Selesai</Button>
         </div>
       </div>

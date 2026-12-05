@@ -40,7 +40,7 @@ export interface LearningContextPayload {
   referenceTexts?: Array<{ title: string; summary?: string; excerpt: string }>;
 }
 
-const DEFAULT_TIMEOUT_MS = 150_000;
+const DEFAULT_TIMEOUT_MS = 95_000;
 
 function resolveThinkingConfig(
   model: string,
@@ -48,12 +48,7 @@ function resolveThinkingConfig(
   preferFast = false
 ): { thinkingLevel: ThinkingLevel } | undefined {
   const lower = model.toLowerCase();
-  if (
-    !lower.includes('flash') &&
-    !lower.includes('pro') &&
-    !lower.includes('gemini-4') &&
-    !lower.includes('gemini-3')
-  ) {
+  if (!lower.includes('gemini-4') && !lower.includes('gemini-3')) {
     return undefined;
   }
   if (preferFast || depth !== 'Lengkap') {
@@ -62,28 +57,44 @@ function resolveThinkingConfig(
   return { thinkingLevel: ThinkingLevel.MEDIUM };
 }
 
-async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+async function withTimeout<T>(
+  fn: (abortSignal: AbortSignal) => Promise<T>,
+  ms: number
+): Promise<T> {
+  const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeoutPromise = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).')), ms);
+    timer = setTimeout(() => {
+      const err = new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).');
+      controller.abort(err);
+      reject(err);
+    }, ms);
   });
   try {
-    return await Promise.race([promise, timeoutPromise]);
+    return await Promise.race([fn(controller.signal), timeoutPromise]);
   } finally {
     if (timer) clearTimeout(timer);
   }
 }
 
 async function callWithRetry<T>(
-  fn: () => Promise<T>,
-  retries = 2,
+  fn: (ctx: { abortSignal: AbortSignal; timeoutMs: number }) => Promise<T>,
+  retries = 1,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   providerLabel = 'AI'
 ): Promise<T> {
   let lastErr: unknown;
+  const overallStarted = Date.now();
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const remainingBudgetMs = timeoutMs - (Date.now() - overallStarted);
+    if (remainingBudgetMs < 5_000) {
+      break;
+    }
     try {
-      return await withTimeout(fn(), timeoutMs);
+      return await withTimeout(
+        (abortSignal) => fn({ abortSignal, timeoutMs: remainingBudgetMs }),
+        remainingBudgetMs
+      );
     } catch (err) {
       lastErr = err;
       const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
@@ -95,10 +106,11 @@ async function callWithRetry<T>(
         msg.includes('network') ||
         msg.includes('econnreset');
 
-      if (!retryable || attempt === retries) {
+      const enoughTimeLeft = Date.now() - overallStarted < timeoutMs * 0.55;
+      if (!retryable || attempt === retries || !enoughTimeLeft) {
         throw formatUniversalAiError(err, providerLabel);
       }
-      const backoffMs = 1200 * Math.pow(2, attempt);
+      const backoffMs = 800 * Math.pow(2, attempt);
       await new Promise((resolve) => setTimeout(resolve, backoffMs));
     }
   }
@@ -1478,45 +1490,53 @@ export async function generateDocument(params: {
   const thinkingConfig = resolveThinkingConfig(model, params.depth, preferFastThinking);
   const systemInstruction = buildMiSystemInstruction(params.context.kurikulum, params.context.fase);
 
+  const overallStarted = Date.now();
   let data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt: basePrompt,
         systemInstruction,
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       const parsed = parseJsonSafe(text, validator, params.jenisDokumen);
       return normalizeGeneratedTotals(params.jenisDokumen, parsed);
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
 
   if (enforceBoth && !hasBothSemesters(params.jenisDokumen, data)) {
-    const correctivePrompt = [
-      basePrompt,
-      `\nKOREKSI WAJIB: Dokumen "${params.jenisDokumen}" adalah dokumen TAHUNAN 1 tahun pelajaran penuh, tetapi hasil sebelumnya HANYA berisi 1 semester. Anda WAJIB melengkapi output sehingga memuat topik & alokasi JP untuk BOTH Semester "Ganjil" DAN Semester "Genap" secara proporsional (minimal 3 topik per semester)!`,
-    ].join('\n\n');
-    const retryThinking = resolveThinkingConfig(model, params.depth, true);
-    data = await callWithRetry(
-      async () => {
-        const text = await executeStructuredPrompt({
-          config: aiConfig,
-          prompt: correctivePrompt,
-          systemInstruction,
-          schema,
-          thinkingConfig: retryThinking,
-        });
-        const retried = parseJsonSafe(text, validator, params.jenisDokumen);
-        return normalizeGeneratedTotals(params.jenisDokumen, retried);
-      },
-      2,
-      DEFAULT_TIMEOUT_MS,
-      aiConfig.providerLabel
-    );
+    const remainingBudget = DEFAULT_TIMEOUT_MS - (Date.now() - overallStarted);
+    if (remainingBudget >= 20_000) {
+      const correctivePrompt = [
+        basePrompt,
+        `\nKOREKSI WAJIB: Dokumen "${params.jenisDokumen}" adalah dokumen TAHUNAN 1 tahun pelajaran penuh, tetapi hasil sebelumnya HANYA berisi 1 semester. Anda WAJIB melengkapi output sehingga memuat topik & alokasi JP untuk BOTH Semester "Ganjil" DAN Semester "Genap" secara proporsional (minimal 3 topik per semester)!`,
+      ].join('\n\n');
+      const retryThinking = resolveThinkingConfig(model, params.depth, true);
+      data = await callWithRetry(
+        async ({ abortSignal, timeoutMs }) => {
+          const text = await executeStructuredPrompt({
+            config: aiConfig,
+            prompt: correctivePrompt,
+            systemInstruction,
+            schema,
+            thinkingConfig: retryThinking,
+            timeoutMs,
+            abortSignal,
+          });
+          const retried = parseJsonSafe(text, validator, params.jenisDokumen);
+          return normalizeGeneratedTotals(params.jenisDokumen, retried);
+        },
+        0,
+        remainingBudget,
+        aiConfig.providerLabel
+      );
+    }
   }
 
   if (
@@ -1529,26 +1549,29 @@ export async function generateDocument(params: {
       params.options?.selectedTpCodes ?? [],
       params.options?.targetPertemuan
     );
-    if (!alignmentCheck.ok) {
+    const remainingBudget = DEFAULT_TIMEOUT_MS - (Date.now() - overallStarted);
+    if (!alignmentCheck.ok && remainingBudget >= 20_000) {
       const correctivePrompt = [
         basePrompt,
         `\nKOREKSI WAJIB KESESUAIAN TP/ATP: ${alignmentCheck.reason} Perbaiki output agar 100% sesuai dengan seluruh kode TP acuan dan jumlah pertemuan yang diminta!`,
       ].join('\n\n');
       const retryThinking = resolveThinkingConfig(model, params.depth, true);
       data = await callWithRetry(
-        async () => {
+        async ({ abortSignal, timeoutMs }) => {
           const text = await executeStructuredPrompt({
             config: aiConfig,
             prompt: correctivePrompt,
             systemInstruction,
             schema,
             thinkingConfig: retryThinking,
+            timeoutMs,
+            abortSignal,
           });
           const retried = parseJsonSafe(text, validator, params.jenisDokumen);
           return normalizeGeneratedTotals(params.jenisDokumen, retried);
         },
-        2,
-        DEFAULT_TIMEOUT_MS,
+        0,
+        remainingBudget,
         aiConfig.providerLabel
       );
     }
@@ -1600,17 +1623,19 @@ export async function reviseDocument(params: {
 
     const fastThinking = resolveThinkingConfig(model, 'Ringkas', true);
     const data = await callWithRetry(
-      async () => {
+      async ({ abortSignal, timeoutMs }) => {
         const text = await executeStructuredPrompt({
           config: aiConfig,
           prompt,
           systemInstruction,
           schema: sectionSchema,
           thinkingConfig: fastThinking,
+          timeoutMs,
+          abortSignal,
         });
         return parseJsonSafe(text, sectionZod, `Revisi Bagian ${params.targetSection}`);
       },
-      2,
+      1,
       DEFAULT_TIMEOUT_MS,
       aiConfig.providerLabel
     );
@@ -1641,18 +1666,20 @@ export async function reviseDocument(params: {
 
   const reviseThinking = resolveThinkingConfig(model, 'Standar', true);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
         systemInstruction,
         schema,
         thinkingConfig: reviseThinking,
+        timeoutMs,
+        abortSignal,
       });
       const parsed = parseJsonSafe(text, validator, `Revisi ${params.jenisDokumen}`);
       return normalizeGeneratedTotals(params.jenisDokumen, parsed);
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -1694,13 +1721,15 @@ export async function analyzeDocument(params: {
   ].join('\n\n');
 
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
         systemInstruction: buildMiSystemInstruction(),
         schema,
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        timeoutMs,
+        abortSignal,
       });
       return parseJsonSafe(text, analysisOutputZod, 'Analisis Dokumen');
     },
@@ -1839,13 +1868,15 @@ export async function generateAssessment(params: {
 
   const thinkingConfig = resolveThinkingConfig(model, params.depth);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
         systemInstruction: buildMiSystemInstruction(params.context.kurikulum, params.context.fase),
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       const parsed = parseJsonSafe(text, assessmentOutputZod, 'Asesmen');
       for (const q of parsed.questions) {
@@ -1858,7 +1889,7 @@ export async function generateAssessment(params: {
       }
       return parsed;
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -1931,17 +1962,19 @@ export async function generateWorksheet(params: {
 
   const thinkingConfig = resolveThinkingConfig(model, params.depth);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
         systemInstruction: buildMiSystemInstruction(params.context.kurikulum, params.context.fase),
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       return parseJsonSafe(text, worksheetOutputZod, 'LKPD');
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -2030,17 +2063,19 @@ export async function generateTeachingMaterial(params: {
 
   const thinkingConfig = resolveThinkingConfig(model, params.depth);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
         systemInstruction: buildMiSystemInstruction(params.context.kurikulum, params.context.fase),
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       return parseJsonSafe(text, teachingMaterialOutputZod, 'Bahan Ajar');
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -2099,17 +2134,19 @@ export async function chatAssistant(params: {
 
   const thinkingConfig = resolveThinkingConfig(model, 'Ringkas', true);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt: fullPrompt,
         systemInstruction: sysLines.join('\n'),
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       return parseJsonSafe(text, chatZod, 'AI Assistant');
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -2208,7 +2245,7 @@ export async function generateStudentReportDescriptions(params: {
 
   const thinkingConfig = resolveThinkingConfig(model, 'Ringkas', true);
   const data = await callWithRetry(
-    async () => {
+    async ({ abortSignal, timeoutMs }) => {
       const text = await executeStructuredPrompt({
         config: aiConfig,
         prompt,
@@ -2218,10 +2255,12 @@ export async function generateStudentReportDescriptions(params: {
         ),
         schema,
         thinkingConfig,
+        timeoutMs,
+        abortSignal,
       });
       return parseJsonSafe(text, reportZod, 'Laporan Hasil Belajar');
     },
-    2,
+    1,
     DEFAULT_TIMEOUT_MS,
     aiConfig.providerLabel
   );
@@ -2246,7 +2285,7 @@ export async function testApiKey(params: {
     overrideBaseUrl: params.baseUrl,
   });
   try {
-    return await withTimeout(executePlainConnectionTest(config), 25_000);
+    return await withTimeout(() => executePlainConnectionTest(config), 25_000);
   } catch (err) {
     throw formatUniversalAiError(err, config.providerLabel);
   }

@@ -31,10 +31,10 @@ const DEPRECATED_GEMINI_MODELS = new Set([
 ]);
 
 const ACTIVE_GEMINI_FALLBACK_MODELS = [
-  'gemini-4-hydrogen',
-  'gemini-3.1-flash-lite',
   'gemini-3.5-flash-lite',
   'gemini-3.5-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-4-hydrogen',
 ];
 
 function isServerAliasModel(model: string): boolean {
@@ -248,11 +248,45 @@ function extractErrorDetail(rawBody: string): string {
   return rawBody.slice(0, 260);
 }
 
+function createTimedAbortScope(
+  timeoutMs: number,
+  parentSignal?: AbortSignal
+): { signal: AbortSignal; didTimeout: () => boolean; cleanup: () => void } {
+  const controller = new AbortController();
+  let timedOut = false;
+  const onParentAbort = () => {
+    controller.abort(parentSignal?.reason ?? new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).'));
+  };
+  if (parentSignal) {
+    if (parentSignal.aborted) {
+      onParentAbort();
+    } else {
+      parentSignal.addEventListener('abort', onParentAbort, { once: true });
+    }
+  }
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort(new Error('Batas waktu tunggu permintaan model AI terlampaui (timeout).'));
+  }, Math.max(1000, timeoutMs));
+  return {
+    signal: controller.signal,
+    didTimeout: () => timedOut,
+    cleanup: () => {
+      clearTimeout(timer);
+      if (parentSignal) {
+        parentSignal.removeEventListener('abort', onParentAbort);
+      }
+    },
+  };
+}
+
 async function callOpenAiCompatible(params: {
   config: ResolvedAiConfig;
   systemInstruction: string;
   prompt: string;
   expectJson: boolean;
+  abortSignal?: AbortSignal;
+  timeoutMs?: number;
 }): Promise<string> {
   const endpoint = params.config.baseUrl.endsWith('/chat/completions')
     ? params.config.baseUrl
@@ -278,80 +312,105 @@ async function callOpenAiCompatible(params: {
       ...(useJsonFormat ? { response_format: { type: 'json_object' } } : {}),
     });
 
-  let res = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: makeBody(params.expectJson),
-  });
+  const scope = createTimedAbortScope(params.timeoutMs ?? 85_000, params.abortSignal);
+  try {
+    let res = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: makeBody(params.expectJson),
+      signal: scope.signal,
+    });
 
-  if (!res.ok && params.expectJson && res.status === 400) {
-    const errText = await res.text();
-    const lower = errText.toLowerCase();
-    if (lower.includes('response_format') || lower.includes('json_object')) {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers,
-        body: makeBody(false),
-      });
-    } else {
+    if (!res.ok && params.expectJson && res.status === 400) {
+      const errText = await res.text();
+      const lower = errText.toLowerCase();
+      if (lower.includes('response_format') || lower.includes('json_object')) {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers,
+          body: makeBody(false),
+          signal: scope.signal,
+        });
+      } else {
+        throw new Error(`HTTP ${res.status}: ${extractErrorDetail(errText)}`);
+      }
+    }
+
+    if (!res.ok) {
+      const errText = await res.text();
       throw new Error(`HTTP ${res.status}: ${extractErrorDetail(errText)}`);
     }
-  }
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`HTTP ${res.status}: ${extractErrorDetail(errText)}`);
+    const data = (await res.json()) as unknown;
+    const text = extractOpenAiContent(data);
+    if (!text.trim()) {
+      throw new Error('Provider AI mengembalikan respons kosong.');
+    }
+    return text;
+  } catch (err) {
+    if (scope.didTimeout()) {
+      throw new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).');
+    }
+    throw err;
+  } finally {
+    scope.cleanup();
   }
-
-  const data = (await res.json()) as unknown;
-  const text = extractOpenAiContent(data);
-  if (!text.trim()) {
-    throw new Error('Provider AI mengembalikan respons kosong.');
-  }
-  return text;
 }
 
 async function callAnthropic(params: {
   config: ResolvedAiConfig;
   systemInstruction: string;
   prompt: string;
+  abortSignal?: AbortSignal;
+  timeoutMs?: number;
 }): Promise<string> {
   const endpoint = params.config.baseUrl.endsWith('/messages')
     ? params.config.baseUrl
     : `${params.config.baseUrl}/messages`;
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'x-api-key': params.config.apiKey,
-      'anthropic-version': '2023-06-01',
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: params.config.model,
-      max_tokens: 8192,
-      system: params.systemInstruction,
-      messages: [{ role: 'user', content: params.prompt }],
-    }),
-  });
+  const scope = createTimedAbortScope(params.timeoutMs ?? 85_000, params.abortSignal);
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'x-api-key': params.config.apiKey,
+        'anthropic-version': '2023-06-01',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: params.config.model,
+        max_tokens: 8192,
+        system: params.systemInstruction,
+        messages: [{ role: 'user', content: params.prompt }],
+      }),
+      signal: scope.signal,
+    });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`HTTP ${res.status}: ${extractErrorDetail(errText)}`);
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`HTTP ${res.status}: ${extractErrorDetail(errText)}`);
+    }
+
+    const data = (await res.json()) as {
+      content?: Array<{ type?: string; text?: string }>;
+    };
+    const text = (data.content ?? [])
+      .filter((block) => block.type === 'text' && typeof block.text === 'string')
+      .map((block) => block.text ?? '')
+      .join('');
+
+    if (!text.trim()) {
+      throw new Error('Anthropic mengembalikan respons kosong.');
+    }
+    return text;
+  } catch (err) {
+    if (scope.didTimeout()) {
+      throw new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).');
+    }
+    throw err;
+  } finally {
+    scope.cleanup();
   }
-
-  const data = (await res.json()) as {
-    content?: Array<{ type?: string; text?: string }>;
-  };
-  const text = (data.content ?? [])
-    .filter((block) => block.type === 'text' && typeof block.text === 'string')
-    .map((block) => block.text ?? '')
-    .join('');
-
-  if (!text.trim()) {
-    throw new Error('Anthropic mengembalikan respons kosong.');
-  }
-  return text;
 }
 
 function getErrorLowerMessage(err: unknown): string {
@@ -409,6 +468,18 @@ function isThinkingUnsupportedError(lowerMsg: string): boolean {
   );
 }
 
+function isGeminiTimeoutError(lowerMsg: string): boolean {
+  return (
+    lowerMsg.includes('abort') ||
+    lowerMsg.includes('timeout') ||
+    lowerMsg.includes('timed out') ||
+    lowerMsg.includes('waktu tunggu') ||
+    lowerMsg.includes('etimedout') ||
+    lowerMsg.includes('deadline_exceeded') ||
+    lowerMsg.includes('504')
+  );
+}
+
 async function discoverGeminiTextModels(
   ai: GoogleGenAI,
   alreadyTried: Set<string>
@@ -450,9 +521,10 @@ async function discoverGeminiTextModels(
     candidates.sort((a, b) => {
       const score = (name: string) => {
         const l = name.toLowerCase();
-        if (l.includes('hydrogen') || l.includes('flash-lite')) return 0;
-        if (l.includes('flash')) return 1;
-        return 2;
+        if (l.includes('3.5-flash-lite') || l.includes('flash-lite')) return 0;
+        if (l.includes('3.5-flash') || l.includes('flash')) return 1;
+        if (l.includes('hydrogen')) return 2;
+        return 3;
       };
       return score(a) - score(b);
     });
@@ -465,7 +537,14 @@ async function discoverGeminiTextModels(
 async function runGeminiWithModelFallback(params: {
   apiKey: string;
   primaryModel: string;
-  invoke: (ai: GoogleGenAI, model: string, allowThinking: boolean) => Promise<string>;
+  totalTimeoutMs?: number;
+  abortSignal?: AbortSignal;
+  invoke: (
+    ai: GoogleGenAI,
+    model: string,
+    allowThinking: boolean,
+    abortSignal: AbortSignal
+  ) => Promise<string>;
 }): Promise<{ text: string; modelUsed: string }> {
   const ai = new GoogleGenAI({
     apiKey: params.apiKey,
@@ -484,44 +563,89 @@ async function runGeminiWithModelFallback(params: {
     )
   );
 
+  const totalBudgetMs = Math.max(15_000, params.totalTimeoutMs ?? 95_000);
+  const startedAt = Date.now();
   const triedModels = new Set<string>();
+  let timeoutErr: unknown = null;
   let quotaErr: unknown = null;
   let transientErr: unknown = null;
   let notFoundErr: unknown = null;
   let firstErr: unknown = null;
 
-  const attemptModel = async (m: string, allowThinking: boolean): Promise<string | null> => {
+  const attemptModel = async (
+    m: string,
+    allowThinking: boolean,
+    perAttemptCapMs: number
+  ): Promise<string | null> => {
     triedModels.add(m);
+    const elapsedMs = Date.now() - startedAt;
+    const remainingMs = totalBudgetMs - elapsedMs;
+    if (remainingMs <= 1_500 || params.abortSignal?.aborted) {
+      throw new Error('Batas waktu tunggu permintaan AI terlampaui (timeout).');
+    }
+    const effectiveTimeoutMs = Math.max(4_000, Math.min(perAttemptCapMs, remainingMs));
+    const scope = createTimedAbortScope(effectiveTimeoutMs, params.abortSignal);
     try {
-      const text = await params.invoke(ai, m, allowThinking);
+      const text = await params.invoke(ai, m, allowThinking, scope.signal);
       if (text.trim()) {
         return text;
       }
       return null;
     } catch (err) {
+      if (scope.didTimeout()) {
+        throw new Error(`Model ${m} melebihi batas waktu tunggu (${Math.round(effectiveTimeoutMs / 1000)}s timeout).`);
+      }
       const lower = getErrorLowerMessage(err);
-      if (allowThinking && isThinkingUnsupportedError(lower)) {
-        const retryText = await params.invoke(ai, m, false);
-        if (retryText.trim()) {
-          return retryText;
+      if (allowThinking && isThinkingUnsupportedError(lower) && !params.abortSignal?.aborted) {
+        const retryScope = createTimedAbortScope(
+          Math.max(4_000, totalBudgetMs - (Date.now() - startedAt)),
+          params.abortSignal
+        );
+        try {
+          const retryText = await params.invoke(ai, m, false, retryScope.signal);
+          if (retryText.trim()) {
+            return retryText;
+          }
+          return null;
+        } finally {
+          retryScope.cleanup();
         }
-        return null;
       }
       throw err;
+    } finally {
+      scope.cleanup();
     }
   };
 
-  for (const m of staticCandidates) {
+  for (let idx = 0; idx < staticCandidates.length; idx++) {
+    const m = staticCandidates[idx];
+    const hasRemaining = idx < staticCandidates.length - 1;
+    const remainingMs = totalBudgetMs - (Date.now() - startedAt);
+    if (remainingMs <= 1_500 || params.abortSignal?.aborted) {
+      break;
+    }
+    // Fail over promptly if the current model stalls while fast fallbacks are still available
+    const perAttemptCapMs = hasRemaining
+      ? Math.min(32_000, Math.max(10_000, Math.floor(remainingMs * 0.5)))
+      : remainingMs;
+
     try {
-      const text = await attemptModel(m, true);
+      const text = await attemptModel(m, true, perAttemptCapMs);
       if (text) {
         return { text, modelUsed: m };
       }
     } catch (err) {
       if (!firstErr) firstErr = err;
+      if (params.abortSignal?.aborted) {
+        throw err;
+      }
       const lower = getErrorLowerMessage(err);
       if (isGeminiAuthError(lower)) {
         throw err;
+      }
+      if (isGeminiTimeoutError(lower)) {
+        if (!timeoutErr) timeoutErr = err;
+        continue;
       }
       if (isGeminiQuotaError(lower)) {
         if (!quotaErr) quotaErr = err;
@@ -540,18 +664,27 @@ async function runGeminiWithModelFallback(params: {
   }
 
   // If static models were rejected as unavailable/404, discover supported models from the key
-  if (notFoundErr && !quotaErr && !transientErr) {
+  if (notFoundErr && !quotaErr && !transientErr && !timeoutErr && !params.abortSignal?.aborted) {
     const discovered = await discoverGeminiTextModels(ai, triedModels);
-    for (const m of discovered) {
+    for (let idx = 0; idx < discovered.length; idx++) {
+      const m = discovered[idx];
+      const remainingMs = totalBudgetMs - (Date.now() - startedAt);
+      if (remainingMs <= 2_000 || params.abortSignal?.aborted) break;
+      const capMs = idx < discovered.length - 1 ? Math.min(25_000, remainingMs) : remainingMs;
       try {
-        const text = await attemptModel(m, false);
+        const text = await attemptModel(m, false, capMs);
         if (text) {
           return { text, modelUsed: m };
         }
       } catch (err) {
+        if (params.abortSignal?.aborted) throw err;
         const lower = getErrorLowerMessage(err);
         if (isGeminiAuthError(lower)) {
           throw err;
+        }
+        if (isGeminiTimeoutError(lower)) {
+          if (!timeoutErr) timeoutErr = err;
+          continue;
         }
         if (isGeminiQuotaError(lower)) {
           if (!quotaErr) quotaErr = err;
@@ -572,6 +705,7 @@ async function runGeminiWithModelFallback(params: {
   throw (
     quotaErr ||
     transientErr ||
+    timeoutErr ||
     notFoundErr ||
     firstErr ||
     new Error('Gagal menghasilkan respons dari Gemini.')
@@ -584,16 +718,20 @@ export async function executeStructuredPrompt(params: {
   systemInstruction: string;
   schema: Schema;
   thinkingConfig?: { thinkingLevel: ThinkingLevel };
+  timeoutMs?: number;
+  abortSignal?: AbortSignal;
 }): Promise<string> {
   if (params.config.protocol === 'gemini') {
     const result = await runGeminiWithModelFallback({
       apiKey: params.config.apiKey,
       primaryModel: params.config.model,
-      invoke: async (ai, model, allowThinking) => {
+      totalTimeoutMs: params.timeoutMs,
+      abortSignal: params.abortSignal,
+      invoke: async (ai, model, allowThinking, abortSignal) => {
         const supportsThinking =
           allowThinking &&
           params.thinkingConfig &&
-          (model.includes('gemini-4') || model.includes('gemini-3') || model.includes('flash') || model.includes('pro'));
+          (model.includes('gemini-4') || model.includes('gemini-3'));
         const response = await ai.models.generateContent({
           model,
           contents: params.prompt,
@@ -601,6 +739,7 @@ export async function executeStructuredPrompt(params: {
             systemInstruction: params.systemInstruction,
             responseMimeType: 'application/json',
             responseSchema: params.schema,
+            abortSignal,
             ...(supportsThinking ? { thinkingConfig: params.thinkingConfig } : {}),
           },
         });
@@ -617,6 +756,8 @@ export async function executeStructuredPrompt(params: {
       config: params.config,
       systemInstruction: jsonSystem,
       prompt: params.prompt,
+      abortSignal: params.abortSignal,
+      timeoutMs: params.timeoutMs,
     });
   }
 
@@ -625,6 +766,8 @@ export async function executeStructuredPrompt(params: {
     systemInstruction: jsonSystem,
     prompt: params.prompt,
     expectJson: true,
+    abortSignal: params.abortSignal,
+    timeoutMs: params.timeoutMs,
   });
 }
 
@@ -641,10 +784,12 @@ export async function executePlainConnectionTest(config: ResolvedAiConfig): Prom
     const result = await runGeminiWithModelFallback({
       apiKey: config.apiKey,
       primaryModel: config.model,
-      invoke: async (ai, model) => {
+      totalTimeoutMs: 22_000,
+      invoke: async (ai, model, _allowThinking, abortSignal) => {
         const response = await ai.models.generateContent({
           model,
           contents: 'Test connection. Reply with "OK".',
+          config: { abortSignal },
         });
         return response.text ?? '';
       },
@@ -656,6 +801,7 @@ export async function executePlainConnectionTest(config: ResolvedAiConfig): Prom
       config,
       systemInstruction: 'Reply concisely with OK.',
       prompt: 'Test connection. Reply with "OK".',
+      timeoutMs: 22_000,
     });
   } else {
     text = await callOpenAiCompatible({
@@ -663,6 +809,7 @@ export async function executePlainConnectionTest(config: ResolvedAiConfig): Prom
       systemInstruction: 'Reply concisely with OK.',
       prompt: 'Test connection. Reply with "OK".',
       expectJson: false,
+      timeoutMs: 22_000,
     });
   }
 
@@ -707,7 +854,7 @@ export function formatUniversalAiError(err: unknown, providerLabel = 'AI'): Erro
       { statusCode: 400 }
     );
   }
-  if (lower.includes('timeout') || lower.includes('waktu tunggu')) {
+  if (isGeminiTimeoutError(lower)) {
     return Object.assign(
       new Error(
         'Permintaan ke AI melebihi batas waktu tunggu. Coba gunakan tingkat kedalaman Ringkas atau ulangi beberapa saat lagi.'

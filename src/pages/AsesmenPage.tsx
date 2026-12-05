@@ -611,10 +611,10 @@ export function AsesmenPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Generator Asesmen &amp; Bank Soal MI
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Buat asesmen Diagnostik, Formatif, atau Sumatif lengkap dengan kisi-kisi, kartu soal, kunci jawaban tervalidasi, dan pedoman penskoran.
         </p>
       </div>
@@ -640,11 +640,11 @@ export function AsesmenPage() {
             onAcknowledgeSync={() => handleSave(true)}
           />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <ClipboardCheck className="h-5 w-5 text-[#0f764a]" />
-                <h2 className="text-base font-semibold text-slate-900">Konfigurasi Paket Asesmen</h2>
+                <ClipboardCheck className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Konfigurasi Paket Asesmen</h2>
               </div>
               <div className="flex items-center gap-2">
                 {editingId && (
@@ -658,20 +658,20 @@ export function AsesmenPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs text-slate-700 space-y-1">
+            <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/45 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#0f764a]">
+                <span className="font-semibold text-[#0f764a] dark:text-emerald-400">
                   Kurikulum Acuan: {activeCurriculumProfile.shortLabel}
                 </span>
-                <span className="text-[11px] text-slate-500">{activeCurriculumProfile.regulasi}</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">{activeCurriculumProfile.regulasi}</span>
               </div>
               {selectedModule ? (
-                <p className="text-[11px] text-slate-700">
+                <p className="text-[11px] text-slate-700 dark:text-slate-300">
                   Tersinkron dengan Modul Ajar: <strong>{selectedModule.judul}</strong> · Model:{' '}
                   {selectedModule.model_pembelajaran || '—'} · Fase {selectedModule.fase}
                 </p>
               ) : (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Pilih Sumber Modul Ajar agar kisi-kisi, soal, dan rubrik otomatis mengacu pada TP dan materi modul.
                 </p>
               )}
@@ -758,7 +758,7 @@ export function AsesmenPage() {
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-700 mb-2">Bentuk Soal yang Disertakan</p>
+              <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">Bentuk Soal yang Disertakan</p>
               <div className="flex flex-wrap gap-2">
                 {QUESTION_TYPES.map((shape) => {
                   const checked = selectedShapes.includes(shape);
@@ -767,8 +767,8 @@ export function AsesmenPage() {
                       key={shape}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                         checked
-                          ? 'border-[#0f764a] bg-emerald-50 text-[#0f764a]'
-                          : 'border-slate-200 bg-white text-slate-600'
+                          ? 'border-[#0f764a] dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400'
+                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       <input
@@ -786,7 +786,7 @@ export function AsesmenPage() {
 
             {questions.length > 0 && (
               <>
-                <div className="pt-2 border-t border-slate-100">
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                   <Input
                     label="Judul Asesmen"
                     value={judul}
@@ -796,12 +796,12 @@ export function AsesmenPage() {
 
                 {/* Answer Key Validation Strip */}
                 {answerValidationErrors.length > 0 ? (
-                  <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 flex items-start gap-2 text-xs text-red-700">
+                  <div className="rounded-lg border border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/45 px-3.5 py-2.5 flex items-start gap-2 text-xs text-red-700 dark:text-red-400">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                     <span>{answerValidationErrors[0]}</span>
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 flex items-center gap-2 text-xs text-[#0f764a]">
+                  <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 px-3.5 py-2 flex items-center gap-2 text-xs text-[#0f764a] dark:text-emerald-400">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>
                       Validasi Kunci Jawaban Terpenuhi: Seluruh {questions.length} butir soal memiliki kunci jawaban dan skor maksimal (Total Skor:{' '}
@@ -814,7 +814,7 @@ export function AsesmenPage() {
                 )}
 
                 {/* Result Tabs */}
-                <div className="flex flex-wrap gap-1.5 border-b border-slate-100 pb-2.5">
+                <div className="flex flex-wrap gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
                   {[
                     { key: 'soal' as const, label: `Daftar Soal & Kunci (${questions.length})` },
                     { key: 'kartu' as const, label: 'Kartu Soal' },
@@ -829,7 +829,7 @@ export function AsesmenPage() {
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                         activeTab === t.key
                           ? 'bg-[#0f764a] text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       {t.label}
@@ -867,9 +867,9 @@ export function AsesmenPage() {
                       </Button>
                     </div>
                     {questions.map((q, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-4 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-[#0f764a]">
+                          <span className="text-xs font-bold text-[#0f764a] dark:text-emerald-400">
                             Soal #{idx + 1} · {q.bentuk_soal} · {q.level_kognitif}
                           </span>
                           <div className="flex items-center gap-2">
@@ -886,7 +886,7 @@ export function AsesmenPage() {
                                   )
                                 )
                               }
-                              className="w-16 rounded border border-slate-200 bg-white px-2 py-1 text-xs tabular-nums"
+                              className="w-16 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 text-xs tabular-nums"
                             />
                             <button
                               type="button"
@@ -897,7 +897,7 @@ export function AsesmenPage() {
                                     .map((row, i) => ({ ...row, nomor_soal: i + 1 }))
                                 )
                               }
-                              className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                              className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -940,7 +940,7 @@ export function AsesmenPage() {
                         {q.pasangan_menjodohkan.length > 0 && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             {q.pasangan_menjodohkan.map((pair, pIdx) => (
-                              <div key={pIdx} className="rounded border border-slate-200 bg-white p-2">
+                              <div key={pIdx} className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2">
                                 <strong>{pair.kiri}</strong> → {pair.kanan}
                               </div>
                             ))}
@@ -979,23 +979,23 @@ export function AsesmenPage() {
                 {activeTab === 'kartu' && (
                   <div className="space-y-4">
                     {questions.map((q) => (
-                      <div key={q.nomor_soal} className="rounded-lg border border-slate-300 bg-white p-4 text-xs space-y-2">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-2 font-bold text-slate-900">
+                      <div key={q.nomor_soal} className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-xs space-y-2">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2 font-bold text-slate-900 dark:text-slate-100">
                           <span>KARTU SOAL NOMOR {q.nomor_soal}</span>
                           <span>Level: {q.level_kognitif} · Skor Maks: {q.skor_maksimal}</span>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700 dark:text-slate-300">
                           <div><strong>Tujuan Pembelajaran:</strong> {q.tujuan_pembelajaran || '—'}</div>
                           <div><strong>Bentuk Soal:</strong> {q.bentuk_soal}</div>
                           <div className="sm:col-span-2"><strong>Indikator Soal:</strong> {q.indikator_soal || '—'}</div>
                         </div>
-                        <div className="rounded border border-slate-200 bg-slate-50 p-3 space-y-1.5">
-                          <p className="font-medium text-slate-900">{q.pertanyaan}</p>
+                        <div className="rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3 space-y-1.5">
+                          <p className="font-medium text-slate-900 dark:text-slate-100">{q.pertanyaan}</p>
                           {q.opsi_jawaban.map((op, i) => (
-                            <p key={i} className="pl-3 text-slate-700">{op}</p>
+                            <p key={i} className="pl-3 text-slate-700 dark:text-slate-300">{op}</p>
                           ))}
                         </div>
-                        <div className="text-emerald-800">
+                        <div className="text-emerald-800 dark:text-emerald-300">
                           <strong>Kunci Jawaban:</strong> {q.kunci_jawaban}
                         </div>
                       </div>
@@ -1004,9 +1004,9 @@ export function AsesmenPage() {
                 )}
 
                 {activeTab === 'kisi' && (
-                  <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                     <table className="w-full text-xs">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="p-2.5 text-left w-12">No</th>
                           <th className="p-2.5 text-left">Tujuan Pembelajaran</th>
@@ -1016,7 +1016,7 @@ export function AsesmenPage() {
                           <th className="p-2.5 text-left">Materi</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {kisiKisi.map((row, idx) => (
                           <tr key={idx} className="align-top">
                             <td className="p-2 font-mono">{row.nomor_soal}</td>
@@ -1065,13 +1065,13 @@ export function AsesmenPage() {
 
           {questions.length > 0 && (
             <div className="space-y-3">
-              <div className="flex items-center justify-end gap-3 text-xs text-slate-600">
+              <div className="flex items-center justify-end gap-3 text-xs text-slate-600 dark:text-slate-300">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={printTeacherMode}
                     onChange={(e) => setPrintTeacherMode(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#0f764a]"
+                    className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400"
                   />
                   <span>Sertakan Kisi-Kisi, Kunci Jawaban &amp; Rubrik saat Cetak (Mode Guru)</span>
                 </label>
@@ -1094,8 +1094,8 @@ export function AsesmenPage() {
         </div>
 
         {/* Saved List */}
-        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-          <h2 className="text-sm font-semibold text-slate-900">Asesmen Tersimpan ({assessments.length})</h2>
+        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Asesmen Tersimpan ({assessments.length})</h2>
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -1103,7 +1103,7 @@ export function AsesmenPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari asesmen..."
-              className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
             />
           </div>
 
@@ -1116,7 +1116,7 @@ export function AsesmenPage() {
               description="Buat paket asesmen Diagnostik, Formatif, atau Sumatif lalu simpan ke arsip."
             />
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[600px] overflow-y-auto">
               {filteredList.map((a) => (
                 <li key={a.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                   <button
@@ -1126,12 +1126,12 @@ export function AsesmenPage() {
                   >
                     <p
                       className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                        editingId === a.id ? 'text-[#0f764a]' : 'text-slate-900'
+                        editingId === a.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                       }`}
                     >
                       {a.judul}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       {a.jenis_asesmen} · {a.jumlah_soal} soal · {a.status}
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
@@ -1141,7 +1141,7 @@ export function AsesmenPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(a)}
-                    className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

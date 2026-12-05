@@ -197,8 +197,8 @@ export function TeachersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Data Guru</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Data Guru</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola identitas pendidik, NIP/NUPTK, pangkat golongan, dan status kepegawaian.
           </p>
         </div>
@@ -208,7 +208,7 @@ export function TeachersPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row gap-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -216,7 +216,7 @@ export function TeachersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama guru, NIP, NUPTK, atau jabatan..."
-            className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
           />
         </div>
         <div className="w-full sm:w-56">
@@ -253,9 +253,9 @@ export function TeachersPage() {
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3">Nama Lengkap</th>
                 <th className="px-4 py-3">NIP / NUPTK</th>
@@ -265,27 +265,27 @@ export function TeachersPage() {
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((teacher) => (
-                <tr key={teacher.id} className="hover:bg-slate-50/70">
+                <tr key={teacher.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
                   <td className="px-4 py-3">
-                    <div className="font-semibold text-slate-900">{teacher.nama_lengkap}</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-100">{teacher.nama_lengkap}</div>
                     {teacher.is_primary && (
-                      <div className="text-xs font-medium text-[#0f764a]">Profil Guru Utama</div>
+                      <div className="text-xs font-medium text-[#0f764a] dark:text-emerald-400">Profil Guru Utama</div>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-600 tabular-nums">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                     <div>NIP: {teacher.nip || '—'}</div>
                     <div className="text-slate-400">NUPTK: {teacher.nuptk || '—'}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="text-slate-800">{teacher.jabatan}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-slate-800 dark:text-slate-100">{teacher.jabatan}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       {teacher.pangkat_golongan || '—'}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-slate-700">{teacher.status_kepegawaian}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{teacher.status_kepegawaian}</td>
+                  <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
                     <div>{teacher.telepon || '—'}</div>
                     <div className="text-slate-400">{teacher.email || '—'}</div>
                   </td>
@@ -303,7 +303,7 @@ export function TeachersPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setDeleteTarget(teacher)}
-                        className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                         icon={<Trash2 className="h-3.5 w-3.5" />}
                       >
                         Hapus
@@ -405,18 +405,18 @@ export function TeachersPage() {
               />
             </div>
 
-            <label className="sm:col-span-2 flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 cursor-pointer">
+            <label className="sm:col-span-2 flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.is_primary}
                 onChange={(e) => setForm({ ...form, is_primary: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#0f764a] focus:ring-[#0f764a]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400 focus:ring-[#0f764a]"
               />
               <span>Jadikan sebagai Profil Guru Utama (default pada dokumen)</span>
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>

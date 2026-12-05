@@ -937,10 +937,10 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Nilai Asesmen Formatif (Per TP)
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Penilaian asesmen formatif berdasarkan Tujuan Pembelajaran (TP) dari mata pelajaran terpilih — disinkronkan ke Input Nilai &amp; Rapor Siswa serta dapat dicetak per TP maupun seluruh TP.
           </p>
         </div>
@@ -951,7 +951,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
               variant="outline"
               size="sm"
               onClick={() => onNavigate('input-nilai-rapot')}
-              icon={<BookOpenCheck className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<BookOpenCheck className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Leger &amp; Rapor Siswa
             </Button>
@@ -963,7 +963,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
             variant="outline"
             size="sm"
             onClick={handleExportExcel}
-            icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a]" />}
+            icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
           >
             {students.length > 0 ? 'Ekspor Excel (.xlsx)' : 'Template Excel (.xlsx)'}
           </Button>
@@ -972,7 +972,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
             size="sm"
             onClick={() => openPrintPreview('ALL')}
             disabled={students.length === 0}
-            icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a]" />}
+            icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
           >
             Cetak Seluruh TP
           </Button>
@@ -988,7 +988,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                 )
               }
               disabled={students.length === 0}
-              icon={<Printer className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<Printer className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Cetak {selectedTpFilter !== 'ALL' ? selectedTpFilter : 'Per TP'}
             </Button>
@@ -1005,7 +1005,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
       </div>
 
       {/* Identity & Context Card (Bobot Nilai removed) */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-6">
             <Input
@@ -1109,26 +1109,26 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
         </div>
 
         {/* Synced TP Overview Bar */}
-        <div className="border-t border-slate-100 pt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-2 text-xs text-slate-600">
-            <Target className="h-4 w-4 text-[#0f764a] shrink-0 mt-0.5" />
+        <div className="border-t border-slate-100 dark:border-slate-800 pt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <Target className="h-4 w-4 text-[#0f764a] dark:text-emerald-400 shrink-0 mt-0.5" />
             {activeTpItems.length > 0 ? (
               <div>
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
                   {activeTpItems.length} Tujuan Pembelajaran (TP)
                 </span>{' '}
                 tersinkron otomatis dari mata pelajaran{' '}
-                <strong className="text-slate-800">{selectedSubject?.nama_mapel || 'terpilih'}</strong>. Klik kode TP di bawah atau filter pada tabel untuk fokus menilai/mencetak per TP.
+                <strong className="text-slate-800 dark:text-slate-100">{selectedSubject?.nama_mapel || 'terpilih'}</strong>. Klik kode TP di bawah atau filter pada tabel untuk fokus menilai/mencetak per TP.
               </div>
             ) : (
               <div>
                 Belum ada dokumen TP untuk mata pelajaran{' '}
-                <strong className="text-slate-800">{selectedSubject?.nama_mapel || 'terpilih'}</strong>.{' '}
+                <strong className="text-slate-800 dark:text-slate-100">{selectedSubject?.nama_mapel || 'terpilih'}</strong>.{' '}
                 {onNavigate ? (
                   <button
                     type="button"
                     onClick={() => onNavigate('planning-tp')}
-                    className="font-semibold text-[#0f764a] hover:underline cursor-pointer"
+                    className="font-semibold text-[#0f764a] dark:text-emerald-400 hover:underline cursor-pointer"
                   >
                     Susun TP di menu Perencanaan (TP) →
                   </button>
@@ -1157,8 +1157,8 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
               onClick={() => setSelectedTpFilter('ALL')}
               className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedTpFilter === 'ALL'
-                  ? 'border-[#0f764a] bg-[#0f764a] text-white'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  ? 'border-[#0f764a] dark:border-emerald-500 bg-[#0f764a] text-white'
+                  : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               Semua TP ({activeTpItems.length})
@@ -1176,8 +1176,8 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                   title={tp.tujuan}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#0f764a] bg-emerald-50 text-[#0f764a] font-semibold'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-[#0f764a] dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400 font-semibold'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
                   }`}
                 >
                   {tp.kode_tp}
@@ -1190,40 +1190,40 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
 
       {/* Analytics Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>Jumlah Siswa</span>
-            <Users className="h-4 w-4 text-[#0f764a]" />
+            <Users className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{analytics.total}</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{analytics.total}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>Rata-rata {analytics.labelScope}</span>
-            <BarChart3 className="h-4 w-4 text-[#0f764a]" />
+            <BarChart3 className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{analytics.avg}</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{analytics.avg}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>Tertinggi / Terendah</span>
-            <Award className="h-4 w-4 text-[#a87b1b]" />
+            <Award className="h-4 w-4 text-[#a87b1b] dark:text-amber-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {analytics.max}{' '}
             <span className="text-sm font-normal text-slate-400">/ {analytics.min}</span>
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>
               Ketuntasan {analytics.labelScope} (KKM {kkm})
             </span>
-            <CheckCircle2 className="h-4 w-4 text-[#0f764a]" />
+            <CheckCircle2 className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#0f764a] tabular-nums">
+          <p className="mt-1.5 text-2xl font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
             {analytics.tuntasPct}%
-            <span className="ml-2 text-xs font-medium text-slate-500">
+            <span className="ml-2 text-xs font-medium text-slate-500 dark:text-slate-400">
               ({analytics.tuntas} Tuntas · {analytics.perluBimbingan} Bimbingan)
             </span>
           </p>
@@ -1231,15 +1231,15 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
       </div>
 
       {/* Student Formative Grades Table & Per-TP Print Toolbar */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
               {focusedTpItem
                 ? `Penilaian Formatif — ${focusedTpItem.kode_tp}`
                 : 'Daftar Nilai Asesmen Formatif Per TP'}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {focusedTpItem
                 ? focusedTpItem.tujuan || 'Fokus input dan cetak untuk 1 Tujuan Pembelajaran.'
                 : 'Isi nilai untuk setiap TP; rata-rata formatif siswa terhitung otomatis tanpa bobot nilai.'}
@@ -1259,7 +1259,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
               variant="outline"
               loading={loadingRoster}
               onClick={handleLoadFromRoster}
-              icon={<UsersRound className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<UsersRound className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Muat dari Daftar Siswa
             </Button>
@@ -1275,7 +1275,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
               size="sm"
               variant="outline"
               onClick={addEmptyStudent}
-              icon={<Plus className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<Plus className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Tambah Siswa
             </Button>
@@ -1293,9 +1293,9 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
 
         {/* Dedicated Print / View Scope Bar (Per TP vs Seluruh TP) */}
         {activeTpItems.length > 0 && (
-          <div className="flex flex-col gap-2 border-b border-slate-100 bg-white px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700">Tampilan Tabel:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">Tampilan Tabel:</span>
               <select
                 aria-label="Filter TP yang ditampilkan"
                 value={selectedTpFilter}
@@ -1304,7 +1304,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                   setSelectedTpFilter(val);
                   if (val !== 'ALL') setSinglePrintTpPicker(val);
                 }}
-                className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#0f764a] focus:outline-none max-w-[320px]"
+                className="h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 text-xs text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none max-w-[320px]"
               >
                 <option value="ALL">Seluruh TP ({activeTpItems.length} TP)</option>
                 {activeTpItems.map((tp) => (
@@ -1317,13 +1317,13 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700">Cetak / PDF / Word:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">Cetak / PDF / Word:</span>
               <Button
                 size="sm"
                 variant="outline"
                 disabled={students.length === 0}
                 onClick={() => openPrintPreview('ALL')}
-                icon={<Printer className="h-3.5 w-3.5 text-[#0f764a]" />}
+                icon={<Printer className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
               >
                 Seluruh TP
               </Button>
@@ -1332,7 +1332,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                   aria-label="Pilih TP untuk dicetak"
                   value={singlePrintTpPicker || activeTpItems[0]?.kode_tp || ''}
                   onChange={(e) => setSinglePrintTpPicker(e.target.value)}
-                  className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700 focus:border-[#0f764a] focus:outline-none max-w-[180px]"
+                  className="h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 text-xs text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none max-w-[180px]"
                 >
                   {activeTpItems.map((tp) => (
                     <option key={tp.kode_tp} value={tp.kode_tp}>
@@ -1395,7 +1395,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                 <tr>
                   <th className="p-2.5 w-8">No</th>
                   <th className="p-2.5 min-w-[170px]">Nama Siswa &amp; NISN</th>
@@ -1403,17 +1403,17 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                     visibleTpColumns.map((tp) => (
                       <th key={tp.kode_tp} className="p-2.5 min-w-[130px]" title={tp.tujuan}>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-bold text-[#0f764a]">{tp.kode_tp}</span>
+                          <span className="font-bold text-[#0f764a] dark:text-emerald-400">{tp.kode_tp}</span>
                           <button
                             type="button"
                             onClick={() => openPrintPreview(tp.kode_tp)}
                             title={`Cetak nilai formatif khusus ${tp.kode_tp}`}
-                            className="rounded p-0.5 text-slate-400 hover:bg-emerald-50 hover:text-[#0f764a] cursor-pointer"
+                            className="rounded p-0.5 text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-[#0f764a] dark:hover:text-emerald-400 cursor-pointer"
                           >
                             <Printer className="h-3 w-3" />
                           </button>
                         </div>
-                        <div className="text-[10px] font-normal text-slate-500 truncate max-w-[140px]">
+                        <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400 truncate max-w-[140px]">
                           {tp.tujuan || 'Tujuan Pembelajaran'}
                         </div>
                       </th>
@@ -1427,7 +1427,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                   <th className="p-2.5 w-10" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {students.map((row, idx) => {
                   const focusedRawScore = focusedTpItem
                     ? row.tp_scores?.[focusedTpItem.kode_tp]
@@ -1441,22 +1441,22 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                       : getScoreBadgeMetrics(statusScore, kkm);
 
                   return (
-                    <tr key={row.id} className="align-top hover:bg-slate-50/50">
-                      <td className="p-2.5 tabular-nums text-slate-500">{idx + 1}</td>
+                    <tr key={row.id} className="align-top hover:bg-slate-50/50 dark:hover:bg-slate-800/50">
+                      <td className="p-2.5 tabular-nums text-slate-500 dark:text-slate-400">{idx + 1}</td>
                       <td className="p-2.5 space-y-1">
                         <input
                           type="text"
                           value={row.nama_siswa}
                           onChange={(e) => updateStudentRow(row.id, { nama_siswa: e.target.value })}
                           placeholder="Nama lengkap siswa"
-                          className="w-full rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-slate-900 focus:border-[#0f764a] focus:outline-none"
+                          className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                         />
                         <input
                           type="text"
                           value={row.nisn}
                           onChange={(e) => updateStudentRow(row.id, { nisn: e.target.value })}
                           placeholder="NISN (opsional)"
-                          className="w-full rounded border border-slate-200 px-2 py-1 text-[11px] text-slate-600 focus:border-[#0f764a] focus:outline-none"
+                          className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-[11px] text-slate-600 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                         />
                       </td>
                       {visibleTpColumns.length > 0 ? (
@@ -1477,7 +1477,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                                   updateStudentTpScore(row.id, tp.kode_tp, e.target.value)
                                 }
                                 placeholder="0–100"
-                                className="w-full rounded border border-slate-200 px-2 py-1 text-xs tabular-nums focus:border-[#0f764a] focus:outline-none"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-xs tabular-nums focus:border-[#0f764a] focus:outline-none"
                               />
                             </td>
                           );
@@ -1494,25 +1494,25 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                                 nilai_formatif: clampScore(Number(e.target.value) || 0),
                               })
                             }
-                            className="w-full rounded border border-slate-200 px-2 py-1 text-xs tabular-nums focus:border-[#0f764a] focus:outline-none"
+                            className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-xs tabular-nums focus:border-[#0f764a] focus:outline-none"
                           />
                         </td>
                       )}
-                      <td className="p-2.5 text-center font-bold text-sm text-[#0f764a] tabular-nums pt-3">
+                      <td className="p-2.5 text-center font-bold text-sm text-[#0f764a] dark:text-emerald-400 tabular-nums pt-3">
                         {row.nilai_formatif}
                       </td>
                       <td className="p-2.5 tabular-nums">
-                        <div className="font-bold text-xs text-slate-900">
+                        <div className="font-bold text-xs text-slate-900 dark:text-slate-100">
                           Predikat:{' '}
-                          <span className="text-[#0f764a]">{rowBadge.predikat}</span>
+                          <span className="text-[#0f764a] dark:text-emerald-400">{rowBadge.predikat}</span>
                         </div>
                         <div
                           className={`text-[11px] font-semibold ${
                             rowBadge.status === 'Tuntas'
-                              ? 'text-[#0f764a]'
+                              ? 'text-[#0f764a] dark:text-emerald-400'
                               : rowBadge.status === 'Belum Dinilai'
                               ? 'text-slate-400'
-                              : 'text-[#a87b1b]'
+                              : 'text-[#a87b1b] dark:text-amber-400'
                           }`}
                         >
                           {rowBadge.status}
@@ -1526,21 +1526,21 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                             updateStudentRow(row.id, { deskripsi_capaian: e.target.value })
                           }
                           placeholder="Deskripsi capaian TP / umpan balik formatif..."
-                          className="w-full rounded border border-slate-200 px-2 py-1 text-xs text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                          className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                         />
                         <input
                           type="text"
                           value={row.catatan_guru}
                           onChange={(e) => updateStudentRow(row.id, { catatan_guru: e.target.value })}
                           placeholder="Catatan tindak lanjut / penguatan..."
-                          className="w-full rounded border border-slate-200 px-2 py-1 text-[11px] text-slate-700 focus:border-[#0f764a] focus:outline-none"
+                          className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-[11px] text-slate-700 dark:text-slate-300 focus:border-[#0f764a] focus:outline-none"
                         />
                       </td>
                       <td className="p-2.5 text-center">
                         <button
                           type="button"
                           onClick={() => removeStudentRow(row.id)}
-                          className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           title="Hapus baris siswa"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -1554,7 +1554,7 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
           </div>
         )}
 
-        <div className="border-t border-slate-100 p-4">
+        <div className="border-t border-slate-100 dark:border-slate-800 p-4">
           <Textarea
             label="Catatan Umum & Analisis Asesmen Formatif Kelas"
             rows={3}
@@ -1566,14 +1566,14 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
       </section>
 
       {/* Saved Reports List */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-        <h2 className="text-sm font-bold text-slate-900">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
           Riwayat Data Nilai Tersimpan ({savedReports.length})
         </h2>
         {loading ? (
           <LoadingState rows={3} />
         ) : savedReports.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Belum ada data asesmen formatif tersimpan. Simpan lembar di atas agar muncul di daftar ini, tersinkron ke Rapor Siswa, dan masuk ke Arsip Dokumen.
           </p>
         ) : (
@@ -1583,33 +1583,33 @@ export function StudentReportPage({ onNavigate }: { onNavigate?: (route: AppRout
                 key={rep.id}
                 className={`rounded-xl border p-4 flex flex-col justify-between gap-3 ${
                   activeId === rep.id
-                    ? 'border-[#0f764a] bg-emerald-50/40'
-                    : 'border-slate-200 bg-slate-50/60'
+                    ? 'border-[#0f764a] dark:border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/35'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50'
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-semibold">
-                    <span className="text-[#0f764a]">
+                    <span className="text-[#0f764a] dark:text-emerald-400">
                       Semester {rep.semester} · Fase {rep.fase}
                     </span>
-                    <span className="text-slate-500">{rep.status}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{rep.status}</span>
                   </div>
-                  <h3 className="text-xs font-bold text-slate-900">{dedupeClassText(rep.judul)}</h3>
-                  <p className="text-xs text-slate-600 tabular-nums">
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100">{dedupeClassText(rep.judul)}</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                     {rep.students.length} siswa · KKM {rep.kkm} · v{rep.version_number}
                   </p>
                   <p className="text-[11px] text-slate-400 tabular-nums">
                     {formatDateTimeId(rep.updatedAt)}
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
                   <Button size="sm" variant="outline" onClick={() => handleLoadReport(rep)}>
                     Buka &amp; Edit
                   </Button>
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(rep)}
-                    className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                     title="Hapus data nilai"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

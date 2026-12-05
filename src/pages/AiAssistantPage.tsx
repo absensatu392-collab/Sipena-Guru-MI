@@ -291,10 +291,10 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
     <div className="space-y-4">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             AI Assistant Guru Madrasah Ibtidaiyah
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Diskusi kurikulum MI, susun draf materi, soal, ide LKPD, dan gunakan hasilnya langsung sebagai perangkat ajar.
           </p>
         </div>
@@ -304,7 +304,7 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
             size="sm"
             variant="outline"
             onClick={() => setRefModalOpen(true)}
-            icon={<FileUp className="h-3.5 w-3.5 text-[#0f764a]" />}
+            icon={<FileUp className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
           >
             Referensi ({selectedReferenceIds.length}/{referenceDocs.length})
           </Button>
@@ -325,7 +325,7 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Conversation Sidebar */}
-        <aside className="lg:col-span-3 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 space-y-3 h-fit">
+        <aside className="lg:col-span-3 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 h-fit">
           <Button className="w-full" size="sm" onClick={handleNewConversation} icon={<MessageSquarePlus className="h-4 w-4" />}>
             Percakapan Baru
           </Button>
@@ -333,18 +333,18 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
           {loadingConvos ? (
             <LoadingState rows={3} />
           ) : conversations.length === 0 ? (
-            <p className="py-6 text-center text-xs text-slate-500">
+            <p className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
               Belum ada riwayat percakapan. Mulai ketik pertanyaan di sebelah kanan.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-[520px] overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[520px] overflow-y-auto">
               {conversations.map((c) => (
                 <li key={c.id} className="py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                   <button
                     type="button"
                     onClick={() => setActiveConvoId(c.id)}
                     className={`text-left w-full min-w-0 flex-1 cursor-pointer rounded-lg p-1.5 ${
-                      activeConvoId === c.id ? 'bg-emerald-50/80 text-[#0f764a]' : 'hover:bg-slate-50'
+                      activeConvoId === c.id ? 'bg-emerald-50/80 dark:bg-emerald-950/55 text-[#0f764a] dark:text-emerald-400' : 'hover:bg-slate-50 dark:hover:bg-slate-800/80'
                     }`}
                   >
                     <p className="text-xs font-semibold truncate">{c.title}</p>
@@ -355,7 +355,7 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(c)}
-                    className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -366,11 +366,11 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
         </aside>
 
         {/* Main Chat Area */}
-        <section className="lg:col-span-9 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white flex flex-col min-h-[620px] max-h-[76vh]">
+        <section className="lg:col-span-9 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col min-h-[620px] max-h-[76vh]">
           {/* Active Context & Model Strip */}
-          <div className="border-b border-slate-100 px-5 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
-            <div className="min-w-0 text-xs text-slate-600 break-words">
-              <span className="font-semibold text-slate-900">Konteks Aktif:</span> {subjName} ·{' '}
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/55">
+            <div className="min-w-0 text-xs text-slate-600 dark:text-slate-300 break-words">
+              <span className="font-semibold text-slate-900 dark:text-slate-100">Konteks Aktif:</span> {subjName} ·{' '}
               {clsInfo ? formatClassLabel(clsInfo, 'paren') : `Fase ${draftContext.fase}`}
               {draftContext.materi_pokok ? ` · ${draftContext.materi_pokok}` : ''}
             </div>
@@ -402,7 +402,7 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
                       type="button"
                       disabled={sending}
                       onClick={() => sendMessage(qp)}
-                      className="text-left rounded-lg border border-slate-200 bg-slate-50 hover:border-[#0f764a] hover:bg-emerald-50/40 px-3 py-2 text-xs text-slate-700 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="text-left rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 hover:border-[#0f764a] dark:hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/40 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {qp}
                     </button>
@@ -419,33 +419,33 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
                     className={`max-w-[85%] rounded-xl px-4 py-3 text-sm space-y-2.5 ${
                       msg.role === 'user'
                         ? 'bg-[#0f764a] text-white'
-                        : 'border border-slate-200 bg-slate-50 text-slate-800'
+                        : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-100'
                     }`}
                   >
                     <div className="whitespace-pre-wrap leading-relaxed">{msg.content}</div>
 
                     {msg.role === 'assistant' && (
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 text-xs">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 text-xs">
                         <button
                           type="button"
                           onClick={() => handleCopy(msg.id, msg.content)}
-                          className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                         >
-                          {copiedId === msg.id ? <Check className="h-3 w-3 text-[#0f764a]" /> : <Copy className="h-3 w-3" />}
+                          {copiedId === msg.id ? <Check className="h-3 w-3 text-[#0f764a] dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
                           <span>{copiedId === msg.id ? 'Disalin' : 'Salin'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleUseAsDocument(msg, false)}
-                          className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                         >
-                          <FilePlus2 className="h-3 w-3 text-[#0f764a]" />
+                          <FilePlus2 className="h-3 w-3 text-[#0f764a] dark:text-emerald-400" />
                           <span>Simpan ke Arsip</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleUseAsDocument(msg, true)}
-                          className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-[#0f764a] hover:bg-emerald-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 font-medium text-[#0f764a] dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 cursor-pointer"
                         >
                           <span>Gunakan di Generator {msg.suggested_doc_type || 'Modul Ajar'}</span>
                           <ArrowRight className="h-3 w-3" />
@@ -458,7 +458,7 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
             )}
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
                   AI Assistant sedang menyusun jawaban sesuai konteks MI...
                 </div>
               </div>
@@ -466,14 +466,14 @@ export function AiAssistantPage({ onNavigate }: AiAssistantPageProps) {
           </div>
 
           {/* Input Bar */}
-          <form onSubmit={handleSubmit} className="border-t border-slate-200 p-4 bg-white flex gap-2.5">
+          <form onSubmit={handleSubmit} className="border-t border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-900 flex gap-2.5">
             <input
               type="text"
               value={inputText}
               disabled={sending}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Tulis pertanyaan, minta draf materi/soal, atau instruksi revisi dokumen..."
-              className="flex-1 rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-[#0f764a]/15 disabled:bg-slate-50"
+              className="flex-1 rounded-lg border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 text-sm focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-[#0f764a]/15 disabled:bg-slate-50 dark:disabled:bg-slate-800/70"
             />
             <Button type="submit" loading={sending} disabled={!inputText.trim() || sending} icon={<Send className="h-4 w-4" />}>
               Kirim

@@ -188,29 +188,29 @@ const STYLE_VISUAL_META: Record<
   }
 > = {
   Madrasah: {
-    borderClass: 'border-emerald-300',
-    badgeClass: 'text-[#0f764a]',
+    borderClass: 'border-emerald-300 dark:border-emerald-700/80',
+    badgeClass: 'text-[#0f764a] dark:text-emerald-400',
     fontLabel: 'Times New Roman · Aksen Hijau Zamrud & Emas',
     previewBarClass: 'bg-[#0f764a]',
     description: 'Tampilan resmi bernuansa hijau madrasah dengan garis kop emas dan header tabel tegas.',
   },
   Formal: {
-    borderClass: 'border-slate-300',
-    badgeClass: 'text-slate-900',
+    borderClass: 'border-slate-300 dark:border-slate-700',
+    badgeClass: 'text-slate-900 dark:text-slate-100',
     fontLabel: 'Times New Roman · Garis Ganda Resmi Dinas',
     previewBarClass: 'bg-slate-800',
     description: 'Tata letak klasik hitam-putih standar naskah dinas Kementerian Agama RI.',
   },
   Minimalis: {
-    borderClass: 'border-slate-200',
-    badgeClass: 'text-slate-700',
+    borderClass: 'border-slate-200 dark:border-slate-800',
+    badgeClass: 'text-slate-700 dark:text-slate-300',
     fontLabel: 'Plus Jakarta Sans · Bersih & Ringan',
     previewBarClass: 'bg-slate-500',
     description: 'Spasi lega dengan garis pembatas halus untuk bahan bacaan, LKPD, dan catatan ringkas.',
   },
   Modern: {
-    borderClass: 'border-teal-300',
-    badgeClass: 'text-teal-700',
+    borderClass: 'border-teal-300 dark:border-teal-700/80',
+    badgeClass: 'text-teal-700 dark:text-teal-400',
     fontLabel: 'Plus Jakarta Sans · Kontemporer Teal',
     previewBarClass: 'bg-teal-700',
     description: 'Tipografi modern beraksen teal terstruktur untuk modul ajar dan portofolio kreatif.',
@@ -474,15 +474,15 @@ export function TemplatesPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Galeri Template Dokumen &amp; Keterhubungan
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Pilih desain tampilan ekspor (Formal, Minimalis, Modern, Madrasah), kelola 14 kategori template MI, dan pantau relasi perangkat ajar.
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 gap-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 gap-1">
           {[
             { key: 'templates' as const, label: `Galeri Template (${templates.length})`, icon: LayoutTemplate },
             { key: 'lineage' as const, label: `Keterhubungan (${relationships.length})`, icon: GitBranch },
@@ -495,7 +495,7 @@ export function TemplatesPage() {
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                  activeTab === tab.key ? 'bg-[#0f764a] text-white' : 'text-slate-600 hover:bg-slate-100'
+                  activeTab === tab.key ? 'bg-[#0f764a] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -511,16 +511,16 @@ export function TemplatesPage() {
       ) : activeTab === 'templates' ? (
         <div className="space-y-6">
           {/* 4 Design Styles Gallery */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Palette className="h-4 w-4 text-[#0f764a]" />
-                <h2 className="text-sm font-bold text-slate-900">
+                <Palette className="h-4 w-4 text-[#0f764a] dark:text-emerald-400" />
+                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   4 Tema Desain Ekspor Dokumen (Word .docx &amp; PDF)
                 </h2>
               </div>
-              <span className="text-xs text-slate-500">
-                Desain bawaan aktif: <strong className="text-[#0f764a]">{defaultDesignStyle}</strong>
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Desain bawaan aktif: <strong className="text-[#0f764a] dark:text-emerald-400">{defaultDesignStyle}</strong>
               </span>
             </div>
 
@@ -533,8 +533,8 @@ export function TemplatesPage() {
                     key={style.value}
                     className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                       isActive
-                        ? `${visual.borderClass} bg-emerald-50/30 ring-1 ring-[#0f764a]/30`
-                        : 'border-slate-200 bg-slate-50/50'
+                        ? `${visual.borderClass} bg-emerald-50/30 dark:bg-emerald-950/30 ring-1 ring-[#0f764a]/30`
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/45'
                     }`}
                   >
                     <div className="space-y-2">
@@ -542,13 +542,13 @@ export function TemplatesPage() {
                       <div className="flex items-center justify-between gap-2">
                         <h3 className={`text-sm font-bold ${visual.badgeClass}`}>{style.label}</h3>
                         {isActive && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0f764a]">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0f764a] dark:text-emerald-400">
                             <Check className="h-3 w-3" /> Bawaan
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] font-medium text-slate-500">{visual.fontLabel}</p>
-                      <p className="text-xs text-slate-600 leading-relaxed">{visual.description}</p>
+                      <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{visual.fontLabel}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{visual.description}</p>
                     </div>
                     <Button
                       size="sm"
@@ -564,7 +564,7 @@ export function TemplatesPage() {
           </section>
 
           {/* Filter Bar for 14 Categories + 4 Design Styles */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-2xl">
               <Select
                 aria-label="Filter Kategori Template"
@@ -603,7 +603,7 @@ export function TemplatesPage() {
 
           {/* Saved Personal Templates */}
           <section className="space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
               Template Pribadi Tersimpan ({filteredTemplates.length})
             </h2>
             {filteredTemplates.length === 0 ? (
@@ -626,11 +626,11 @@ export function TemplatesPage() {
                 {filteredTemplates.map((tpl) => (
                   <article
                     key={tpl.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#0f764a]">
+                        <span className="text-[11px] font-semibold text-[#0f764a] dark:text-emerald-400">
                           {tpl.jenis_dokumen} · {tpl.design_style}
                           {tpl.is_default ? ' · Standar Aktif' : ''}
                         </span>
@@ -638,7 +638,7 @@ export function TemplatesPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(tpl)}
-                            className="p-1.5 rounded text-slate-400 hover:text-[#0f764a] cursor-pointer"
+                            className="p-1.5 rounded text-slate-400 hover:text-[#0f764a] dark:hover:text-emerald-400 cursor-pointer"
                             title="Edit template"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -646,17 +646,17 @@ export function TemplatesPage() {
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(tpl)}
-                            className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                            className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                             title="Hapus template"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
                       </div>
-                      <h3 className="text-sm font-bold text-slate-900">{tpl.nama_template}</h3>
-                      {tpl.deskripsi && <p className="text-xs text-slate-600">{tpl.deskripsi}</p>}
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{tpl.nama_template}</h3>
+                      {tpl.deskripsi && <p className="text-xs text-slate-600 dark:text-slate-300">{tpl.deskripsi}</p>}
                       {tpl.struktur_bagian.length > 0 && (
-                        <ol className="text-xs text-slate-600 list-decimal pl-4 space-y-0.5 pt-1">
+                        <ol className="text-xs text-slate-600 dark:text-slate-300 list-decimal pl-4 space-y-0.5 pt-1">
                           {tpl.struktur_bagian.slice(0, 5).map((b, i) => (
                             <li key={i}>{b}</li>
                           ))}
@@ -668,7 +668,7 @@ export function TemplatesPage() {
                         </ol>
                       )}
                     </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+                    <div className="flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-2.5">
                       <span className="text-[11px] text-slate-400 tabular-nums">
                         {formatDateTimeId(tpl.updatedAt)}
                       </span>
@@ -687,12 +687,12 @@ export function TemplatesPage() {
           </section>
 
           {/* 14-Category MI Standard Presets */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Katalog 14 Kategori Template Standar Madrasah Ibtidaiyah ({filteredPresets.length})
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 Mencakup CP, TP, ATP, PROTA, PROMES, KKTP, Modul Ajar, Asesmen, Kisi-kisi, Kartu Soal, LKPD, Bahan Ajar, Jurnal Guru, dan Laporan Hasil Belajar.
               </p>
             </div>
@@ -700,16 +700,16 @@ export function TemplatesPage() {
               {filteredPresets.map((preset) => (
                 <div
                   key={preset.nama_template}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                      <span className="text-[#a87b1b]">Template {preset.jenis_dokumen}</span>
-                      <span className="text-slate-500">Desain {preset.design_style}</span>
+                      <span className="text-[#a87b1b] dark:text-amber-400">Template {preset.jenis_dokumen}</span>
+                      <span className="text-slate-500 dark:text-slate-400">Desain {preset.design_style}</span>
                     </div>
-                    <h3 className="text-xs font-bold text-slate-900">{preset.nama_template}</h3>
-                    <p className="text-xs text-slate-600">{preset.deskripsi}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100">{preset.nama_template}</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">{preset.deskripsi}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Bagian: {preset.struktur_bagian.slice(0, 3).join(' · ')}
                       {preset.struktur_bagian.length > 3 ? '...' : ''}
                     </p>
@@ -726,7 +726,7 @@ export function TemplatesPage() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleInstallPreset(preset)}
-                      icon={<Sparkles className="h-3.5 w-3.5 text-[#0f764a]" />}
+                      icon={<Sparkles className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                     >
                       Simpan ke Koleksi
                     </Button>
@@ -737,7 +737,7 @@ export function TemplatesPage() {
           </section>
         </div>
       ) : activeTab === 'lineage' ? (
-        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
           {relationships.length === 0 ? (
             <div className="p-8">
               <EmptyState
@@ -749,25 +749,25 @@ export function TemplatesPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                   <tr>
                     <th className="p-3 text-left">Dokumen Induk (Sumber)</th>
                     <th className="p-3 text-left">Dokumen Turunan (Target)</th>
                     <th className="p-3 text-left">Terakhir Disinkronkan</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {relationships.map((rel) => (
                     <tr key={rel.id}>
                       <td className="p-3">
-                        <span className="font-semibold text-[#0f764a]">{rel.source_type}</span> ·{' '}
-                        <span className="text-slate-900">{rel.source_title || rel.source_id}</span>
+                        <span className="font-semibold text-[#0f764a] dark:text-emerald-400">{rel.source_type}</span> ·{' '}
+                        <span className="text-slate-900 dark:text-slate-100">{rel.source_title || rel.source_id}</span>
                       </td>
                       <td className="p-3">
-                        <span className="font-semibold text-[#a87b1b]">{rel.target_type}</span> ·{' '}
-                        <span className="text-slate-900">{rel.target_title || rel.target_id}</span>
+                        <span className="font-semibold text-[#a87b1b] dark:text-amber-400">{rel.target_type}</span> ·{' '}
+                        <span className="text-slate-900 dark:text-slate-100">{rel.target_title || rel.target_id}</span>
                       </td>
-                      <td className="p-3 text-slate-500 tabular-nums">{formatDateTimeId(rel.synced_at)}</td>
+                      <td className="p-3 text-slate-500 dark:text-slate-400 tabular-nums">{formatDateTimeId(rel.synced_at)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -776,7 +776,7 @@ export function TemplatesPage() {
           )}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
           {aiLogs.length === 0 ? (
             <div className="p-8">
               <EmptyState
@@ -788,7 +788,7 @@ export function TemplatesPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                   <tr>
                     <th className="p-3 text-left">Waktu</th>
                     <th className="p-3 text-left">Jenis Dokumen</th>
@@ -798,26 +798,26 @@ export function TemplatesPage() {
                     <th className="p-3 text-left">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {aiLogs.map((log) => (
                     <tr key={log.id}>
-                      <td className="p-3 text-slate-500 tabular-nums whitespace-nowrap">
+                      <td className="p-3 text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
                         {formatDateTimeId(log.createdAt)}
                       </td>
-                      <td className="p-3 font-semibold text-slate-900">{log.jenis_dokumen}</td>
-                      <td className="p-3 text-slate-600 max-w-md truncate">{log.prompt_summary || '—'}</td>
-                      <td className="p-3 font-mono text-slate-700">{log.model_name}</td>
-                      <td className="p-3 tabular-nums text-slate-600">
+                      <td className="p-3 font-semibold text-slate-900 dark:text-slate-100">{log.jenis_dokumen}</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-300 max-w-md truncate">{log.prompt_summary || '—'}</td>
+                      <td className="p-3 font-mono text-slate-700 dark:text-slate-300">{log.model_name}</td>
+                      <td className="p-3 tabular-nums text-slate-600 dark:text-slate-300">
                         {log.duration_ms ? `${(log.duration_ms / 1000).toFixed(1)} dtk` : '—'}
                       </td>
                       <td className="p-3">
                         <span
                           className={`font-semibold ${
                             log.status === 'success'
-                              ? 'text-[#0f764a]'
+                              ? 'text-[#0f764a] dark:text-emerald-400'
                               : log.status === 'error'
-                              ? 'text-red-600'
-                              : 'text-amber-700'
+                              ? 'text-red-600 dark:text-red-400'
+                              : 'text-amber-700 dark:text-amber-400'
                           }`}
                         >
                           {log.status === 'success' ? 'Berhasil' : log.status === 'error' ? 'Gagal' : 'Proses'}
@@ -882,16 +882,16 @@ export function TemplatesPage() {
             value={catatanFormat}
             onChange={(e) => setCatatanFormat(e.target.value)}
           />
-          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={isDefault}
               onChange={(e) => setIsDefault(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-[#0f764a]"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400"
             />
             <span>Jadikan sebagai template standar untuk kategori dokumen ini</span>
           </label>
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
               Batal
             </Button>

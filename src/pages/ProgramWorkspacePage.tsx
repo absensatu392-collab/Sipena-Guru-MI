@@ -1183,15 +1183,15 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Program Pembelajaran MI
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola Kalender Pendidikan, Rincian Pekan Efektif (RPE), Program Tahunan (PROTA), Program Semester (PROMES), dan KKTP.
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 gap-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 gap-1">
           {[
             { key: 'program-kaldik' as const, label: 'Kalender Pendidikan', icon: Calendar },
             { key: 'program-rpe' as const, label: 'RPE', icon: CalendarClock },
@@ -1207,7 +1207,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 type="button"
                 onClick={() => onNavigate(tab.key)}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  active ? 'bg-[#0f764a] text-white' : 'text-slate-600 hover:bg-slate-100'
+                  active ? 'bg-[#0f764a] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -1282,11 +1282,11 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
               onAcknowledgeSync={() => handleSavePROTA(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CalendarRange className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">Generator Program Tahunan (PROTA)</h2>
+                  <CalendarRange className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Generator Program Tahunan (PROTA)</h2>
                 </div>
                 <div className="flex items-center gap-2">
                   {editingProtaId && (
@@ -1339,10 +1339,10 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 />
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 {protaAtpId ? (
                   <span>
-                    Kesinambungan aktif: <strong className="text-[#0f764a]">ATP &rarr; PROTA</strong> (
+                    Kesinambungan aktif: <strong className="text-[#0f764a] dark:text-emerald-400">ATP &rarr; PROTA</strong> (
                     {atpList.find((a) => a.id === protaAtpId)?.judul || 'ATP Terpilih'})
                   </span>
                 ) : (
@@ -1353,23 +1353,23 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Semester Ganjil</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">{protaJpGanjil} JP</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Semester Ganjil</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">{protaJpGanjil} JP</p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Semester Genap</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">{protaJpGenap} JP</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Semester Genap</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">{protaJpGenap} JP</p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Total JP Tahunan</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">{protaJpGanjil + protaJpGenap} JP</p>
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Total JP Tahunan</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">{protaJpGanjil + protaJpGenap} JP</p>
                 </div>
               </div>
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-800">Tabel Program Tahunan ({protaRows.length} baris)</h3>
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Tabel Program Tahunan ({protaRows.length} baris)</h3>
                   <Button
                     type="button"
                     size="sm"
@@ -1394,13 +1394,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 </div>
 
                 {protaRows.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih ATP acuan atau langsung klik &ldquo;Susun PROTA dengan AI&rdquo;.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                     <table className="w-full text-xs">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="p-2.5 text-left w-28">Semester</th>
                           <th className="p-2.5 text-left">Materi Pokok</th>
@@ -1410,7 +1410,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                           <th className="p-2.5 w-10"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {protaRows.map((row, idx) => (
                           <tr key={idx} className="align-top">
                             <td className="p-2">
@@ -1423,7 +1423,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs bg-white"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs bg-white dark:bg-slate-900"
                               >
                                 <option value="Ganjil">Ganjil</option>
                                 <option value="Genap">Genap</option>
@@ -1438,7 +1438,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, materi_pokok: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1450,7 +1450,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, tujuan_pembelajaran: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1466,7 +1466,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-2">
@@ -1478,14 +1478,14 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, keterangan: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
                               <button
                                 type="button"
                                 onClick={() => setProtaRows((prev) => prev.filter((_, i) => i !== idx))}
-                                className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1515,8 +1515,8 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">PROTA Tersimpan ({protaList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">PROTA Tersimpan ({protaList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -1524,7 +1524,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari PROTA..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1533,7 +1533,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<CalendarRange className="h-5 w-5" />} title="Belum ada PROTA tersimpan" description="Susun PROTA tahunan lalu simpan ke arsip." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as AnnualProgram[]).map((p) => {
                   const parentAtp = p.atp_id ? atpList.find((a) => a.id === p.atp_id) : undefined;
                   const parentChanged =
@@ -1548,13 +1548,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                         onClick={() => loadProtaIntoEditor(p)}
                         className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                       >
-                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingProtaId === p.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingProtaId === p.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {p.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {p.rows.length} topik · {p.total_jp_tahunan} JP · {p.status}
                         </p>
-                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700' : parentAtp ? 'text-[#0f764a]' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700 dark:text-amber-400' : parentAtp ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'}`}>
                           {parentChanged
                             ? `Induk ATP diperbarui (${parentAtp.judul})`
                             : parentAtp
@@ -1566,7 +1566,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                       <button
                         type="button"
                         onClick={() => setDeleteTarget({ kind: 'PROTA', id: p.id, judul: p.judul })}
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1590,11 +1590,11 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
               onAcknowledgeSync={() => handleSavePROMES(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CalendarCheck className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">Generator Program Semester (PROMES)</h2>
+                  <CalendarCheck className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Generator Program Semester (PROMES)</h2>
                 </div>
                 <div className="flex items-center gap-2">
                   {editingPromesId && (
@@ -1712,11 +1712,11 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 />
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 {promesProtaId || promesAtpId || promesRpeId ? (
                   <span>
                     Kesinambungan aktif:{' '}
-                    <strong className="text-[#0f764a]">
+                    <strong className="text-[#0f764a] dark:text-emerald-400">
                       {[
                         promesRpeId ? 'RPE' : null,
                         promesAtpId ? 'ATP' : null,
@@ -1758,9 +1758,9 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Matriks Bulan &amp; Minggu Efektif · Total{' '}
-                    <span className="text-[#0f764a] tabular-nums">
+                    <span className="text-[#0f764a] dark:text-emerald-400 tabular-nums">
                       {promesRows.reduce((a, b) => a + (Number(b.alokasi_jp) || 0), 0)} JP
                     </span>
                   </h3>
@@ -1788,13 +1788,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 </div>
 
                 {promesRows.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih PROTA/ATP, tentukan hari efektif, lalu klik &ldquo;Susun PROMES dengan AI&rdquo;.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto border border-slate-200 rounded-lg">
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
                     <table className="w-full text-xs">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
                         <tr>
                           <th className="p-2.5 text-left">Materi Pokok</th>
                           <th className="p-2.5 text-left">Tujuan Pembelajaran</th>
@@ -1804,7 +1804,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                           <th className="p-2.5 w-10"></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {promesRows.map((row, idx) => (
                           <tr key={idx} className="align-top">
                             <td className="p-2">
@@ -1816,7 +1816,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, materi_pokok: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1828,7 +1828,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, tujuan_pembelajaran: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1844,7 +1844,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     )
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs tabular-nums"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs tabular-nums"
                               />
                             </td>
                             <td className="p-2">
@@ -1856,7 +1856,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, bulan: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
@@ -1868,14 +1868,14 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                                     prev.map((r, i) => (i === idx ? { ...r, minggu_efektif: e.target.value } : r))
                                   )
                                 }
-                                className="w-full rounded border border-slate-200 px-2 py-1.5 text-xs"
+                                className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1.5 text-xs"
                               />
                             </td>
                             <td className="p-2">
                               <button
                                 type="button"
                                 onClick={() => setPromesRows((prev) => prev.filter((_, i) => i !== idx))}
-                                className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1905,8 +1905,8 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">PROMES Tersimpan ({promesList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">PROMES Tersimpan ({promesList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -1914,7 +1914,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari PROMES..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1923,7 +1923,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<CalendarCheck className="h-5 w-5" />} title="Belum ada PROMES tersimpan" description="Susun PROMES bulanan lalu simpan ke arsip." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as SemesterProgram[]).map((p) => {
                   const parentProta = p.prota_id ? protaList.find((x) => x.id === p.prota_id) : undefined;
                   const parentAtp = p.atp_id ? atpList.find((a) => a.id === p.atp_id) : undefined;
@@ -1940,13 +1940,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                         onClick={() => loadPromesIntoEditor(p)}
                         className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                       >
-                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingPromesId === p.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingPromesId === p.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {p.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           Smt {p.semester} · {p.hari_efektif} hari · {p.total_jp} JP
                         </p>
-                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700' : primaryParent ? 'text-[#0f764a]' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700 dark:text-amber-400' : primaryParent ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'}`}>
                           {parentChanged
                             ? `Induk diperbarui (${primaryParent.judul})`
                             : parentProta
@@ -1960,7 +1960,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                       <button
                         type="button"
                         onClick={() => setDeleteTarget({ kind: 'PROMES', id: p.id, judul: p.judul })}
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1984,11 +1984,11 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
               onAcknowledgeSync={() => handleSaveKKTP(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CheckSquare className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">Generator Kriteria Ketercapaian (KKTP)</h2>
+                  <CheckSquare className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Generator Kriteria Ketercapaian (KKTP)</h2>
                 </div>
                 <div className="flex items-center gap-2">
                   {editingKktpId && (
@@ -2057,10 +2057,10 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 />
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 {kktpTpId ? (
                   <span>
-                    Kesinambungan aktif: <strong className="text-[#0f764a]">TP &rarr; KKTP</strong> (
+                    Kesinambungan aktif: <strong className="text-[#0f764a] dark:text-emerald-400">TP &rarr; KKTP</strong> (
                     {tpList.find((t) => t.id === kktpTpId)?.judul || 'TP Terpilih'})
                   </span>
                 ) : (
@@ -2079,7 +2079,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Kriteria &amp; Deskripsi Capaian per TP ({kktpRows.length})
                   </h3>
                   <Button
@@ -2109,13 +2109,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 </div>
 
                 {kktpRows.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih TP induk dan pendekatan KKTP, lalu klik &ldquo;Susun KKTP dengan AI&rdquo;.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {kktpRows.map((row, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
                           <div className="w-32">
                             <Input
@@ -2131,7 +2131,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                           <button
                             type="button"
                             onClick={() => setKktpRows((prev) => prev.filter((_, i) => i !== idx))}
-                            className="p-2 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                            className="p-2 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -2253,8 +2253,8 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">KKTP Tersimpan ({kktpList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">KKTP Tersimpan ({kktpList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -2262,7 +2262,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari KKTP..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -2271,7 +2271,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<CheckSquare className="h-5 w-5" />} title="Belum ada KKTP tersimpan" description="Susun KKTP berdasarkan TP lalu simpan ke arsip." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as LearningCriterion[]).map((k) => {
                   const parentTp = k.tp_id ? tpList.find((t) => t.id === k.tp_id) : undefined;
                   const parentChanged =
@@ -2286,13 +2286,13 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                         onClick={() => loadKktpIntoEditor(k)}
                         className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                       >
-                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingKktpId === k.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingKktpId === k.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {k.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {k.pendekatan} · {k.rows.length} kriteria · {k.status}
                         </p>
-                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700' : parentTp ? 'text-[#0f764a]' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700 dark:text-amber-400' : parentTp ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'}`}>
                           {parentChanged
                             ? `Induk TP diperbarui (${parentTp.judul})`
                             : parentTp
@@ -2304,7 +2304,7 @@ export function ProgramWorkspacePage({ activeTab, onNavigate }: ProgramWorkspace
                       <button
                         type="button"
                         onClick={() => setDeleteTarget({ kind: 'KKTP', id: k.id, judul: k.judul })}
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

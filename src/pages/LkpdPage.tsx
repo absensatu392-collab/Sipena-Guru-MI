@@ -450,10 +450,10 @@ export function LkpdPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Generator LKPD (Lembar Kerja Peserta Didik)
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Buat LKPD 12 komponen yang ramah anak MI, mendukung aktivitas individu &amp; kelompok, serta terhubung dengan Modul Ajar.
         </p>
       </div>
@@ -479,11 +479,11 @@ export function LkpdPage() {
             onAcknowledgeSync={() => handleSave(true)}
           />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <NotebookPen className="h-5 w-5 text-[#0f764a]" />
-                <h2 className="text-base font-semibold text-slate-900">Editor LKPD 12 Komponen</h2>
+                <NotebookPen className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Editor LKPD 12 Komponen</h2>
               </div>
               <div className="flex items-center gap-2">
                 {editingId && (
@@ -497,20 +497,20 @@ export function LkpdPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs text-slate-700 space-y-1">
+            <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/45 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#0f764a]">
+                <span className="font-semibold text-[#0f764a] dark:text-emerald-400">
                   Kurikulum Acuan: {activeCurriculumProfile.shortLabel}
                 </span>
-                <span className="text-[11px] text-slate-500">{activeCurriculumProfile.regulasi}</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">{activeCurriculumProfile.regulasi}</span>
               </div>
               {selectedModule ? (
-                <p className="text-[11px] text-slate-700">
+                <p className="text-[11px] text-slate-700 dark:text-slate-300">
                   Tersinkron dengan Modul Ajar: <strong>{selectedModule.judul}</strong> · Model:{' '}
                   {selectedModule.model_pembelajaran || '—'} · Fase {selectedModule.fase}
                 </p>
               ) : (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Hubungkan ke Modul Ajar agar langkah kegiatan, alat/bahan, dan refleksi LKPD selaras otomatis.
                 </p>
               )}
@@ -670,8 +670,8 @@ export function LkpdPage() {
           )}
         </div>
 
-        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-          <h2 className="text-sm font-semibold text-slate-900">LKPD Tersimpan ({worksheets.length})</h2>
+        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">LKPD Tersimpan ({worksheets.length})</h2>
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -679,7 +679,7 @@ export function LkpdPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari LKPD..."
-              className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
             />
           </div>
 
@@ -692,7 +692,7 @@ export function LkpdPage() {
               description="Buat LKPD interaktif untuk peserta didik MI lalu simpan ke arsip."
             />
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[600px] overflow-y-auto">
               {filteredList.map((w) => (
                 <li key={w.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                   <button
@@ -702,12 +702,12 @@ export function LkpdPage() {
                   >
                     <p
                       className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                        editingId === w.id ? 'text-[#0f764a]' : 'text-slate-900'
+                        editingId === w.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                       }`}
                     >
                       {w.judul}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Fase {w.fase} · {w.status}
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
@@ -717,7 +717,7 @@ export function LkpdPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(w)}
-                    className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

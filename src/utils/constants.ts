@@ -522,6 +522,8 @@ export const DOCUMENT_KINDS: DocumentKind[] = [
   'Laporan Hasil Belajar',
   'Rapor Siswa',
   'Bimbingan Konseling',
+  'Bukti Kinerja dan PKB',
+  'Jadwal Mengajar',
 ];
 
 export const KEPEGAWAIAN_OPTIONS = [
@@ -579,6 +581,8 @@ export const TEMPLATE_CATEGORIES = [
   'Laporan Hasil Belajar',
   'Rapor Siswa',
   'Bimbingan Konseling',
+  'Bukti Kinerja dan PKB',
+  'Jadwal Mengajar',
 ] as const;
 
 export function getFaseByTingkat(tingkat: number): FaseType {

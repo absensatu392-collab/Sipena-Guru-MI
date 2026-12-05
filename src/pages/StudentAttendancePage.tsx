@@ -91,47 +91,47 @@ const STATUS_OPTIONS: Array<{
   {
     value: 'Hadir',
     short: 'H',
-    activeClass: 'bg-[#0f764a] text-white border-[#0f764a]',
-    textClass: 'text-[#0f764a] font-semibold',
+    activeClass: 'bg-[#0f764a] text-white border-[#0f764a] dark:border-emerald-500',
+    textClass: 'text-[#0f764a] dark:text-emerald-400 font-semibold',
   },
   {
     value: 'Terlambat',
     short: 'T',
     activeClass: 'bg-amber-600 text-white border-amber-600',
-    textClass: 'text-amber-700 font-semibold',
+    textClass: 'text-amber-700 dark:text-amber-400 font-semibold',
   },
   {
     value: 'Sakit',
     short: 'S',
     activeClass: 'bg-sky-600 text-white border-sky-600',
-    textClass: 'text-sky-700 font-semibold',
+    textClass: 'text-sky-700 dark:text-sky-400 font-semibold',
   },
   {
     value: 'Izin',
     short: 'I',
     activeClass: 'bg-indigo-600 text-white border-indigo-600',
-    textClass: 'text-indigo-700 font-semibold',
+    textClass: 'text-indigo-700 dark:text-indigo-400 font-semibold',
   },
   {
     value: 'Alpa',
     short: 'A',
     activeClass: 'bg-red-600 text-white border-red-600',
-    textClass: 'text-red-700 font-semibold',
+    textClass: 'text-red-700 dark:text-red-400 font-semibold',
   },
 ];
 
 function statusTextColor(status: AttendanceStatus): string {
   switch (status) {
     case 'Hadir':
-      return 'text-[#0f764a]';
+      return 'text-[#0f764a] dark:text-emerald-400';
     case 'Terlambat':
-      return 'text-amber-700';
+      return 'text-amber-700 dark:text-amber-400';
     case 'Sakit':
-      return 'text-sky-700';
+      return 'text-sky-700 dark:text-sky-400';
     case 'Izin':
-      return 'text-indigo-700';
+      return 'text-indigo-700 dark:text-indigo-400';
     case 'Alpa':
-      return 'text-red-700';
+      return 'text-red-700 dark:text-red-400';
   }
 }
 
@@ -1565,17 +1565,17 @@ Hormat kami,
   return (
     <div className="space-y-6 min-w-0">
       {/* Header Section */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="min-w-0 space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0f764a]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0f764a] dark:text-emerald-400">
               <UserCheck className="h-4 w-4 shrink-0" />
               <span>Kehadiran Peserta Didik MI</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Absensi Siswa
             </h1>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               Catat presensi harian maupun per mata pelajaran, pantau rekap matriks bulanan 1–31,
               identifikasi siswa perlu pembinaan, dan ekspor ke Excel, PDF, Word, atau Arsip Dokumen.
             </p>
@@ -1587,8 +1587,8 @@ Hormat kami,
               onClick={() => setActiveTab('input')}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'input'
-                  ? 'border-[#0f764a] bg-[#0f764a] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#0f764a] dark:border-emerald-500 bg-[#0f764a] text-white'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
               }`}
             >
               <ListChecks className="h-4 w-4 shrink-0" />
@@ -1599,8 +1599,8 @@ Hormat kami,
               onClick={() => setActiveTab('biometric')}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'biometric'
-                  ? 'border-[#0f764a] bg-[#0f764a] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#0f764a] dark:border-emerald-500 bg-[#0f764a] text-white'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
               }`}
             >
               <ScanFace className="h-4 w-4 shrink-0" />
@@ -1611,8 +1611,8 @@ Hormat kami,
               onClick={() => setActiveTab('recap')}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'recap'
-                  ? 'border-[#0f764a] bg-[#0f764a] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#0f764a] dark:border-emerald-500 bg-[#0f764a] text-white'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
               }`}
             >
               <CalendarCheck2 className="h-4 w-4 shrink-0" />
@@ -1623,8 +1623,8 @@ Hormat kami,
               onClick={() => setActiveTab('history')}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'history'
-                  ? 'border-[#0f764a] bg-[#0f764a] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#0f764a] dark:border-emerald-500 bg-[#0f764a] text-white'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
               }`}
             >
               <History className="h-4 w-4 shrink-0" />
@@ -1638,15 +1638,15 @@ Hormat kami,
       {activeTab === 'input' && (
         <>
           {/* Session Identity & Controls */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Identitas Sesi Presensi
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {editingSessionId ? (
-                    <span className="font-medium text-[#0f764a]">
+                    <span className="font-medium text-[#0f764a] dark:text-emerald-400">
                       Menampilkan sesi tersimpan untuk tanggal dan kelas terpilih — perubahan akan
                       memperbarui sesi ini.
                     </span>
@@ -1689,10 +1689,10 @@ Hormat kami,
               />
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Jenis Presensi
                 </label>
-                <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1">
+                <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-1">
                   {(['Harian', 'Mata Pelajaran'] as const).map((mode) => (
                     <button
                       key={mode}
@@ -1701,7 +1701,7 @@ Hormat kami,
                       className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         jenisPresensi === mode
                           ? 'bg-[#0f764a] text-white'
-                          : 'text-slate-600 hover:bg-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
                       }`}
                     >
                       {mode}
@@ -1792,55 +1792,55 @@ Hormat kami,
 
           {/* Live Summary Strip */}
           <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-slate-500">Total Siswa</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Siswa</div>
+              <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                 {records.length}
               </div>
-              <div className="text-[11px] text-slate-500 tabular-nums">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                 Kehadiran {editorPercentage}%
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-[#0f764a]">Hadir (H)</div>
-              <div className="mt-1 text-2xl font-bold text-[#0f764a] tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-[#0f764a] dark:text-emerald-400">Hadir (H)</div>
+              <div className="mt-1 text-2xl font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                 {editorCounts.total_hadir}
               </div>
-              <div className="text-[11px] text-slate-500">Tepat waktu</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Tepat waktu</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-amber-700">Terlambat (T)</div>
-              <div className="mt-1 text-2xl font-bold text-amber-700 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-amber-700 dark:text-amber-400">Terlambat (T)</div>
+              <div className="mt-1 text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">
                 {editorCounts.total_terlambat}
               </div>
-              <div className="text-[11px] text-slate-500">Masuk terlambat</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Masuk terlambat</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-sky-700">Sakit (S)</div>
-              <div className="mt-1 text-2xl font-bold text-sky-700 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-sky-700 dark:text-sky-400">Sakit (S)</div>
+              <div className="mt-1 text-2xl font-bold text-sky-700 dark:text-sky-400 tabular-nums">
                 {editorCounts.total_sakit}
               </div>
-              <div className="text-[11px] text-slate-500">Keterangan sakit</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Keterangan sakit</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-indigo-700">Izin (I)</div>
-              <div className="mt-1 text-2xl font-bold text-indigo-700 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-indigo-700 dark:text-indigo-400">Izin (I)</div>
+              <div className="mt-1 text-2xl font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
                 {editorCounts.total_izin}
               </div>
-              <div className="text-[11px] text-slate-500">Izin resmi</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Izin resmi</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-              <div className="text-xs font-medium text-red-700">Alpa (A)</div>
-              <div className="mt-1 text-2xl font-bold text-red-700 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs font-medium text-red-700 dark:text-red-400">Alpa (A)</div>
+              <div className="mt-1 text-2xl font-bold text-red-700 dark:text-red-400 tabular-nums">
                 {editorCounts.total_alpa}
               </div>
-              <div className="text-[11px] text-slate-500">Tanpa keterangan</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Tanpa keterangan</div>
             </div>
           </section>
 
           {/* Student Attendance Input Table */}
-          <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 border-b border-slate-200 px-5 py-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
               <div className="relative w-full xl:max-w-xs">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
@@ -1848,7 +1848,7 @@ Hormat kami,
                   value={rosterSearch}
                   onChange={(e) => setRosterSearch(e.target.value)}
                   placeholder="Cari nama siswa atau NIS..."
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-[#0f764a]/20"
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-[#0f764a]/20"
                 />
               </div>
 
@@ -1884,7 +1884,7 @@ Hormat kami,
                   size="sm"
                   variant="outline"
                   onClick={handleLoadRoster}
-                  icon={<UsersRound className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<UsersRound className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Muat Roster Kelas
                 </Button>
@@ -1892,7 +1892,7 @@ Hormat kami,
                   size="sm"
                   variant="outline"
                   onClick={handleMarkAllHadir}
-                  icon={<CheckCheck className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<CheckCheck className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Tandai Semua Hadir
                 </Button>
@@ -1917,7 +1917,7 @@ Hormat kami,
                   size="sm"
                   variant="outline"
                   onClick={handleExportSessionExcel}
-                  icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<FileSpreadsheet className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Ekspor Excel
                 </Button>
@@ -1925,7 +1925,7 @@ Hormat kami,
                   size="sm"
                   variant="outline"
                   onClick={handleBulkSendWaAbsent}
-                  icon={<MessageSquare className="h-3.5 w-3.5 text-emerald-600" />}
+                  icon={<MessageSquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}
                 >
                   Kirim WA Tidak Hadir
                 </Button>
@@ -1942,7 +1942,7 @@ Hormat kami,
                   variant="outline"
                   loading={archiving}
                   onClick={handleArchiveSession}
-                  icon={<Archive className="h-3.5 w-3.5 text-[#a87b1b]" />}
+                  icon={<Archive className="h-3.5 w-3.5 text-[#a87b1b] dark:text-amber-400" />}
                 >
                   Arsipkan
                 </Button>
@@ -1987,7 +1987,7 @@ Hormat kami,
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3 w-12 text-center">No</th>
                       <th className="px-4 py-3">Peserta Didik</th>
@@ -1998,15 +1998,15 @@ Hormat kami,
                       <th className="px-4 py-3 w-14 text-center">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredEditorRows.map(({ entry, idx }, visibleIdx) => (
-                      <tr key={`${entry.student_id ?? 'm'}-${idx}`} className="hover:bg-slate-50/70">
-                        <td className="px-4 py-3 text-center text-xs text-slate-500 tabular-nums">
+                      <tr key={`${entry.student_id ?? 'm'}-${idx}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                        <td className="px-4 py-3 text-center text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                           {visibleIdx + 1}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="font-semibold text-slate-900">{entry.nama_siswa}</div>
-                          <div className="text-xs text-slate-500 tabular-nums">
+                          <div className="font-semibold text-slate-900 dark:text-slate-100">{entry.nama_siswa}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                             {entry.nis ? `NIS ${entry.nis}` : 'Tanpa NIS'}
                             {entry.nisn ? ` · NISN ${entry.nisn}` : ''}
                             {entry.metode_absensi && entry.metode_absensi !== 'Manual'
@@ -2014,7 +2014,7 @@ Hormat kami,
                               : ''}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-center text-xs font-medium text-slate-700">
+                        <td className="px-4 py-3 text-center text-xs font-medium text-slate-700 dark:text-slate-300">
                           {entry.jenis_kelamin}
                         </td>
                         <td className="px-4 py-3">
@@ -2029,7 +2029,7 @@ Hormat kami,
                                   className={`rounded-md border px-2 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                     selected
                                       ? opt.activeClass
-                                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                                   }`}
                                 >
                                   {opt.value}
@@ -2051,7 +2051,7 @@ Hormat kami,
                             onChange={(e) =>
                               handleUpdateRecord(idx, { waktu_masuk: e.target.value })
                             }
-                            className="w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800 tabular-nums disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                            className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs text-slate-800 dark:text-slate-100 tabular-nums disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                           />
                         </td>
                         <td className="px-4 py-3">
@@ -2063,7 +2063,7 @@ Hormat kami,
                             onChange={(e) =>
                               handleUpdateRecord(idx, { keterangan: e.target.value })
                             }
-                            className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                            className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                           />
                         </td>
                         <td className="px-4 py-3 text-center">
@@ -2073,7 +2073,7 @@ Hormat kami,
                                 type="button"
                                 onClick={() => handleSendWaAbsent(entry)}
                                 title={`Kirim WA ke orang tua ${entry.nama_siswa}`}
-                                className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50 cursor-pointer"
+                                className="rounded-md p-1.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 cursor-pointer"
                               >
                                 <MessageSquare className="h-4 w-4" />
                               </button>
@@ -2082,7 +2082,7 @@ Hormat kami,
                               type="button"
                               onClick={() => handleRemoveRecord(idx)}
                               aria-label={`Hapus baris ${entry.nama_siswa}`}
-                              className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                              className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -2101,13 +2101,13 @@ Hormat kami,
       {/* TAB 2: PENDAFTARAN WAJAH & KARTU BARCODE */}
       {activeTab === 'biometric' && (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Pendaftaran Wajah &amp; Manajemen Kartu Barcode / QR Siswa
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Daftarkan profil wajah siswa untuk absensi kamera otomatis atau cetak kartu
                   Barcode &amp; QR untuk pemindaian cepat.
                 </p>
@@ -2142,7 +2142,7 @@ Hormat kami,
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="relative">
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Cari Peserta Didik
                 </label>
                 <div className="relative">
@@ -2152,7 +2152,7 @@ Hormat kami,
                     value={biometricSearch}
                     onChange={(e) => setBiometricSearch(e.target.value)}
                     placeholder="Nama, NIS, atau kode barcode..."
-                    className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
               </div>
@@ -2177,16 +2177,16 @@ Hormat kami,
                 onChange={(e) => setCutoffTime(e.target.value)}
               />
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 flex items-center justify-between text-xs tabular-nums">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2.5 flex items-center justify-between text-xs tabular-nums">
                 <div>
-                  <div className="text-slate-500">Wajah Terdaftar</div>
-                  <div className="text-base font-bold text-[#0f764a]">
+                  <div className="text-slate-500 dark:text-slate-400">Wajah Terdaftar</div>
+                  <div className="text-base font-bold text-[#0f764a] dark:text-emerald-400">
                     {enrolledFaceTotal} / {filteredBiometricStudents.length} siswa
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Kartu Barcode</div>
-                  <div className="text-base font-bold text-slate-900">
+                  <div className="text-slate-500 dark:text-slate-400">Kartu Barcode</div>
+                  <div className="text-base font-bold text-slate-900 dark:text-slate-100">
                     {filteredBiometricStudents.length} siap
                   </div>
                 </div>
@@ -2194,7 +2194,7 @@ Hormat kami,
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
             {filteredBiometricStudents.length === 0 ? (
               <div className="p-8">
                 <EmptyState
@@ -2206,7 +2206,7 @@ Hormat kami,
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3 w-12 text-center">No</th>
                       <th className="px-4 py-3">Peserta Didik</th>
@@ -2216,40 +2216,40 @@ Hormat kami,
                       <th className="px-4 py-3 text-right">Pengaturan Wajah &amp; Kartu</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredBiometricStudents.map((st, idx) => {
                       const cls = st.class_id ? classMap.get(st.class_id) : undefined;
                       const barcodeVal = getStudentBarcodeValue(st);
                       const hasFace =
                         Array.isArray(st.face_descriptor) && st.face_descriptor.length === 128;
                       return (
-                        <tr key={st.id} className="hover:bg-slate-50/70">
-                          <td className="px-4 py-3 text-center text-xs text-slate-500 tabular-nums">
+                        <tr key={st.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                          <td className="px-4 py-3 text-center text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                             {idx + 1}
                           </td>
                           <td className="px-4 py-3">
-                            <div className="font-semibold text-slate-900">{st.nama_lengkap}</div>
-                            <div className="text-xs text-slate-500 tabular-nums">
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">{st.nama_lengkap}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                               {st.nis ? `NIS ${st.nis}` : 'Tanpa NIS'}
                               {st.nisn ? ` · NISN ${st.nisn}` : ''}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-xs text-slate-700">
+                          <td className="px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
                             {cls ? formatClassLabel(cls, 'paren') : 'Belum diatur'}
                           </td>
-                          <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-800 tabular-nums">
+                          <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 tabular-nums">
                             {barcodeVal}
                           </td>
                           <td className="px-4 py-3 text-xs">
                             {hasFace ? (
-                              <span className="font-semibold text-[#0f764a]">
+                              <span className="font-semibold text-[#0f764a] dark:text-emerald-400">
                                 Terdaftar
                                 {st.face_enrolled_at
                                   ? ` · ${formatDateId(st.face_enrolled_at.slice(0, 10))}`
                                   : ''}
                               </span>
                             ) : (
-                              <span className="text-slate-500">Belum didaftarkan</span>
+                              <span className="text-slate-500 dark:text-slate-400">Belum didaftarkan</span>
                             )}
                           </td>
                           <td className="px-4 py-3">
@@ -2268,7 +2268,7 @@ Hormat kami,
                                   onClick={() => handleRemoveFaceDescriptor(st)}
                                   title="Hapus profil wajah"
                                   aria-label={`Hapus profil wajah ${st.nama_lengkap}`}
-                                  className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                                  className="rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-slate-500 dark:text-slate-400 hover:border-red-200 dark:hover:border-red-800/70 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                                 >
                                   <UserMinus className="h-3.5 w-3.5" />
                                 </button>
@@ -2277,7 +2277,7 @@ Hormat kami,
                                 size="sm"
                                 variant="outline"
                                 onClick={() => setBarcodeCardStudent(st)}
-                                icon={<QrCode className="h-3.5 w-3.5 text-[#0f764a]" />}
+                                icon={<QrCode className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                               >
                                 Kartu &amp; Barcode
                               </Button>
@@ -2297,13 +2297,13 @@ Hormat kami,
       {/* TAB 3: REKAP BULANAN & MATRIKS */}
       {activeTab === 'recap' && (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Mode Periode
                 </label>
-                <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+                <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-1">
                   {(
                     [
                       { id: 'month', label: 'Bulan' },
@@ -2318,7 +2318,7 @@ Hormat kami,
                       className={`rounded-md px-2 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         recapPeriodMode === m.id
                           ? 'bg-[#0f764a] text-white'
-                          : 'text-slate-600 hover:bg-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
                       }`}
                     >
                       {m.label}
@@ -2393,7 +2393,7 @@ Hormat kami,
               />
             </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-t border-slate-100 pt-4">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="relative w-full sm:w-64">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -2402,7 +2402,7 @@ Hormat kami,
                     value={recapSearch}
                     onChange={(e) => setRecapSearch(e.target.value)}
                     placeholder="Cari nama atau NIS..."
-                    className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-1.5 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
 
@@ -2412,20 +2412,20 @@ Hormat kami,
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     onlyNeedsFollowUp
                       ? 'border-red-600 bg-red-600 text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80'
                   }`}
                 >
                   Perlu Pembinaan ({needsFollowUpCount})
                 </button>
 
-                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-0.5">
                   <button
                     type="button"
                     onClick={() => setRecapViewMode('summary')}
                     className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       recapViewMode === 'summary'
                         ? 'bg-[#0f764a] text-white'
-                        : 'text-slate-600 hover:bg-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
                     }`}
                   >
                     Ringkasan
@@ -2436,7 +2436,7 @@ Hormat kami,
                     className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       recapViewMode === 'matrix'
                         ? 'bg-[#0f764a] text-white'
-                        : 'text-slate-600 hover:bg-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
                     }`}
                   >
                     Matriks Tanggal 1–31
@@ -2449,7 +2449,7 @@ Hormat kami,
                   size="sm"
                   variant="outline"
                   onClick={handleExportRecapExcel}
-                  icon={<Download className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<Download className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Ekspor Matriks Excel
                 </Button>
@@ -2458,7 +2458,7 @@ Hormat kami,
                   variant="outline"
                   loading={archiving}
                   onClick={handleArchiveRecap}
-                  icon={<Archive className="h-3.5 w-3.5 text-[#a87b1b]" />}
+                  icon={<Archive className="h-3.5 w-3.5 text-[#a87b1b] dark:text-amber-400" />}
                 >
                   Arsipkan Rekap
                 </Button>
@@ -2475,41 +2475,41 @@ Hormat kami,
 
           {/* Recap KPI Cards */}
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-medium text-slate-500">Sesi Tercatat</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Sesi Tercatat</div>
+              <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                 {recapSessions.length}
               </div>
-              <div className="text-xs text-slate-500">{recapPeriodLabel}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">{recapPeriodLabel}</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-medium text-slate-500">Peserta Didik</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Peserta Didik</div>
+              <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                 {filteredRecapRows.length}
               </div>
-              <div className="text-xs text-slate-500">Dalam daftar rekap</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Dalam daftar rekap</div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-medium text-[#0f764a]">Rata-rata Kehadiran</div>
-              <div className="mt-1 text-2xl font-bold text-[#0f764a] tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div className="text-xs font-medium text-[#0f764a] dark:text-emerald-400">Rata-rata Kehadiran</div>
+              <div className="mt-1 text-2xl font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                 {recapData.totals.persentase}%
               </div>
-              <div className="text-xs text-slate-500 tabular-nums">
+              <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 H:{recapData.totals.hadir} · T:{recapData.totals.terlambat} · S:
                 {recapData.totals.sakit} · I:{recapData.totals.izin} · A:{recapData.totals.alpa}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-medium text-red-700">Perlu Pembinaan</div>
-              <div className="mt-1 text-2xl font-bold text-red-700 tabular-nums">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div className="text-xs font-medium text-red-700 dark:text-red-400">Perlu Pembinaan</div>
+              <div className="mt-1 text-2xl font-bold text-red-700 dark:text-red-400 tabular-nums">
                 {needsFollowUpCount}
               </div>
-              <div className="text-xs text-slate-500">Alpa ≥ 3 atau hadir &lt; 80%</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Alpa ≥ 3 atau hadir &lt; 80%</div>
             </div>
           </section>
 
           {/* Recap Table */}
-          <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
             {filteredRecapRows.length === 0 ? (
               <div className="p-8">
                 <EmptyState
@@ -2521,57 +2521,57 @@ Hormat kami,
             ) : recapViewMode === 'summary' ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3 w-12 text-center">No</th>
                       <th className="px-4 py-3">Peserta Didik</th>
                       <th className="px-4 py-3 w-12 text-center">L/P</th>
-                      <th className="px-3 py-3 text-center text-[#0f764a]">H</th>
-                      <th className="px-3 py-3 text-center text-amber-700">T</th>
-                      <th className="px-3 py-3 text-center text-sky-700">S</th>
-                      <th className="px-3 py-3 text-center text-indigo-700">I</th>
-                      <th className="px-3 py-3 text-center text-red-700">A</th>
+                      <th className="px-3 py-3 text-center text-[#0f764a] dark:text-emerald-400">H</th>
+                      <th className="px-3 py-3 text-center text-amber-700 dark:text-amber-400">T</th>
+                      <th className="px-3 py-3 text-center text-sky-700 dark:text-sky-400">S</th>
+                      <th className="px-3 py-3 text-center text-indigo-700 dark:text-indigo-400">I</th>
+                      <th className="px-3 py-3 text-center text-red-700 dark:text-red-400">A</th>
                       <th className="px-4 py-3 text-center">Sesi</th>
                       <th className="px-4 py-3 min-w-[140px]">Kehadiran</th>
                       <th className="px-4 py-3">Status Pembinaan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredRecapRows.map((row, idx) => (
-                      <tr key={row.key} className="hover:bg-slate-50/70">
-                        <td className="px-4 py-3 text-center text-xs text-slate-500 tabular-nums">
+                      <tr key={row.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                        <td className="px-4 py-3 text-center text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                           {idx + 1}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="font-semibold text-slate-900">{row.nama_siswa}</div>
-                          <div className="text-xs text-slate-500 tabular-nums">
+                          <div className="font-semibold text-slate-900 dark:text-slate-100">{row.nama_siswa}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                             {row.nis || row.nisn || 'Tanpa NIS'}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-center text-xs text-slate-700">
+                        <td className="px-4 py-3 text-center text-xs text-slate-700 dark:text-slate-300">
                           {row.jenis_kelamin}
                         </td>
-                        <td className="px-3 py-3 text-center font-semibold text-[#0f764a] tabular-nums">
+                        <td className="px-3 py-3 text-center font-semibold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                           {row.hadir}
                         </td>
-                        <td className="px-3 py-3 text-center font-semibold text-amber-700 tabular-nums">
+                        <td className="px-3 py-3 text-center font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                           {row.terlambat}
                         </td>
-                        <td className="px-3 py-3 text-center font-semibold text-sky-700 tabular-nums">
+                        <td className="px-3 py-3 text-center font-semibold text-sky-700 dark:text-sky-400 tabular-nums">
                           {row.sakit}
                         </td>
-                        <td className="px-3 py-3 text-center font-semibold text-indigo-700 tabular-nums">
+                        <td className="px-3 py-3 text-center font-semibold text-indigo-700 dark:text-indigo-400 tabular-nums">
                           {row.izin}
                         </td>
-                        <td className="px-3 py-3 text-center font-semibold text-red-700 tabular-nums">
+                        <td className="px-3 py-3 text-center font-semibold text-red-700 dark:text-red-400 tabular-nums">
                           {row.alpa}
                         </td>
-                        <td className="px-4 py-3 text-center text-xs text-slate-600 tabular-nums">
+                        <td className="px-4 py-3 text-center text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                           {row.totalSesi}
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                               <div
                                 className={`h-full rounded-full ${
                                   row.persentase >= 80 ? 'bg-[#0f764a]' : 'bg-red-600'
@@ -2579,7 +2579,7 @@ Hormat kami,
                                 style={{ width: `${Math.min(100, Math.max(0, row.persentase))}%` }}
                               />
                             </div>
-                            <span className="w-10 text-right text-xs font-semibold text-slate-800 tabular-nums">
+                            <span className="w-10 text-right text-xs font-semibold text-slate-800 dark:text-slate-100 tabular-nums">
                               {row.persentase}%
                             </span>
                           </div>
@@ -2588,9 +2588,9 @@ Hormat kami,
                           {row.totalSesi === 0 ? (
                             <span className="text-slate-400">Belum ada sesi</span>
                           ) : row.perluPembinaan ? (
-                            <span className="font-semibold text-red-700">Perlu Pembinaan</span>
+                            <span className="font-semibold text-red-700 dark:text-red-400">Perlu Pembinaan</span>
                           ) : (
-                            <span className="font-semibold text-[#0f764a]">Baik</span>
+                            <span className="font-semibold text-[#0f764a] dark:text-emerald-400">Baik</span>
                           )}
                         </td>
                       </tr>
@@ -2601,10 +2601,10 @@ Hormat kami,
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-600">
+                  <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-3 py-2.5 w-10 text-center">No</th>
-                      <th className="px-3 py-2.5 min-w-[180px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
+                      <th className="px-3 py-2.5 min-w-[180px] sticky left-0 bg-slate-50 dark:bg-slate-800/70 z-10 border-r border-slate-200 dark:border-slate-800">
                         Nama Siswa
                       </th>
                       {(recapData.recordedDays.length > 0
@@ -2615,26 +2615,26 @@ Hormat kami,
                           {day}
                         </th>
                       ))}
-                      <th className="px-2.5 py-2.5 text-center text-[#0f764a]">H</th>
-                      <th className="px-2.5 py-2.5 text-center text-amber-700">T</th>
-                      <th className="px-2.5 py-2.5 text-center text-sky-700">S</th>
-                      <th className="px-2.5 py-2.5 text-center text-indigo-700">I</th>
-                      <th className="px-2.5 py-2.5 text-center text-red-700">A</th>
+                      <th className="px-2.5 py-2.5 text-center text-[#0f764a] dark:text-emerald-400">H</th>
+                      <th className="px-2.5 py-2.5 text-center text-amber-700 dark:text-amber-400">T</th>
+                      <th className="px-2.5 py-2.5 text-center text-sky-700 dark:text-sky-400">S</th>
+                      <th className="px-2.5 py-2.5 text-center text-indigo-700 dark:text-indigo-400">I</th>
+                      <th className="px-2.5 py-2.5 text-center text-red-700 dark:text-red-400">A</th>
                       <th className="px-3 py-2.5 text-center">%</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredRecapRows.map((row, idx) => {
                       const days =
                         recapData.recordedDays.length > 0
                           ? recapData.recordedDays
                           : Array.from({ length: 31 }, (_, i) => i + 1);
                       return (
-                        <tr key={row.key} className="hover:bg-slate-50/70">
-                          <td className="px-3 py-2.5 text-center text-slate-500 tabular-nums">
+                        <tr key={row.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                          <td className="px-3 py-2.5 text-center text-slate-500 dark:text-slate-400 tabular-nums">
                             {idx + 1}
                           </td>
-                          <td className="px-3 py-2.5 font-semibold text-slate-900 sticky left-0 bg-white z-10 border-r border-slate-100">
+                          <td className="px-3 py-2.5 font-semibold text-slate-900 dark:text-slate-100 sticky left-0 bg-white dark:bg-slate-900 z-10 border-r border-slate-100 dark:border-slate-800">
                             {row.nama_siswa}
                           </td>
                           {days.map((day) => {
@@ -2644,29 +2644,29 @@ Hormat kami,
                                 key={day}
                                 title={st ? `${row.nama_siswa} — Tgl ${day}: ${st}` : 'Belum tercatat'}
                                 className={`px-2 py-2.5 text-center font-bold tabular-nums ${
-                                  st ? statusTextColor(st) : 'text-slate-300'
+                                  st ? statusTextColor(st) : 'text-slate-300 dark:text-slate-600'
                                 }`}
                               >
                                 {st ? statusShortCode(st) : '·'}
                               </td>
                             );
                           })}
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-[#0f764a] tabular-nums">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                             {row.hadir}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-amber-700 tabular-nums">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                             {row.terlambat}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-sky-700 tabular-nums">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-sky-700 dark:text-sky-400 tabular-nums">
                             {row.sakit}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-indigo-700 tabular-nums">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-indigo-700 dark:text-indigo-400 tabular-nums">
                             {row.izin}
                           </td>
-                          <td className="px-2.5 py-2.5 text-center font-semibold text-red-700 tabular-nums">
+                          <td className="px-2.5 py-2.5 text-center font-semibold text-red-700 dark:text-red-400 tabular-nums">
                             {row.alpa}
                           </td>
-                          <td className="px-3 py-2.5 text-center font-bold text-slate-900 tabular-nums">
+                          <td className="px-3 py-2.5 text-center font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                             {row.persentase}%
                           </td>
                         </tr>
@@ -2684,13 +2684,13 @@ Hormat kami,
       {activeTab === 'history' && (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           {/* Left: Saved Sessions List */}
-          <section className="xl:col-span-7 rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-200 px-5 py-4 space-y-3">
+          <section className="xl:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+            <div className="border-b border-slate-200 dark:border-slate-800 px-5 py-4 space-y-3">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Riwayat Sesi Presensi Tersimpan
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Buka sesi untuk menyunting status kehadiran, mencetak, atau menghapus catatan.
                 </p>
               </div>
@@ -2702,7 +2702,7 @@ Hormat kami,
                     value={historySearch}
                     onChange={(e) => setHistorySearch(e.target.value)}
                     placeholder="Cari tanggal, kelas, mapel, catatan..."
-                    className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
                 <Select
@@ -2719,7 +2719,7 @@ Hormat kami,
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {filteredHistorySessions.length === 0 ? (
                 <div className="p-8">
                   <EmptyState
@@ -2740,36 +2740,36 @@ Hormat kami,
                   return (
                     <div
                       key={sess.id}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 hover:bg-slate-50/70"
+                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/60"
                     >
                       <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm font-semibold text-slate-900">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                           <span className="tabular-nums">{formatDateId(sess.tanggal)}</span>
-                          <span aria-hidden="true" className="text-slate-300">
+                          <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                             ·
                           </span>
                           <span>
                             {cls ? formatClassLabel(cls, 'paren') : 'Semua Kelas'}
                           </span>
-                          <span aria-hidden="true" className="text-slate-300">
+                          <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                             ·
                           </span>
-                          <span className="text-[#0f764a]">
+                          <span className="text-[#0f764a] dark:text-emerald-400">
                             {sess.jenis_presensi === 'Mata Pelajaran' && subj
                               ? subj.nama_mapel
                               : 'Presensi Harian'}
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-600 tabular-nums">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                           <span>{total} siswa ({pct}% hadir)</span>
-                          <span className="text-[#0f764a]">H: {sess.total_hadir}</span>
-                          <span className="text-amber-700">T: {sess.total_terlambat}</span>
-                          <span className="text-sky-700">S: {sess.total_sakit}</span>
-                          <span className="text-indigo-700">I: {sess.total_izin}</span>
-                          <span className="text-red-700">A: {sess.total_alpa}</span>
+                          <span className="text-[#0f764a] dark:text-emerald-400">H: {sess.total_hadir}</span>
+                          <span className="text-amber-700 dark:text-amber-400">T: {sess.total_terlambat}</span>
+                          <span className="text-sky-700 dark:text-sky-400">S: {sess.total_sakit}</span>
+                          <span className="text-indigo-700 dark:text-indigo-400">I: {sess.total_izin}</span>
+                          <span className="text-red-700 dark:text-red-400">A: {sess.total_alpa}</span>
                         </div>
                         {(sess.materi_pembelajaran || sess.catatan_sesi) && (
-                          <p className="text-xs text-slate-500 line-clamp-1">
+                          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                             {sess.materi_pembelajaran || sess.catatan_sesi}
                           </p>
                         )}
@@ -2795,7 +2795,7 @@ Hormat kami,
                           type="button"
                           onClick={() => setDeleteTarget(sess)}
                           aria-label={`Hapus sesi ${sess.tanggal}`}
-                          className="rounded-lg border border-slate-200 p-2 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                          className="rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-slate-500 dark:text-slate-400 hover:border-red-200 dark:hover:border-red-800/70 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -2808,13 +2808,13 @@ Hormat kami,
           </section>
 
           {/* Right: Individual Student Timeline */}
-          <section className="xl:col-span-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-200 px-5 py-4 space-y-3">
+          <section className="xl:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+            <div className="border-b border-slate-200 dark:border-slate-800 px-5 py-4 space-y-3">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Log Kehadiran per Siswa
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Pantau riwayat kehadiran individu siswa beserta catatan alasan ketidakhadiran.
                 </p>
               </div>
@@ -2832,24 +2832,24 @@ Hormat kami,
               />
 
               {selectedStudentKey && (
-                <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs tabular-nums">
+                <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3 text-xs tabular-nums">
                   <div>
-                    <div className="text-slate-500">Kehadiran</div>
-                    <div className="font-bold text-[#0f764a] text-base">
+                    <div className="text-slate-500 dark:text-slate-400">Kehadiran</div>
+                    <div className="font-bold text-[#0f764a] dark:text-emerald-400 text-base">
                       {studentTimelineStats.pct}%
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500">Hadir / Telat</div>
-                    <div className="font-semibold text-slate-900">
+                    <div className="text-slate-500 dark:text-slate-400">Hadir / Telat</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-100">
                       {studentTimelineStats.h} H · {studentTimelineStats.t} T
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500">S / I / A</div>
-                    <div className="font-semibold text-slate-900">
+                    <div className="text-slate-500 dark:text-slate-400">S / I / A</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-100">
                       {studentTimelineStats.s} S · {studentTimelineStats.i} I ·{' '}
-                      <span className={studentTimelineStats.a >= 3 ? 'text-red-700 font-bold' : ''}>
+                      <span className={studentTimelineStats.a >= 3 ? 'text-red-700 dark:text-red-400 font-bold' : ''}>
                         {studentTimelineStats.a} A
                       </span>
                     </div>
@@ -2858,16 +2858,16 @@ Hormat kami,
               )}
             </div>
 
-            <div className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
               {studentTimeline.length === 0 ? (
-                <div className="p-8 text-center text-sm text-slate-500">
+                <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
                   Belum ada catatan kehadiran untuk peserta didik yang dipilih.
                 </div>
               ) : (
                 studentTimeline.map((item) => (
                   <div key={`${item.sessionId}-${item.tanggal}`} className="px-5 py-3.5 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-900 tabular-nums">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                         {formatDateId(item.tanggal)}
                       </span>
                       <span className={`text-xs font-bold ${statusTextColor(item.status)}`}>
@@ -2875,11 +2875,11 @@ Hormat kami,
                         {item.waktu_masuk ? ` · ${item.waktu_masuk}` : ''}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-600">
+                    <div className="text-xs text-slate-600 dark:text-slate-300">
                       {item.subjectLabel} · {item.classLabel}
                     </div>
                     {item.keterangan && (
-                      <p className="text-xs text-slate-500">Catatan: {item.keterangan}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Catatan: {item.keterangan}</p>
                     )}
                   </div>
                 ))

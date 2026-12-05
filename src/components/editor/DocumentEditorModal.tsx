@@ -331,26 +331,26 @@ export function DocumentEditorModal({
   if (!open || !document) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-100">
+    <div className="fixed inset-0 z-50 flex flex-col bg-slate-100 dark:bg-slate-800">
       {/* Top Toolbar */}
-      <header className="border-b border-slate-200 bg-white px-4 py-3 shadow-xs">
+      <header className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 shadow-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer"
               title="Tutup editor"
             >
               <X className="h-4 w-4" />
             </button>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span className="text-xs font-semibold text-[#0f764a]">
+                <span className="text-xs font-semibold text-[#0f764a] dark:text-emerald-400">
                   {document.jenis_dokumen} · v{currentVersion}
                 </span>
                 <span className="text-xs text-slate-400">|</span>
-                <span className={`text-xs ${autoSaveStatus === 'error' ? 'text-red-600 font-medium' : 'text-slate-500'}`}>
+                <span className={`text-xs ${autoSaveStatus === 'error' ? 'text-red-600 dark:text-red-400 font-medium' : 'text-slate-500 dark:text-slate-400'}`}>
                   {autoSaveStatus === 'saving'
                     ? 'Menyimpan otomatis...'
                     : autoSaveStatus === 'saved' && lastSavedTime
@@ -362,17 +362,17 @@ export function DocumentEditorModal({
                     : 'Siap diedit'}
                 </span>
               </div>
-              <p className="text-sm font-bold text-slate-900 truncate max-w-full sm:max-w-md">{judul || document.judul}</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate max-w-full sm:max-w-md">{judul || document.judul}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoSaveEnabled}
                 onChange={(e) => setAutoSaveEnabled(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-[#0f764a]"
+                className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400"
               />
               <span>Auto-simpan</span>
             </label>
@@ -400,7 +400,7 @@ export function DocumentEditorModal({
               size="sm"
               variant="outline"
               onClick={() => setPrintOpen(true)}
-              icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<FileDown className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Pratinjau &amp; Ekspor (DOCX/PDF)
             </Button>
@@ -427,10 +427,10 @@ export function DocumentEditorModal({
           {/* Left / Main Editor Column */}
           <div className={`${showLivePreview ? 'lg:col-span-7' : ''} min-w-0 space-y-4`}>
             {/* Document Metadata & Formatting Card */}
-            <section className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                     Judul Dokumen
                   </label>
                   <input
@@ -441,18 +441,18 @@ export function DocumentEditorModal({
                       handleMetaChange();
                     }}
                     maxLength={200}
-                    className="w-full min-h-9 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Status</label>
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Status</label>
                   <select
                     value={status}
                     onChange={(e) => {
                       setStatus(e.target.value as DocumentStatus);
                       handleMetaChange();
                     }}
-                    className="w-full min-h-9 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                   >
                     {DOCUMENT_STATUS_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -462,7 +462,7 @@ export function DocumentEditorModal({
                   </select>
                 </div>
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                     Desain Ekspor
                   </label>
                   <select
@@ -471,7 +471,7 @@ export function DocumentEditorModal({
                       setDesignStyle(e.target.value as TemplateDesignStyle);
                       handleMetaChange();
                     }}
-                    className="w-full min-h-9 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                   >
                     {TEMPLATE_DESIGN_STYLES.map((st) => (
                       <option key={st.value} value={st.value}>
@@ -484,7 +484,7 @@ export function DocumentEditorModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div className="sm:col-span-5">
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                     Folder Pengelompokan
                   </label>
                   <input
@@ -497,7 +497,7 @@ export function DocumentEditorModal({
                     }}
                     placeholder="Contoh: Kelas 4 - Semester Ganjil"
                     maxLength={100}
-                    className="w-full min-h-9 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                   />
                   <datalist id="sipena-folder-list">
                     {existingFolders.map((f) => (
@@ -506,7 +506,7 @@ export function DocumentEditorModal({
                   </datalist>
                 </div>
                 <div className="sm:col-span-7">
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                     Catatan Perubahan (untuk simpan versi manual)
                   </label>
                   <input
@@ -515,15 +515,15 @@ export function DocumentEditorModal({
                     onChange={(e) => setChangeNote(e.target.value)}
                     placeholder="Misal: Penyesuaian alokasi waktu dan indikator soal..."
                     maxLength={500}
-                    className="w-full min-h-9 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                    className="w-full min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                   />
                 </div>
               </div>
             </section>
 
             {/* Add Section Toolbar */}
-            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 backdrop-blur px-4 py-2.5 shadow-xs">
-              <span className="text-xs font-semibold text-slate-700">
+            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-2.5 shadow-xs">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Tambah Bagian ({blocks.length}/80 blok):
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -531,7 +531,7 @@ export function DocumentEditorModal({
                   size="sm"
                   variant="outline"
                   onClick={() => addBlock('heading')}
-                  icon={<Heading2 className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<Heading2 className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Judul Bagian
                 </Button>
@@ -539,7 +539,7 @@ export function DocumentEditorModal({
                   size="sm"
                   variant="outline"
                   onClick={() => addBlock('paragraph')}
-                  icon={<Type className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<Type className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Paragraf
                 </Button>
@@ -547,7 +547,7 @@ export function DocumentEditorModal({
                   size="sm"
                   variant="outline"
                   onClick={() => addBlock('list')}
-                  icon={<List className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<List className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Daftar Poin
                 </Button>
@@ -555,7 +555,7 @@ export function DocumentEditorModal({
                   size="sm"
                   variant="outline"
                   onClick={() => addBlock('table')}
-                  icon={<TableIcon className="h-3.5 w-3.5 text-[#0f764a]" />}
+                  icon={<TableIcon className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                 >
                   Tabel
                 </Button>
@@ -567,12 +567,12 @@ export function DocumentEditorModal({
               {blocks.map((block, index) => (
                 <div
                   key={block.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 space-y-3 transition-shadow hover:shadow-xs"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 transition-shadow hover:shadow-xs"
                 >
                   {/* Block Toolbar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-[#0f764a] uppercase tracking-wide">
+                      <span className="text-[11px] font-bold text-[#0f764a] dark:text-emerald-400 uppercase tracking-wide">
                         {block.type === 'heading'
                           ? 'Judul Bagian'
                           : block.type === 'paragraph'
@@ -587,7 +587,7 @@ export function DocumentEditorModal({
                     <div className="flex flex-wrap items-center gap-1">
                       {/* Text Formatting Controls */}
                       {block.type !== 'table' && (
-                        <div className="flex items-center gap-0.5 border-r border-slate-200 pr-1.5 mr-1">
+                        <div className="flex items-center gap-0.5 border-r border-slate-200 dark:border-slate-800 pr-1.5 mr-1">
                           {block.type !== 'heading' && (
                             <>
                               <button
@@ -597,8 +597,8 @@ export function DocumentEditorModal({
                                 }
                                 className={`p-1.5 rounded text-xs cursor-pointer ${
                                   block.formatting?.bold
-                                    ? 'bg-emerald-50 text-[#0f764a]'
-                                    : 'text-slate-500 hover:bg-slate-100'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400'
+                                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                                 }`}
                                 title="Tebal (Bold)"
                               >
@@ -611,8 +611,8 @@ export function DocumentEditorModal({
                                 }
                                 className={`p-1.5 rounded text-xs cursor-pointer ${
                                   block.formatting?.italic
-                                    ? 'bg-emerald-50 text-[#0f764a]'
-                                    : 'text-slate-500 hover:bg-slate-100'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400'
+                                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                                 }`}
                                 title="Miring (Italic)"
                               >
@@ -637,8 +637,8 @@ export function DocumentEditorModal({
                                 onClick={() => toggleFormatting(index, { align: al.val })}
                                 className={`p-1.5 rounded text-xs cursor-pointer ${
                                   active
-                                    ? 'bg-emerald-50 text-[#0f764a]'
-                                    : 'text-slate-500 hover:bg-slate-100'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400'
+                                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                                 }`}
                                 title={al.label}
                               >
@@ -653,7 +653,7 @@ export function DocumentEditorModal({
                         type="button"
                         onClick={() => moveBlock(index, -1)}
                         disabled={index === 0}
-                        className="p-1.5 rounded text-slate-500 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
                         title="Pindah ke atas"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
@@ -662,7 +662,7 @@ export function DocumentEditorModal({
                         type="button"
                         onClick={() => moveBlock(index, 1)}
                         disabled={index === blocks.length - 1}
-                        className="p-1.5 rounded text-slate-500 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 cursor-pointer"
                         title="Pindah ke bawah"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
@@ -670,7 +670,7 @@ export function DocumentEditorModal({
                       <button
                         type="button"
                         onClick={() => duplicateBlock(index)}
-                        className="p-1.5 rounded text-slate-500 hover:bg-slate-100 cursor-pointer"
+                        className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                         title="Duplikasi bagian"
                       >
                         <Copy className="h-3.5 w-3.5" />
@@ -678,7 +678,7 @@ export function DocumentEditorModal({
                       <button
                         type="button"
                         onClick={() => deleteBlock(index)}
-                        className="p-1.5 rounded text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                         title="Hapus bagian"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -698,7 +698,7 @@ export function DocumentEditorModal({
                         );
                       }}
                       style={{ textAlign: block.formatting?.align || 'left' }}
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-base font-bold text-[#0f764a] focus:border-[#0f764a] focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-base font-bold text-[#0f764a] dark:text-emerald-400 focus:border-[#0f764a] focus:outline-none"
                       placeholder="Judul bagian..."
                     />
                   )}
@@ -718,7 +718,7 @@ export function DocumentEditorModal({
                         fontWeight: block.formatting?.bold ? 700 : 400,
                         fontStyle: block.formatting?.italic ? 'italic' : 'normal',
                       }}
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 leading-relaxed focus:border-[#0f764a] focus:outline-none"
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 leading-relaxed focus:border-[#0f764a] focus:outline-none"
                       placeholder="Isi paragraf..."
                     />
                   )}
@@ -734,7 +734,7 @@ export function DocumentEditorModal({
                             prev.map((b, idx) => (idx === index ? { ...b, title: val } : b))
                           );
                         }}
-                        className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                         placeholder="Judul daftar (opsional)..."
                       />
                       <div className="space-y-1.5">
@@ -765,7 +765,7 @@ export function DocumentEditorModal({
                                 fontWeight: block.formatting?.bold ? 700 : 400,
                                 fontStyle: block.formatting?.italic ? 'italic' : 'normal',
                               }}
-                              className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                              className="flex-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                             />
                             <button
                               type="button"
@@ -781,7 +781,7 @@ export function DocumentEditorModal({
                                   )
                                 )
                               }
-                              className="p-1 text-slate-400 hover:text-red-600 cursor-pointer"
+                              className="p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                               title="Hapus poin"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -820,7 +820,7 @@ export function DocumentEditorModal({
                               prev.map((b, idx) => (idx === index ? { ...b, title: val } : b))
                             );
                           }}
-                          className="flex-1 min-w-[200px] rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                          className="flex-1 min-w-[200px] rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                           placeholder="Judul tabel (opsional)..."
                         />
                         <div className="flex items-center gap-1.5">
@@ -895,9 +895,9 @@ export function DocumentEditorModal({
                           (_, cIdx) => existingHeaders[cIdx] ?? `Kolom ${cIdx + 1}`
                         );
                         return (
-                          <div className="overflow-x-auto rounded-lg border border-slate-200">
+                          <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
                             <table className="w-full text-xs">
-                              <thead className="bg-slate-50 border-b border-slate-200">
+                              <thead className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800">
                                 <tr>
                                   {displayHeaders.map((hdr, cIdx) => (
                                     <th key={cIdx} className="p-1.5 min-w-[120px]">
@@ -918,7 +918,7 @@ export function DocumentEditorModal({
                                               })
                                             );
                                           }}
-                                          className="w-full rounded border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-900 focus:border-[#0f764a] focus:outline-none"
+                                          className="w-full rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                                         />
                                         {colCount > 1 && (
                                           <button
@@ -941,7 +941,7 @@ export function DocumentEditorModal({
                                                 })
                                               )
                                             }
-                                            className="text-slate-400 hover:text-red-600 cursor-pointer shrink-0"
+                                            className="text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer shrink-0"
                                             title="Hapus kolom"
                                           >
                                             <X className="h-3 w-3" />
@@ -953,7 +953,7 @@ export function DocumentEditorModal({
                                   <th className="w-8" />
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-100">
+                              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {existingRows.map((row, rIdx) => {
                                   const safeRow = Array.isArray(row) ? row : [];
                                   return (
@@ -979,7 +979,7 @@ export function DocumentEditorModal({
                                                 })
                                               );
                                             }}
-                                            className="w-full rounded border border-slate-200 px-2 py-1 text-xs text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                                            className="w-full rounded border border-slate-200 dark:border-slate-800 px-2 py-1 text-xs text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
                                           />
                                         </td>
                                       ))}
@@ -998,7 +998,7 @@ export function DocumentEditorModal({
                                               )
                                             )
                                           }
-                                          className="p-1 text-slate-400 hover:text-red-600 cursor-pointer"
+                                          className="p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                                           title="Hapus baris"
                                         >
                                           <Trash2 className="h-3.5 w-3.5" />
@@ -1022,21 +1022,21 @@ export function DocumentEditorModal({
           {/* Right Split Live Preview Column */}
           {showLivePreview && (
             <aside className="lg:col-span-5 min-w-0">
-              <div className="sticky top-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div className="sticky top-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Live Preview Dokumen</h3>
-                    <p className="text-xs text-slate-500">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Live Preview Dokumen</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Gaya Desain: <strong>{designStyle}</strong>
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f764a]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f764a] dark:text-emerald-400">
                     <Check className="h-3.5 w-3.5" /> Sinkron
                   </span>
                 </div>
 
-                <div className="max-h-[72vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 prose prose-sm max-w-none [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-300 [&_th]:bg-emerald-50 [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left [&_th]:text-xs [&_td]:border [&_td]:border-slate-300 [&_td]:px-2 [&_td]:py-1.5 [&_td]:text-xs [&_h2]:text-sm [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-1.5 [&_h3]:text-xs [&_h3]:font-semibold [&_h3]:mt-3 [&_p]:text-xs [&_p]:leading-relaxed [&_ul]:text-xs [&_ul]:pl-5 [&_ul]:list-disc">
-                  <h1 className="text-base font-bold text-center text-slate-900 mb-4 border-b border-slate-200 pb-2">
+                <div className="max-h-[72vh] overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 prose prose-sm max-w-none [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-300 [&_th]:bg-emerald-50 [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left [&_th]:text-xs [&_td]:border [&_td]:border-slate-300 [&_td]:px-2 [&_td]:py-1.5 [&_td]:text-xs [&_h2]:text-sm [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-1.5 [&_h3]:text-xs [&_h3]:font-semibold [&_h3]:mt-3 [&_p]:text-xs [&_p]:leading-relaxed [&_ul]:text-xs [&_ul]:pl-5 [&_ul]:list-disc">
+                  <h1 className="text-base font-bold text-center text-slate-900 dark:text-slate-100 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">
                     {judul || document.judul}
                   </h1>
                   <div dangerouslySetInnerHTML={{ __html: livePreviewHtml }} />

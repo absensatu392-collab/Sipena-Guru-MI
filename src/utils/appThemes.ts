@@ -99,3 +99,47 @@ export function applyAppTheme(themeId: AppThemeId | string | null | undefined): 
   }
   return normalized;
 }
+
+export type ColorMode = 'light' | 'dark';
+
+export const COLOR_MODE_STORAGE_KEY = 'sipena_color_mode';
+
+export function normalizeColorMode(value: unknown): ColorMode {
+  return value === 'dark' ? 'dark' : 'light';
+}
+
+export function getStoredColorMode(): ColorMode {
+  try {
+    if (typeof window === 'undefined') return 'light';
+    return normalizeColorMode(window.localStorage.getItem(COLOR_MODE_STORAGE_KEY));
+  } catch {
+    return 'light';
+  }
+}
+
+export function applyColorMode(mode: ColorMode | string | null | undefined): ColorMode {
+  const normalized = normalizeColorMode(mode);
+  if (typeof document !== 'undefined') {
+    const isDark = normalized === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = normalized;
+  }
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(COLOR_MODE_STORAGE_KEY, normalized);
+      window.dispatchEvent(new CustomEvent('sipena-color-mode-change', { detail: normalized }));
+    }
+  } catch {
+    // ignore storage failures
+  }
+  return normalized;
+}
+
+export function toggleColorMode(): ColorMode {
+  const current =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light';
+  return applyColorMode(current === 'dark' ? 'light' : 'dark');
+}
+

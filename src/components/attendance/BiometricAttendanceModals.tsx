@@ -782,15 +782,15 @@ export function AttendanceScannerModal({
     >
       <div className="space-y-4">
         {/* Top Mode & Settings Bar */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-1">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1">
             <button
               type="button"
               onClick={() => setMode('face')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'face'
                   ? 'bg-[#0f764a] text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               <ScanFace className="h-4 w-4 shrink-0" />
@@ -802,7 +802,7 @@ export function AttendanceScannerModal({
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'barcode'
                   ? 'bg-[#0f764a] text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               <QrCode className="h-4 w-4 shrink-0" />
@@ -811,17 +811,17 @@ export function AttendanceScannerModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="inline-flex items-center gap-2 font-medium text-slate-700">
+            <label className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-slate-300">
               <span>Batas Tepat Waktu:</span>
               <input
                 type="time"
                 value={cutoffTime}
                 onChange={(e) => onCutoffTimeChange(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-900 tabular-nums focus:border-[#0f764a] focus:outline-none"
+                className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-900 dark:text-slate-100 tabular-nums focus:border-[#0f764a] focus:outline-none"
               />
             </label>
-            <span className="text-slate-500 tabular-nums">
-              Tercatat hadir: <strong className="text-[#0f764a]">{markedPresentCount}</strong> /{' '}
+            <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+              Tercatat hadir: <strong className="text-[#0f764a] dark:text-emerald-400">{markedPresentCount}</strong> /{' '}
               {records.length}
             </span>
           </div>
@@ -830,7 +830,7 @@ export function AttendanceScannerModal({
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Camera & Input Area */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="relative overflow-hidden rounded-xl border border-slate-300 bg-slate-900 aspect-[4/3] flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900 aspect-[4/3] flex items-center justify-center">
               <video
                 ref={videoRef}
                 autoPlay
@@ -856,7 +856,7 @@ export function AttendanceScannerModal({
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-900/80 text-white px-6 text-center">
                   <Sparkles className="h-6 w-6 text-emerald-400 animate-pulse" />
                   <p className="text-sm font-semibold">Memuat Model Pengenalan Wajah...</p>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-slate-300 dark:text-slate-600">
                     Proses hanya dilakukan sekali untuk deteksi wajah real-time.
                   </p>
                 </div>
@@ -866,7 +866,7 @@ export function AttendanceScannerModal({
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-900/90 text-white px-6 text-center">
                   <CameraOff className="h-8 w-8 text-amber-400" />
                   <p className="text-sm font-semibold">Kamera Tidak Aktif</p>
-                  <p className="text-xs text-slate-300 max-w-sm leading-relaxed">{cameraError}</p>
+                  <p className="text-xs text-slate-300 dark:text-slate-600 max-w-sm leading-relaxed">{cameraError}</p>
                   <Button
                     size="sm"
                     variant="outline"
@@ -885,29 +885,29 @@ export function AttendanceScannerModal({
                   aria-live="assertive"
                   className={`absolute top-3 left-3 right-3 z-30 flex items-start gap-3 rounded-xl border px-3.5 py-2.5 shadow-lg backdrop-blur-sm transition-all ${
                     scanBanner.kind === 'hadir'
-                      ? 'border-emerald-300 bg-emerald-50/95 text-emerald-950'
+                      ? 'border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/95 dark:bg-emerald-950/70 text-emerald-950 dark:text-emerald-100'
                       : scanBanner.kind === 'terlambat'
-                        ? 'border-amber-300 bg-amber-50/95 text-amber-950'
+                        ? 'border-amber-300 dark:border-amber-700/80 bg-amber-50/95 dark:bg-amber-950/60 text-amber-950 dark:text-amber-100'
                         : scanBanner.kind === 'repeat'
-                          ? 'border-sky-300 bg-sky-50/95 text-sky-950'
-                          : 'border-red-300 bg-red-50/95 text-red-950'
+                          ? 'border-sky-300 dark:border-sky-700/80 bg-sky-50/95 dark:bg-sky-950/60 text-sky-950 dark:text-sky-100'
+                          : 'border-red-300 dark:border-red-700/80 bg-red-50/95 dark:bg-red-950/60 text-red-950 dark:text-red-200'
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
                     {scanBanner.kind === 'hadir' ? (
-                      <CheckCircle2 className="h-5 w-5 text-[#0f764a]" />
+                      <CheckCircle2 className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
                     ) : scanBanner.kind === 'terlambat' ? (
-                      <Clock className="h-5 w-5 text-amber-700" />
+                      <Clock className="h-5 w-5 text-amber-700 dark:text-amber-400" />
                     ) : scanBanner.kind === 'repeat' ? (
-                      <UserCheck className="h-5 w-5 text-sky-700" />
+                      <UserCheck className="h-5 w-5 text-sky-700 dark:text-sky-400" />
                     ) : (
-                      <XCircle className="h-5 w-5 text-red-600" />
+                      <XCircle className="h-5 w-5 text-red-600 dark:text-red-400" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs sm:text-sm font-bold truncate">{scanBanner.title}</p>
-                      <span className="shrink-0 rounded-md bg-white/80 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
+                      <span className="shrink-0 rounded-md bg-white/80 dark:bg-slate-800/90 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
                         {scanBanner.time}
                       </span>
                     </div>
@@ -929,14 +929,14 @@ export function AttendanceScannerModal({
 
             {/* Camera Controls & Status Line */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <p className="font-medium text-slate-700">{liveStatusNote}</p>
+              <p className="font-medium text-slate-700 dark:text-slate-300">{liveStatusNote}</p>
               <div className="flex flex-wrap items-center gap-2">
                 {devices.length > 1 && (
                   <select
                     aria-label="Pilih kamera"
                     value={selectedDeviceId}
                     onChange={(e) => setSelectedDeviceId(e.target.value)}
-                    className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800"
+                    className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs text-slate-800 dark:text-slate-100"
                   >
                     <option value="">Kamera Otomatis</option>
                     {devices.map((d, i) => (
@@ -982,16 +982,16 @@ export function AttendanceScannerModal({
             {mode === 'barcode' && (
               <form
                 onSubmit={handleManualBarcodeSubmit}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-2.5"
               >
-                <Keyboard className="h-4 w-4 text-slate-500 shrink-0" />
+                <Keyboard className="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0" />
                 <input
                   ref={manualBarcodeRef}
                   type="text"
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
                   placeholder="Scan dengan alat Barcode USB atau ketik Kode/NIS lalu Enter..."
-                  className="flex-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none"
+                  className="flex-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none"
                 />
                 <Button type="submit" size="sm">
                   Catat Hadir
@@ -1000,7 +1000,7 @@ export function AttendanceScannerModal({
             )}
 
             {mode === 'face' && enrolledFaceStudents.length === 0 && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+              <div className="rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/45 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200">
                 Belum ada siswa yang memiliki profil wajah terdaftar. Tutup jendela ini lalu buka
                 tab <strong>Wajah &amp; Kartu Barcode</strong> untuk mendaftarkan wajah siswa terlebih
                 dahulu.
@@ -1009,30 +1009,30 @@ export function AttendanceScannerModal({
           </div>
 
           {/* Right Live Feed */}
-          <div className="lg:col-span-5 flex flex-col rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
-              <h3 className="text-sm font-semibold text-slate-900">
+          <div className="lg:col-span-5 flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+            <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-4 py-3">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Log Check-In Langsung
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Otomatis menandai Hadir / Terlambat sesuai batas jam {cutoffTime}
               </p>
             </div>
 
-            <div className="flex-1 divide-y divide-slate-100 overflow-y-auto max-h-[380px]">
+            <div className="flex-1 divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto max-h-[380px]">
               {scanFeed.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-2 px-4 py-12 text-center text-xs text-slate-500">
-                  <UserCheck className="h-6 w-6 text-slate-300" />
+                <div className="flex flex-col items-center justify-center gap-2 px-4 py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+                  <UserCheck className="h-6 w-6 text-slate-300 dark:text-slate-600" />
                   <p>Belum ada siswa terpindai pada sesi kamera ini.</p>
                 </div>
               ) : (
                 scanFeed.map((ev) => (
                   <div key={ev.id} className="flex items-start justify-between gap-3 px-4 py-3">
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-slate-900 truncate">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                         {ev.studentName}
                       </div>
-                      <div className="text-xs text-slate-500 tabular-nums">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                         {ev.nis ? `NIS ${ev.nis} · ` : ''}
                         {ev.method} · {ev.detail}
                       </div>
@@ -1040,7 +1040,7 @@ export function AttendanceScannerModal({
                     <div className="text-right shrink-0">
                       <div
                         className={`text-xs font-bold ${
-                          ev.status === 'Hadir' ? 'text-[#0f764a]' : 'text-amber-700'
+                          ev.status === 'Hadir' ? 'text-[#0f764a] dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
                         }`}
                       >
                         {ev.status}
@@ -1052,7 +1052,7 @@ export function AttendanceScannerModal({
               )}
             </div>
 
-            <div className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-slate-600">
+            <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
               <span>Jangan lupa klik Simpan Presensi setelah selesai.</span>
               <Button
                 size="sm"
@@ -1287,12 +1287,12 @@ export function FaceEnrollmentModal({
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4">
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-slate-600 dark:text-slate-300">
           Ambil foto wajah siswa lewat kamera atau unggah pasfoto. Sistem hanya menyimpan
           vektor fitur numerik (128 dimensi), bukan foto mentah.
         </p>
 
-        <div className="relative overflow-hidden rounded-xl border border-slate-300 bg-slate-900 aspect-[4/3] flex items-center justify-center">
+        <div className="relative overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900 aspect-[4/3] flex items-center justify-center">
           {previewDataUrl ? (
             <img
               src={previewDataUrl}
@@ -1405,7 +1405,7 @@ export function FaceEnrollmentModal({
         </div>
 
         {capturedDescriptor && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-[#0f764a]">
+          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-2 text-xs text-[#0f764a] dark:text-emerald-400">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>Vektor wajah 128 dimensi siap disimpan untuk absensi kamera otomatis.</span>
           </div>

@@ -446,25 +446,25 @@ export function PrintPreviewModal({
   return (
     <Modal open={open} onClose={onClose} title={`Pratinjau & Ekspor — ${title}`} maxWidthClass="max-w-5xl">
       <div className="space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700">
+            <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-200">
               <input
                 type="checkbox"
                 checked={includeKop}
                 onChange={(e) => setIncludeKop(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0f764a] focus:ring-[#0f764a]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#0f764a] focus:ring-[#0f764a]"
               />
               <span>Kop Surat &amp; Tanda Tangan</span>
             </label>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-slate-500">Desain:</span>
+              <span className="text-slate-500 dark:text-slate-400">Desain:</span>
               <select
                 aria-label="Pilih gaya desain template"
                 value={designStyle}
                 onChange={(e) => setDesignStyle(e.target.value as TemplateDesignStyle)}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                className="rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
               >
                 <option value="Madrasah">Madrasah</option>
                 <option value="Formal">Formal</option>
@@ -474,12 +474,12 @@ export function PrintPreviewModal({
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-slate-500">Kertas:</span>
+              <span className="text-slate-500 dark:text-slate-400">Kertas:</span>
               <select
                 aria-label="Pilih ukuran kertas"
                 value={paperSize}
                 onChange={(e) => setPaperSize(e.target.value as PaperSize)}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800 focus:border-[#0f764a] focus:outline-none"
+                className="rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-[#0f764a] focus:outline-none"
               >
                 <option value="A4">A4</option>
                 <option value="F4">F4</option>
@@ -494,7 +494,7 @@ export function PrintPreviewModal({
               variant="outline"
               loading={exportingDocx}
               onClick={handleDownloadDocx}
-              icon={<FileText className="h-3.5 w-3.5 text-[#0f764a]" />}
+              icon={<FileText className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
             >
               Unduh Word (.docx)
             </Button>
@@ -517,7 +517,7 @@ export function PrintPreviewModal({
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-300 bg-slate-200/70 p-3">
+        <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-200/70 dark:bg-slate-950 p-3">
           <iframe
             ref={iframeRef}
             title={`Pratinjau ${title}`}

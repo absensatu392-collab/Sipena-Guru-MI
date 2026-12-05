@@ -1124,15 +1124,15 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Perencanaan Pembelajaran MI
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Susun Capaian Pembelajaran (CP), turunkan Tujuan Pembelajaran (TP) operasional, dan urutkan menjadi ATP terstruktur.
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-white p-1 gap-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 gap-1">
           {tabMeta.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -1142,7 +1142,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 type="button"
                 onClick={() => onNavigate(tab.key)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  active ? 'bg-[#0f764a] text-white' : 'text-slate-600 hover:bg-slate-100'
+                  active ? 'bg-[#0f764a] text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -1183,11 +1183,11 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
       {activeTab === 'planning-cp' && (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           <div className="xl:col-span-8 min-w-0 space-y-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <Layers className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     Generator Capaian Pembelajaran (CP)
                   </h2>
                 </div>
@@ -1220,7 +1220,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Elemen &amp; Uraian Capaian ({cpElemen.length})
                   </h3>
                   <Button
@@ -1235,13 +1235,13 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 </div>
 
                 {cpElemen.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Klik &ldquo;Susun CP dengan AI&rdquo; untuk mengolah referensi CP sesuai mata pelajaran dan fase, atau tambah elemen secara manual.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {cpElemen.map((item, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3.5 space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
                           <Input
                             aria-label={`Nama Elemen ${idx + 1}`}
@@ -1256,7 +1256,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                           <button
                             type="button"
                             onClick={() => setCpElemen((prev) => prev.filter((_, i) => i !== idx))}
-                            className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                            className="p-2 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer"
                             title="Hapus elemen"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -1297,8 +1297,8 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
           </div>
 
           {/* Saved List */}
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">CP Tersimpan ({cpList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">CP Tersimpan ({cpList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -1306,7 +1306,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari CP..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1315,7 +1315,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<BookOpen className="h-5 w-5" />} title="Belum ada CP tersimpan" description="Susun CP pertama Anda lalu simpan ke arsip." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as LearningOutcome[]).map((cp) => (
                   <li key={cp.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                     <button
@@ -1323,10 +1323,10 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                       onClick={() => loadCpIntoEditor(cp)}
                       className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                     >
-                      <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingCpId === cp.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                      <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingCpId === cp.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                         {cp.judul}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         Fase {cp.fase} · {cp.elemen_cp.length} elemen · {cp.status}
                       </p>
                       <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">{formatDateTimeId(cp.updatedAt)}</p>
@@ -1334,7 +1334,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                     <button
                       type="button"
                       onClick={() => setDeleteTarget({ kind: 'CP', id: cp.id, judul: cp.judul })}
-                      className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                      className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1357,11 +1357,11 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
               onAcknowledgeSync={() => handleSaveTP(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <ListChecks className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <ListChecks className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     Generator Tujuan Pembelajaran (TP)
                   </h2>
                 </div>
@@ -1424,14 +1424,14 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 />
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 {tpParentCpId ? (
                   <span>
-                    Kesinambungan aktif: <strong className="text-[#0f764a]">CP &rarr; TP</strong> ({cpList.find((c) => c.id === tpParentCpId)?.judul || 'CP Terpilih'})
+                    Kesinambungan aktif: <strong className="text-[#0f764a] dark:text-emerald-400">CP &rarr; TP</strong> ({cpList.find((c) => c.id === tpParentCpId)?.judul || 'CP Terpilih'})
                   </span>
                 ) : cpElemen.length > 0 ? (
                   <span>
-                    Menggunakan draf CP aktif di tab CP sebagai acuan (<strong className="text-[#a87b1b]">belum disimpan sebagai induk</strong>).
+                    Menggunakan draf CP aktif di tab CP sebagai acuan (<strong className="text-[#a87b1b] dark:text-amber-400">belum disimpan sebagai induk</strong>).
                   </span>
                 ) : (
                   <span>
@@ -1449,9 +1449,9 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Daftar Tujuan Pembelajaran Terukur ({tpItems.length} TP ·{' '}
-                    <span className="text-[#0f764a] tabular-nums">
+                    <span className="text-[#0f764a] dark:text-emerald-400 tabular-nums">
                       {tpItems.reduce((s, t) => s + (Number(t.estimasi_jp) || 0), 0)} JP
                     </span>
                     )
@@ -1480,13 +1480,13 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 </div>
 
                 {tpItems.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih CP induk (atau isi Referensi CP pada Konteks Pembelajaran), lalu klik &ldquo;Turunkan TP dengan AI&rdquo;.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {tpItems.map((item, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3.5 space-y-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                           <div className="sm:col-span-2">
                             <Input
@@ -1543,7 +1543,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                             <button
                               type="button"
                               onClick={() => setTpItems((prev) => prev.filter((_, i) => i !== idx))}
-                              className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                              className="p-2 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -1591,8 +1591,8 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">TP Tersimpan ({tpList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">TP Tersimpan ({tpList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -1600,7 +1600,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari TP..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1609,7 +1609,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<ListChecks className="h-5 w-5" />} title="Belum ada TP tersimpan" description="Turunkan TP dari CP lalu simpan hasilnya." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as LearningObjective[]).map((tp) => {
                   const parentCp = tp.cp_id ? cpList.find((c) => c.id === tp.cp_id) : undefined;
                   const parentChanged =
@@ -1623,13 +1623,13 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                         onClick={() => loadTpIntoEditor(tp)}
                         className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                       >
-                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingTpId === tp.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingTpId === tp.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {tp.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {tp.items.length} TP · Fase {tp.fase} · {tp.status}
                         </p>
-                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700' : parentCp ? 'text-[#0f764a]' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700 dark:text-amber-400' : parentCp ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'}`}>
                           {parentChanged
                             ? `Induk CP diperbarui (${parentCp.judul})`
                             : parentCp
@@ -1641,7 +1641,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                       <button
                         type="button"
                         onClick={() => setDeleteTarget({ kind: 'TP', id: tp.id, judul: tp.judul })}
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1665,11 +1665,11 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
               onAcknowledgeSync={() => handleSaveATP(true)}
             />
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <GitBranch className="h-5 w-5 text-[#0f764a]" />
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <GitBranch className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     Generator Alur Tujuan Pembelajaran (ATP)
                   </h2>
                 </div>
@@ -1723,18 +1723,18 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 />
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/65 px-3.5 py-2 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 {atpParentTpId ? (
                   <span>
                     Kesinambungan aktif:{' '}
-                    <strong className="text-[#0f764a]">
+                    <strong className="text-[#0f764a] dark:text-emerald-400">
                       {atpParentCpId ? 'CP → TP → ATP' : 'TP → ATP'}
                     </strong>{' '}
                     ({tpList.find((t) => t.id === atpParentTpId)?.judul || 'TP Terpilih'})
                   </span>
                 ) : tpItems.length > 0 ? (
                   <span>
-                    Menggunakan draf TP aktif di tab TP sebagai acuan (<strong className="text-[#a87b1b]">belum disimpan sebagai induk</strong>).
+                    Menggunakan draf TP aktif di tab TP sebagai acuan (<strong className="text-[#a87b1b] dark:text-amber-400">belum disimpan sebagai induk</strong>).
                   </span>
                 ) : (
                   <span>
@@ -1751,25 +1751,25 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
               />
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Semester Ganjil</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">{atpJpGanjil} JP</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Semester Ganjil</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">{atpJpGanjil} JP</p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <p className="text-[11px] font-medium text-slate-500">Semester Genap</p>
-                  <p className="text-lg font-bold text-slate-900 tabular-nums">{atpJpGenap} JP</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 p-3">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Semester Genap</p>
+                  <p className="text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">{atpJpGenap} JP</p>
                 </div>
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
-                  <p className="text-[11px] font-medium text-[#0f764a]">Total JP Tahunan</p>
-                  <p className="text-lg font-bold text-[#0f764a] tabular-nums">{atpJpGanjil + atpJpGenap} JP</p>
+                <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/50 p-3">
+                  <p className="text-[11px] font-medium text-[#0f764a] dark:text-emerald-400">Total JP Tahunan</p>
+                  <p className="text-lg font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">{atpJpGanjil + atpJpGenap} JP</p>
                 </div>
               </div>
 
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                     Urutan Alur TP (Sederhana → Kompleks) · Total{' '}
-                    <span className="text-[#0f764a] tabular-nums">
+                    <span className="text-[#0f764a] dark:text-emerald-400 tabular-nums">
                       {atpJpGanjil + atpJpGenap} JP
                     </span>
                   </h3>
@@ -1799,15 +1799,15 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 </div>
 
                 {atpItems.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Pilih sumber CP/TP lalu klik &ldquo;Susun ATP dengan AI&rdquo; untuk mengurutkan TP secara bertahap beserta alokasi JP.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {atpItems.map((item, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3.5 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-[#0f764a] tabular-nums">
+                          <span className="text-xs font-bold text-[#0f764a] dark:text-emerald-400 tabular-nums">
                             Langkah #{idx + 1} · {item.kode_tp}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1815,7 +1815,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                               type="button"
                               onClick={() => moveAtpItem(idx, -1)}
                               disabled={idx === 0}
-                              className="p-1.5 rounded border border-slate-200 bg-white text-slate-600 disabled:opacity-40 cursor-pointer"
+                              className="p-1.5 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 disabled:opacity-40 cursor-pointer"
                               title="Geser naik"
                             >
                               <ArrowUp className="h-3.5 w-3.5" />
@@ -1824,7 +1824,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                               type="button"
                               onClick={() => moveAtpItem(idx, 1)}
                               disabled={idx === atpItems.length - 1}
-                              className="p-1.5 rounded border border-slate-200 bg-white text-slate-600 disabled:opacity-40 cursor-pointer"
+                              className="p-1.5 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 disabled:opacity-40 cursor-pointer"
                               title="Geser turun"
                             >
                               <ArrowDown className="h-3.5 w-3.5" />
@@ -1838,7 +1838,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                                     .map((r, i) => ({ ...r, urutan: i + 1 }))
                                 )
                               }
-                              className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                              className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -1965,8 +1965,8 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
             )}
           </div>
 
-          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-            <h2 className="text-sm font-semibold text-slate-900">ATP Tersimpan ({atpList.length})</h2>
+          <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">ATP Tersimpan ({atpList.length})</h2>
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -1974,7 +1974,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari ATP..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
               />
             </div>
 
@@ -1983,7 +1983,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
             ) : filteredList.length === 0 ? (
               <EmptyState icon={<GitBranch className="h-5 w-5" />} title="Belum ada ATP tersimpan" description="Susun ATP dari TP lalu simpan untuk dipakai menyusun PROTA dan Modul Ajar." />
             ) : (
-              <ul className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto">
                 {(filteredList as LearningSequence[]).map((atp) => {
                   const parentTp = atp.tp_id ? tpList.find((t) => t.id === atp.tp_id) : undefined;
                   const parentCp = atp.cp_id ? cpList.find((c) => c.id === atp.cp_id) : undefined;
@@ -2000,13 +2000,13 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                         onClick={() => loadAtpIntoEditor(atp)}
                         className="text-left w-full min-w-0 flex-1 cursor-pointer group"
                       >
-                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingAtpId === atp.id ? 'text-[#0f764a]' : 'text-slate-900'}`}>
+                        <p className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${editingAtpId === atp.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {atp.judul}
                         </p>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {atp.items.length} alur · {atp.total_jp} JP · {atp.status}
                         </p>
-                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700' : primaryParent ? 'text-[#0f764a]' : 'text-slate-400'}`}>
+                        <p className={`text-[11px] mt-0.5 ${parentChanged ? 'font-semibold text-amber-700 dark:text-amber-400' : primaryParent ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-400'}`}>
                           {parentChanged
                             ? `Induk diperbarui (${primaryParent.judul})`
                             : parentTp
@@ -2020,7 +2020,7 @@ export function PlanningWorkspacePage({ activeTab, onNavigate }: PlanningWorkspa
                       <button
                         type="button"
                         onClick={() => setDeleteTarget({ kind: 'ATP', id: atp.id, judul: atp.judul })}
-                        className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

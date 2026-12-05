@@ -197,8 +197,8 @@ export function ClassesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Data Kelas</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Data Kelas</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola kelas 1 sampai 6, pemetaan Fase A/B/C, rombongan belajar, dan jumlah peserta didik.
           </p>
         </div>
@@ -208,7 +208,7 @@ export function ClassesPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -217,7 +217,7 @@ export function ClassesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari rombel, tingkat kelas, atau wali kelas..."
-              className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
           </div>
           <div className="w-full sm:w-48">
@@ -234,7 +234,7 @@ export function ClassesPage() {
             />
           </div>
         </div>
-        <div className="text-xs text-slate-500 tabular-nums whitespace-nowrap">
+        <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
           {filtered.length} Rombel · Total {totalStudents} Peserta Didik
         </div>
       </div>
@@ -262,9 +262,9 @@ export function ClassesPage() {
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3">Tingkat</th>
                 <th className="px-4 py-3">Rombel</th>
@@ -275,21 +275,21 @@ export function ClassesPage() {
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((cls) => (
-                <tr key={cls.id} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 font-semibold text-slate-900 tabular-nums">
+                <tr key={cls.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                     Kelas {cls.tingkat}
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-800">{cls.nama_rombel}</td>
-                  <td className="px-4 py-3 text-slate-700">Fase {cls.fase}</td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-800">
+                  <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-100">{cls.nama_rombel}</td>
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">Fase {cls.fase}</td>
+                  <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-800 dark:text-slate-100">
                     {cls.jumlah_siswa} siswa
                   </td>
-                  <td className="px-4 py-3 text-slate-700">
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                     {cls.wali_kelas?.nama_lengkap || '—'}
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-500 tabular-nums">
+                  <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     {cls.academic_year
                       ? `${cls.academic_year.tahun_pelajaran} (${cls.academic_year.semester})`
                       : '—'}
@@ -308,7 +308,7 @@ export function ClassesPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setDeleteTarget(cls)}
-                        className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                         icon={<Trash2 className="h-3.5 w-3.5" />}
                       >
                         Hapus
@@ -399,7 +399,7 @@ export function ClassesPage() {
             options={teachers.map((t) => ({ value: t.id, label: t.nama_lengkap }))}
           />
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>

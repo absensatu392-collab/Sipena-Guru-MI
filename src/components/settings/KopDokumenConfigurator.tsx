@@ -87,22 +87,22 @@ export function KopDokumenConfigurator({
   const contactLine = kopConfig.tampilkan_kontak ? buildKopContactLine(previewMadrasah) : '';
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
+    <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">Pengaturan Kop Dokumen Resmi</h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Pengaturan Kop Dokumen Resmi</h2>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Atur baris instansi, unggah logo kiri dan logo kanan, serta gaya garis kop untuk Cetak, Word (.docx), dan PDF.
           </p>
         </div>
       </div>
 
-      <label className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 cursor-pointer">
+      <label className="flex items-center gap-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 cursor-pointer">
         <input
           type="checkbox"
           checked={kopSuratOtomatis}
           onChange={(e) => onToggleKopOtomatis(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-[var(--app-primary)] focus:ring-[var(--app-primary)]"
+          className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[var(--app-primary)] focus:ring-[var(--app-primary)]"
         />
         <span>Sertakan kop dokumen otomatis di bagian atas saat pratinjau &amp; ekspor</span>
       </label>
@@ -110,11 +110,11 @@ export function KopDokumenConfigurator({
       {/* Upload Logo Kiri & Kanan untuk Madrasah Aktif */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-medium text-slate-700">
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
             Logo Kop Dokumen {selectedMadrasah ? `(${selectedMadrasah.nama_madrasah})` : ''}
           </span>
           {!selectedMadrasah && (
-            <span className="text-xs text-amber-700">
+            <span className="text-xs text-amber-700 dark:text-amber-400">
               Pilih atau buat Data Madrasah terlebih dahulu untuk mengunggah logo.
             </span>
           )}
@@ -140,7 +140,7 @@ export function KopDokumenConfigurator({
 
       {/* Preset Cepat Baris Kop */}
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-slate-600">
+        <span className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
           Isi Cepat Susunan Instansi Kop
         </span>
         <div className="flex flex-wrap gap-2">
@@ -157,7 +157,7 @@ export function KopDokumenConfigurator({
                 })
               }
               title={preset.description}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[var(--app-primary)] hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary-soft-text)] transition-colors cursor-pointer"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[var(--app-primary)] hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary-soft-text)] transition-colors cursor-pointer"
             >
               {preset.label}
             </button>
@@ -213,48 +213,48 @@ export function KopDokumenConfigurator({
         />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-slate-700">
-        <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-slate-700 dark:text-slate-200">
+        <label className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-3 py-2 cursor-pointer">
           <input
             type="checkbox"
             checked={kopConfig.tampilkan_logo_kiri}
             onChange={(e) =>
               onChangeConfig({ ...kopConfig, tampilkan_logo_kiri: e.target.checked })
             }
-            className="h-3.5 w-3.5 rounded border-slate-300 text-[var(--app-primary)]"
+            className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--app-primary)]"
           />
           <span>Tampil Logo Kiri</span>
         </label>
-        <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
+        <label className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-3 py-2 cursor-pointer">
           <input
             type="checkbox"
             checked={kopConfig.tampilkan_logo_kanan}
             onChange={(e) =>
               onChangeConfig({ ...kopConfig, tampilkan_logo_kanan: e.target.checked })
             }
-            className="h-3.5 w-3.5 rounded border-slate-300 text-[var(--app-primary)]"
+            className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--app-primary)]"
           />
           <span>Tampil Logo Kanan</span>
         </label>
-        <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
+        <label className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-3 py-2 cursor-pointer">
           <input
             type="checkbox"
             checked={kopConfig.tampilkan_nsm_npsn}
             onChange={(e) =>
               onChangeConfig({ ...kopConfig, tampilkan_nsm_npsn: e.target.checked })
             }
-            className="h-3.5 w-3.5 rounded border-slate-300 text-[var(--app-primary)]"
+            className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--app-primary)]"
           />
           <span>NSM &amp; NPSN</span>
         </label>
-        <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
+        <label className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-3 py-2 cursor-pointer">
           <input
             type="checkbox"
             checked={kopConfig.tampilkan_kontak}
             onChange={(e) =>
               onChangeConfig({ ...kopConfig, tampilkan_kontak: e.target.checked })
             }
-            className="h-3.5 w-3.5 rounded border-slate-300 text-[var(--app-primary)]"
+            className="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--app-primary)]"
           />
           <span>Telp &amp; Email</span>
         </label>
@@ -262,7 +262,7 @@ export function KopDokumenConfigurator({
 
       {/* Live Pratinjau Kop Dokumen */}
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-slate-600">
+        <span className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
           Pratinjau Kop Dokumen
         </span>
         <div

@@ -453,8 +453,8 @@ export function BahanAjarPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Generator Bahan Ajar MI</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Generator Bahan Ajar MI</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Susun bahan bacaan siswa per bab lengkap dengan konsep, contoh penerapan nyata, aktivitas, latihan soal, glosarium, dan rangkuman.
         </p>
       </div>
@@ -478,11 +478,11 @@ export function BahanAjarPage() {
             onAcknowledgeSync={() => handleSave(true)}
           />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-[#0f764a]" />
-                <h2 className="text-base font-semibold text-slate-900">Editor Bahan Ajar 9 Komponen</h2>
+                <FileText className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Editor Bahan Ajar 9 Komponen</h2>
               </div>
               <div className="flex items-center gap-2">
                 {editingId && (
@@ -496,20 +496,20 @@ export function BahanAjarPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs text-slate-700 space-y-1">
+            <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/45 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#0f764a]">
+                <span className="font-semibold text-[#0f764a] dark:text-emerald-400">
                   Kurikulum Acuan: {activeCurriculumProfile.shortLabel}
                 </span>
-                <span className="text-[11px] text-slate-500">{activeCurriculumProfile.regulasi}</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">{activeCurriculumProfile.regulasi}</span>
               </div>
               {selectedModule ? (
-                <p className="text-[11px] text-slate-700">
+                <p className="text-[11px] text-slate-700 dark:text-slate-300">
                   Tersinkron dengan Modul Ajar: <strong>{selectedModule.judul}</strong> · Model:{' '}
                   {selectedModule.model_pembelajaran || '—'} · Fase {selectedModule.fase}
                 </p>
               ) : (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Hubungkan ke Modul Ajar agar konsep, glosarium, dan latihan soal selaras otomatis.
                 </p>
               )}
@@ -574,7 +574,7 @@ export function BahanAjarPage() {
             {/* Latihan Soal */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800">
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                   Latihan Soal ({draft.latihan_soal.length})
                 </span>
                 <Button
@@ -593,9 +593,9 @@ export function BahanAjarPage() {
                 </Button>
               </div>
               {draft.latihan_soal.map((item, idx) => (
-                <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-3 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#0f764a]">Latihan #{idx + 1}</span>
+                    <span className="text-xs font-bold text-[#0f764a] dark:text-emerald-400">Latihan #{idx + 1}</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -604,7 +604,7 @@ export function BahanAjarPage() {
                           latihan_soal: p.latihan_soal.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="text-slate-400 hover:text-red-600 cursor-pointer"
+                      className="text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -640,7 +640,7 @@ export function BahanAjarPage() {
             {/* Glosarium */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800">Glosarium ({draft.glosarium.length})</span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">Glosarium ({draft.glosarium.length})</span>
                 <Button
                   type="button"
                   size="sm"
@@ -688,7 +688,7 @@ export function BahanAjarPage() {
                     onClick={() =>
                       setDraft((p) => ({ ...p, glosarium: p.glosarium.filter((_, i) => i !== idx) }))
                     }
-                    className="col-span-1 p-2 text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="col-span-1 p-2 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -731,8 +731,8 @@ export function BahanAjarPage() {
           )}
         </div>
 
-        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-          <h2 className="text-sm font-semibold text-slate-900">Bahan Ajar Tersimpan ({materials.length})</h2>
+        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Bahan Ajar Tersimpan ({materials.length})</h2>
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -740,7 +740,7 @@ export function BahanAjarPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari bahan ajar..."
-              className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
             />
           </div>
 
@@ -753,7 +753,7 @@ export function BahanAjarPage() {
               description="Susun bahan ajar siswa per bab dengan AI lalu simpan ke arsip."
             />
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[600px] overflow-y-auto">
               {filteredList.map((m) => (
                 <li key={m.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                   <button
@@ -763,12 +763,12 @@ export function BahanAjarPage() {
                   >
                     <p
                       className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                        editingId === m.id ? 'text-[#0f764a]' : 'text-slate-900'
+                        editingId === m.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                       }`}
                     >
                       {m.judul}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       {m.bab_materi || `Fase ${m.fase}`} · {m.status}
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
@@ -778,7 +778,7 @@ export function BahanAjarPage() {
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(m)}
-                    className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

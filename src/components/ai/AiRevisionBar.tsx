@@ -40,7 +40,7 @@ export function AiRevisionBar({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
       {onRevise && (
         <form onSubmit={handleReviseSubmit} className="flex flex-col sm:flex-row gap-2.5">
           <div className="flex-1">
@@ -65,7 +65,7 @@ export function AiRevisionBar({
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-2.5">
-          <span className="text-xs font-medium text-slate-600">Status Dokumen:</span>
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Status Dokumen:</span>
           <div className="w-44">
             <Select
               aria-label="Status Dokumen"
@@ -89,7 +89,7 @@ export function AiRevisionBar({
               size="sm"
               variant="outline"
               onClick={onDelete}
-              className="text-red-600 hover:bg-red-50 hover:text-red-700"
+              className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
               icon={<Trash2 className="h-3.5 w-3.5" />}
             >
               Hapus

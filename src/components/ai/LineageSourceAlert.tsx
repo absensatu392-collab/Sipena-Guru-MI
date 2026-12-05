@@ -21,15 +21,15 @@ export function LineageSourceAlert({
   return (
     <div
       role="status"
-      className="rounded-xl border border-amber-300 bg-amber-50/90 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      className="rounded-xl border border-amber-300 dark:border-amber-700/70 bg-amber-50/90 dark:bg-amber-950/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
     >
       <div className="flex items-start gap-3">
-        <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
+        <AlertTriangle className="h-5 w-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
         <div className="space-y-1 text-xs">
-          <p className="font-semibold text-amber-950">
+          <p className="font-semibold text-amber-950 dark:text-amber-100">
             Dokumen Induk ({upstream.sourceType}) Telah Diperbarui
           </p>
-          <p className="text-amber-900 leading-relaxed">
+          <p className="text-amber-900 dark:text-amber-200 leading-relaxed">
             Sumber acuan <strong>&ldquo;{upstream.sourceTitle}&rdquo;</strong> diperbarui pada{' '}
             <span className="tabular-nums">{formatDateTimeId(upstream.sourceLatestUpdatedAt)}</span>.
             Isi dokumen turunan ini tidak ditimpa otomatis untuk menjaga hasil suntingan Anda.

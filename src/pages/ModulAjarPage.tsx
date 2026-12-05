@@ -749,14 +749,14 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
     number: number;
   }) => (
     <div className="flex items-center justify-between gap-2 mb-1.5">
-      <span className="text-xs font-semibold text-slate-800">
+      <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
         {number}. {label}
       </span>
       <button
         type="button"
         disabled={regeneratingKey !== null || !draft.judul}
         onClick={() => handleRegenerateSection(sectionKey, label)}
-        className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-[#0f764a] hover:bg-emerald-50 disabled:opacity-40 cursor-pointer"
+        className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 text-[11px] font-medium text-[#0f764a] dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 disabled:opacity-40 cursor-pointer"
       >
         <RefreshCw className={`h-3 w-3 ${regeneratingKey === sectionKey ? 'animate-spin' : ''}`} />
         <span>{regeneratingKey === sectionKey ? 'Memproses...' : 'Regenerate Bagian Ini'}</span>
@@ -885,10 +885,10 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Generator Modul Ajar MI (25 Komponen)
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Susun modul ajar lengkap dengan dukungan 5 mode penyusunan, penyuntingan tiap bagian, dan regenerasi per bagian oleh AI.
         </p>
       </div>
@@ -915,11 +915,11 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
           />
 
           {/* Generation Controls */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <BookMarked className="h-5 w-5 text-[#0f764a]" />
-                <h2 className="text-base font-semibold text-slate-900">Pengaturan Penyusunan Modul</h2>
+                <BookMarked className="h-5 w-5 text-[#0f764a] dark:text-emerald-400" />
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Pengaturan Penyusunan Modul</h2>
               </div>
               <div className="flex items-center gap-2">
                 {editingId && (
@@ -933,12 +933,12 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
               </div>
             </div>
 
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-2.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/45 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-semibold text-[#0f764a]">Kurikulum Acuan: {activeCurriculumProfile.shortLabel}</span>
-                <span className="text-slate-500"> · {activeCurriculumProfile.regulasi}</span>
+                <span className="font-semibold text-[#0f764a] dark:text-emerald-400">Kurikulum Acuan: {activeCurriculumProfile.shortLabel}</span>
+                <span className="text-slate-500 dark:text-slate-400"> · {activeCurriculumProfile.regulasi}</span>
               </div>
-              <span className="text-[11px] font-medium text-slate-600">
+              <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
                 Fokus: {activeCurriculumProfile.profilDimensiLabel}
               </span>
             </div>
@@ -1022,13 +1022,13 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
             </div>
 
             {availableTpAtpItems.length > 0 && (
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-3">
+              <div className="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/35 p-3.5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold text-slate-900">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                       Pemetaan Butir TP &amp; ATP Acuan ({selectedTpAtpItems.length} dari {availableTpAtpItems.length} butir dipilih · {plannedTotalJp} JP)
                     </p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
                       Centang beberapa TP untuk modul terintegrasi, atau klik &ldquo;Fokus TP Ini&rdquo; untuk menyusun Modul Ajar khusus satu TP.
                     </p>
                   </div>
@@ -1036,7 +1036,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                     <button
                       type="button"
                       onClick={() => selectTpAtpSubset(availableTpAtpItems)}
-                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer"
                     >
                       Semua ({availableTpAtpItems.length})
                     </button>
@@ -1046,7 +1046,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                         onClick={() =>
                           selectTpAtpSubset(availableTpAtpItems.filter((i) => i.semester === 'Ganjil'))
                         }
-                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer"
                       >
                         Ganjil ({availableTpAtpItems.filter((i) => i.semester === 'Ganjil').length})
                       </button>
@@ -1057,7 +1057,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                         onClick={() =>
                           selectTpAtpSubset(availableTpAtpItems.filter((i) => i.semester === 'Genap'))
                         }
-                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer"
                       >
                         Genap ({availableTpAtpItems.filter((i) => i.semester === 'Genap').length})
                       </button>
@@ -1065,7 +1065,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                     <button
                       type="button"
                       onClick={() => setSelectedTpKeys([])}
-                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 hover:text-red-600 cursor-pointer"
+                      className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                     >
                       Kosongkan
                     </button>
@@ -1075,19 +1075,19 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                 {selectedSourceTp &&
                   selectedSourceAtp &&
                   selectedSourceTp.items.length !== selectedSourceAtp.items.length && (
-                    <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+                    <p className="rounded-md border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/45 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-300">
                       Catatan: Dokumen TP memiliki {selectedSourceTp.items.length} butir sedangkan ATP memiliki {selectedSourceAtp.items.length} alur. Daftar berikut mengikuti urutan ATP dan memadukan indikator dari TP berkode sama.
                     </p>
                   )}
 
-                <div className="max-h-56 overflow-y-auto rounded-md border border-slate-200 bg-white divide-y divide-slate-100">
+                <div className="max-h-56 overflow-y-auto rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800">
                   {availableTpAtpItems.map((item) => {
                     const checked = selectedTpKeys.includes(item.key);
                     return (
                       <div
                         key={item.key}
                         className={`flex items-start gap-2.5 px-3 py-2 text-xs ${
-                          checked ? 'bg-emerald-50/40' : ''
+                          checked ? 'bg-emerald-50/40 dark:bg-emerald-950/35' : ''
                         }`}
                       >
                         <input
@@ -1100,28 +1100,28 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                             const nextItems = availableTpAtpItems.filter((x) => nextKeys.includes(x.key));
                             selectTpAtpSubset(nextItems);
                           }}
-                          className="mt-1 h-3.5 w-3.5 rounded border-slate-300 text-[#0f764a] focus:ring-[#0f764a] cursor-pointer"
+                          className="mt-1 h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-700 text-[#0f764a] dark:text-emerald-400 focus:ring-[#0f764a] cursor-pointer"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-slate-800">
-                            <span className="text-[#0f764a]">{item.kode_tp}</span>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-slate-800 dark:text-slate-100">
+                            <span className="text-[#0f764a] dark:text-emerald-400">{item.kode_tp}</span>
                             <span className="text-slate-400">·</span>
                             <span>{item.materi}</span>
                             {item.semester && (
                               <>
                                 <span className="text-slate-400">·</span>
-                                <span className="text-slate-600">Semester {item.semester}</span>
+                                <span className="text-slate-600 dark:text-slate-300">Semester {item.semester}</span>
                               </>
                             )}
                             <span className="text-slate-400">·</span>
-                            <span className="tabular-nums text-slate-600">{item.alokasi_jp} JP</span>
+                            <span className="tabular-nums text-slate-600 dark:text-slate-300">{item.alokasi_jp} JP</span>
                           </div>
-                          <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{item.tujuan}</p>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">{item.tujuan}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => selectTpAtpSubset([item])}
-                          className="shrink-0 rounded border border-emerald-200 bg-white px-2 py-1 text-[11px] font-medium text-[#0f764a] hover:bg-emerald-50 cursor-pointer"
+                          className="shrink-0 rounded border border-emerald-200 dark:border-emerald-800/70 bg-white dark:bg-slate-900 px-2 py-1 text-[11px] font-medium text-[#0f764a] dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 cursor-pointer"
                         >
                           Fokus TP Ini
                         </button>
@@ -1132,7 +1132,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <div className="flex items-center gap-2">
-                    <label htmlFor="modul-pertemuan-input" className="text-xs font-medium text-slate-700">
+                    <label htmlFor="modul-pertemuan-input" className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       Jumlah Pertemuan Modul:
                     </label>
                     <input
@@ -1144,14 +1144,14 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                       onChange={(e) =>
                         setTargetPertemuanInput(Math.min(24, Math.max(1, Number(e.target.value) || 1)))
                       }
-                      className="w-20 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-900"
+                      className="w-20 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-900 dark:text-slate-100"
                     />
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       pertemuan (total {plannedTotalJp} JP)
                     </span>
                   </div>
                   {selectedTpAtpItems.length > 8 && (
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       Tips: Pilih Ganjil, Genap, atau Fokus TP Ini agar langkah tiap pertemuan lebih rinci.
                     </span>
                   )}
@@ -1167,7 +1167,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
             />
 
             {/* Group Tabs */}
-            <div className="flex flex-wrap gap-1.5 border-t border-b border-slate-100 py-2.5">
+            <div className="flex flex-wrap gap-1.5 border-t border-b border-slate-100 dark:border-slate-800 py-2.5">
               {[
                 { key: 'umum' as const, label: 'A. Informasi Umum (1–8)' },
                 { key: 'inti' as const, label: 'B. Komponen Inti (9–12)' },
@@ -1182,7 +1182,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === t.key
                       ? 'bg-[#0f764a] text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   {t.label}
@@ -1306,7 +1306,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                             />
                           )}
                           {spec && !isCustom && (
-                            <p className="text-[11px] leading-relaxed text-slate-500">
+                            <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                               Sintaks: {spec.sintaks}
                             </p>
                           )}
@@ -1380,7 +1380,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
             {activeTab === 'kegiatan' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-800">
+                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                     13. Kegiatan Pembelajaran per Pertemuan ({draft.kegiatan_pembelajaran.length} pertemuan)
                   </span>
                   <Button
@@ -1409,13 +1409,13 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                 </div>
 
                 {draft.kegiatan_pembelajaran.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                  <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                     Klik &ldquo;Buat Modul Ajar 25 Komponen&rdquo; untuk menyusun skenario pembelajaran otomatis.
                   </p>
                 ) : (
                   <div className="space-y-4">
                     {draft.kegiatan_pembelajaran.map((step, idx) => (
-                      <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                      <div key={idx} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/55 p-4 space-y-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex-1">
                             <Input
@@ -1441,7 +1441,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                                   .map((k, i) => ({ ...k, pertemuan_ke: i + 1 })),
                               }))
                             }
-                            className="p-2 rounded text-slate-400 hover:text-red-600 cursor-pointer mt-5"
+                            className="p-2 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer mt-5"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -1584,7 +1584,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-800">
+                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                       23. Glosarium ({draft.glosarium.length} istilah)
                     </span>
                     <Button
@@ -1640,7 +1640,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                             glosarium: p.glosarium.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="col-span-1 p-2 text-slate-400 hover:text-red-600 cursor-pointer"
+                        className="col-span-1 p-2 text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -1695,12 +1695,12 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
               />
 
               {onNavigate && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+                <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/40 p-4 space-y-3">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       Sinkronkan ke Generator Selanjutnya
                     </h3>
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                       Modul Ajar akan otomatis disimpan dan disinkronkan (Kurikulum, TP, Model Pembelajaran, Materi, serta Glosarium) ke generator pilihan Anda.
                     </p>
                   </div>
@@ -1711,7 +1711,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                       variant="outline"
                       loading={saving}
                       onClick={() => handleSyncToNextGenerator('asesmen')}
-                      icon={<ClipboardCheck className="h-3.5 w-3.5 text-[#0f764a]" />}
+                      icon={<ClipboardCheck className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                     >
                       <span>Buat Asesmen Selaras</span>
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -1722,7 +1722,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                       variant="outline"
                       loading={saving}
                       onClick={() => handleSyncToNextGenerator('lkpd')}
-                      icon={<NotebookPen className="h-3.5 w-3.5 text-[#0f764a]" />}
+                      icon={<NotebookPen className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                     >
                       <span>Buat LKPD Selaras</span>
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -1733,7 +1733,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                       variant="outline"
                       loading={saving}
                       onClick={() => handleSyncToNextGenerator('bahan-ajar')}
-                      icon={<FileText className="h-3.5 w-3.5 text-[#0f764a]" />}
+                      icon={<FileText className="h-3.5 w-3.5 text-[#0f764a] dark:text-emerald-400" />}
                     >
                       <span>Buat Bahan Ajar Selaras</span>
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -1746,8 +1746,8 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
         </div>
 
         {/* Saved List */}
-        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 space-y-4 h-fit">
-          <h2 className="text-sm font-semibold text-slate-900">Modul Ajar Tersimpan ({modules.length})</h2>
+        <aside className="xl:col-span-4 min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 h-fit">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Modul Ajar Tersimpan ({modules.length})</h2>
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -1755,7 +1755,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari modul ajar..."
-              className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-800 pl-9 pr-3 py-2 text-xs focus:border-[#0f764a] focus:outline-none"
             />
           </div>
 
@@ -1768,7 +1768,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
               description="Susun Modul Ajar lengkap 25 komponen dengan bantuan AI lalu simpan."
             />
           ) : (
-            <ul className="divide-y divide-slate-100 max-h-[600px] overflow-y-auto">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[600px] overflow-y-auto">
               {filteredModules.map((mod) => (
                 <li key={mod.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 min-w-0">
                   <button
@@ -1778,12 +1778,12 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                   >
                     <p
                       className={`text-sm font-semibold break-words line-clamp-2 group-hover:text-[#0f764a] ${
-                        editingId === mod.id ? 'text-[#0f764a]' : 'text-slate-900'
+                        editingId === mod.id ? 'text-[#0f764a] dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
                       }`}
                     >
                       {mod.judul}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Fase {mod.fase} · {mod.tingkat_kedalaman} · {mod.status}
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
@@ -1793,7 +1793,7 @@ export function ModulAjarPage({ onNavigate }: { onNavigate?: (route: AppRouteKey
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(mod)}
-                    className="p-1.5 rounded text-slate-400 hover:text-red-600 cursor-pointer"
+                    className="p-1.5 rounded text-slate-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

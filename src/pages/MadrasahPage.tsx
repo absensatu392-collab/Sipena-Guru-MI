@@ -209,8 +209,8 @@ export function MadrasahPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Data Madrasah</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Data Madrasah</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola identitas Madrasah Ibtidaiyah, NSM/NPSN, logo resmi, dan kepala madrasah.
           </p>
         </div>
@@ -219,7 +219,7 @@ export function MadrasahPage() {
         </Button>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
         <div className="relative max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -227,7 +227,7 @@ export function MadrasahPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama madrasah, NSM, NPSN, atau kabupaten/kota..."
-            className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
           />
         </div>
       </div>
@@ -258,7 +258,7 @@ export function MadrasahPage() {
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4"
+              className="min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4"
             >
               <div className="flex items-start gap-4">
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -267,10 +267,10 @@ export function MadrasahPage() {
                       src={item.logo_url}
                       alt={`Logo Kiri ${item.nama_madrasah}`}
                       referrerPolicy="no-referrer"
-                      className="h-14 w-14 shrink-0 rounded-lg border border-slate-200 object-contain bg-white p-1"
+                      className="h-14 w-14 shrink-0 rounded-lg border border-slate-200 dark:border-slate-800 object-contain bg-white dark:bg-slate-900 p-1"
                     />
                   ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#0f764a] border border-emerald-100">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/60">
                       <Building2 className="h-6 w-6" />
                     </div>
                   )}
@@ -279,19 +279,19 @@ export function MadrasahPage() {
                       src={item.logo_kanan_url}
                       alt={`Logo Kanan ${item.nama_madrasah}`}
                       referrerPolicy="no-referrer"
-                      className="h-14 w-14 shrink-0 rounded-lg border border-slate-200 object-contain bg-white p-1"
+                      className="h-14 w-14 shrink-0 rounded-lg border border-slate-200 dark:border-slate-800 object-contain bg-white dark:bg-slate-900 p-1"
                     />
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold text-slate-900 break-words line-clamp-2">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 break-words line-clamp-2">
                     {item.nama_madrasah}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums break-words">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums break-words">
                     NSM: {item.nsm || '—'} · NPSN: {item.npsn || '—'}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {[
                       item.alamat,
                       item.desa_kelurahan,
@@ -306,26 +306,26 @@ export function MadrasahPage() {
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
                 <div className="min-w-0">
                   <span className="text-slate-400 block">Kepala Madrasah</span>
-                  <span className="font-semibold text-slate-800 break-words">
+                  <span className="font-semibold text-slate-800 dark:text-slate-100 break-words">
                     {item.nama_kepala_madrasah || '—'}
                   </span>
                   {item.nip_kepala_madrasah && (
-                    <span className="block font-mono text-[11px] text-slate-500 tabular-nums">
+                    <span className="block font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                       NIP. {item.nip_kepala_madrasah}
                     </span>
                   )}
                 </div>
                 <div className="min-w-0">
                   <span className="text-slate-400 block">Kontak</span>
-                  <span className="block text-slate-800 break-words">{item.telepon || '—'}</span>
-                  <span className="block text-slate-500 truncate">{item.email || '—'}</span>
+                  <span className="block text-slate-800 dark:text-slate-100 break-words">{item.telepon || '—'}</span>
+                  <span className="block text-slate-500 dark:text-slate-400 truncate">{item.email || '—'}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+              <div className="flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
                 <Button
                   size="sm"
                   variant="outline"
@@ -338,7 +338,7 @@ export function MadrasahPage() {
                   size="sm"
                   variant="ghost"
                   onClick={() => setDeleteTarget(item)}
-                  className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                  className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                   icon={<Trash2 className="h-3.5 w-3.5" />}
                 >
                   Hapus
@@ -469,7 +469,7 @@ export function MadrasahPage() {
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>

@@ -147,26 +147,26 @@ function formatCaseStatusIndicator(status: BkCaseStatus) {
   switch (status) {
     case 'Selesai':
       return {
-        color: 'text-emerald-700',
+        color: 'text-emerald-700 dark:text-emerald-400',
         dot: 'bg-emerald-500',
         label: 'Selesai',
       };
     case 'Dalam Pantauan':
       return {
-        color: 'text-amber-700',
+        color: 'text-amber-700 dark:text-amber-400',
         dot: 'bg-amber-500',
         label: 'Dalam Pantauan',
       };
     case 'Rujukan Lanjut':
       return {
-        color: 'text-red-700',
+        color: 'text-red-700 dark:text-red-400',
         dot: 'bg-red-500',
         label: 'Rujukan Lanjut',
       };
     case 'Terbuka':
     default:
       return {
-        color: 'text-sky-700',
+        color: 'text-sky-700 dark:text-sky-400',
         dot: 'bg-sky-500',
         label: 'Terbuka',
       };
@@ -176,14 +176,14 @@ function formatCaseStatusIndicator(status: BkCaseStatus) {
 function formatScheduleStatusIndicator(status: BkScheduleStatus) {
   switch (status) {
     case 'Terlaksana':
-      return { color: 'text-emerald-700', dot: 'bg-emerald-500' };
+      return { color: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-500' };
     case 'Ditunda':
-      return { color: 'text-amber-700', dot: 'bg-amber-500' };
+      return { color: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-500' };
     case 'Dibatalkan':
-      return { color: 'text-slate-500', dot: 'bg-slate-400' };
+      return { color: 'text-slate-500 dark:text-slate-400', dot: 'bg-slate-400' };
     case 'Terjadwal':
     default:
-      return { color: 'text-sky-700', dot: 'bg-sky-500' };
+      return { color: 'text-sky-700 dark:text-sky-400', dot: 'bg-sky-500' };
   }
 }
 
@@ -1268,14 +1268,14 @@ Wassalamu'alaikum Wr. Wb.
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[var(--app-primary)] border border-emerald-200">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[var(--app-primary)] border border-emerald-200 dark:border-emerald-800/70">
               <HeartHandshake className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Bimbingan &amp; Konseling (BK)
               </h1>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Catatan konseling siswa, poin pembinaan karakter, deteksi dini kehadiran, panggilan orang tua &amp; home visit.
               </p>
             </div>
@@ -1301,17 +1301,17 @@ Wassalamu'alaikum Wr. Wb.
 
       {/* 4 Key KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-slate-600">Kasus Aktif / Pantauan</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
+            <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Kasus Aktif / Pantauan</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/45 text-sky-700 dark:text-sky-400">
               <ClipboardList className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
             {kpi.activeCases}
           </div>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             {kpi.highUrgency} prioritas tinggi · {kpi.totalCases} total catatan
           </p>
         </div>
@@ -1322,33 +1322,33 @@ Wassalamu'alaikum Wr. Wb.
             setActiveTab('students');
             setOnlyNeedsAttention(true);
           }}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-amber-300 cursor-pointer"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-left transition-colors hover:border-amber-300 dark:hover:border-amber-700 cursor-pointer"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-slate-600">Perlu Perhatian Khusus</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+            <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Perlu Perhatian Khusus</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-950/45 text-amber-700 dark:text-amber-400">
               <AlertTriangle className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
             {kpi.attentionStudents}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Sinkron deteksi dini absensi &amp; poin siswa
           </p>
         </button>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-slate-600">Tingkat Penyelesaian</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+            <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Tingkat Penyelesaian</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
             {analytics.resolveRate}%
           </div>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             {analytics.resolvedCount} dari {kpi.totalCases} catatan selesai dibina
           </p>
         </div>
@@ -1356,25 +1356,25 @@ Wassalamu'alaikum Wr. Wb.
         <button
           type="button"
           onClick={() => setActiveTab('schedules')}
-          className="rounded-xl border border-slate-200 bg-white p-5 text-left transition-colors hover:border-emerald-300 cursor-pointer"
+          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-left transition-colors hover:border-emerald-300 dark:hover:border-emerald-700 cursor-pointer"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-slate-600">Agenda Terjadwal</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-[var(--app-primary)]">
+            <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Agenda Terjadwal</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-[var(--app-primary)]">
               <CalendarClock className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <div className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
             {kpi.upcomingSchedules}
           </div>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             {kpi.parentCalls} panggilan orang tua &amp; home visit
           </p>
         </button>
       </section>
 
       {/* Global Filter Bar */}
-      <section className="rounded-xl border border-slate-200 bg-white p-4">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Select
             label="Filter Kelas"
@@ -1411,7 +1411,7 @@ Wassalamu'alaikum Wr. Wb.
             ]}
           />
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Pencarian Cepat
             </label>
             <div className="relative">
@@ -1421,7 +1421,7 @@ Wassalamu'alaikum Wr. Wb.
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari siswa, kasus, atau agenda..."
-                className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+                className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
               />
             </div>
           </div>
@@ -1429,7 +1429,7 @@ Wassalamu'alaikum Wr. Wb.
       </section>
 
       {/* Workspace Tabs */}
-      <div className="border-b border-slate-200 overflow-x-auto">
+      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
         <div className="flex items-center gap-1 min-w-max">
           {(
             [
@@ -1465,7 +1465,7 @@ Wassalamu'alaikum Wr. Wb.
                 className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
                     ? 'border-[var(--app-primary)] text-[var(--app-primary)]'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -1479,13 +1479,13 @@ Wassalamu'alaikum Wr. Wb.
       {/* TAB 1: BUKU KASUS & LAYANAN */}
       {activeTab === 'cases' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <select
                 aria-label="Filter status kasus"
                 value={caseStatusFilter}
                 onChange={(e) => setCaseStatusFilter(e.target.value as 'Semua' | BkCaseStatus)}
-                className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[var(--app-primary)] focus:outline-none"
+                className="min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 focus:border-[var(--app-primary)] focus:outline-none"
               >
                 <option value="Semua">Semua Status</option>
                 {CASE_STATUS_OPTIONS.map((s) => (
@@ -1498,7 +1498,7 @@ Wassalamu'alaikum Wr. Wb.
                 aria-label="Filter bidang masalah"
                 value={caseBidangFilter}
                 onChange={(e) => setCaseBidangFilter(e.target.value as 'Semua' | BkBidangType)}
-                className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[var(--app-primary)] focus:outline-none"
+                className="min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 focus:border-[var(--app-primary)] focus:outline-none"
               >
                 <option value="Semua">Semua Bidang</option>
                 {BIDANG_OPTIONS.map((b) => (
@@ -1511,7 +1511,7 @@ Wassalamu'alaikum Wr. Wb.
                 aria-label="Filter jenis entri"
                 value={caseJenisFilter}
                 onChange={(e) => setCaseJenisFilter(e.target.value as 'Semua' | BkJenisEntry)}
-                className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[var(--app-primary)] focus:outline-none"
+                className="min-h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 focus:border-[var(--app-primary)] focus:outline-none"
               >
                 <option value="Semua">Semua Jenis</option>
                 {JENIS_OPTIONS.map((j) => (
@@ -1521,7 +1521,7 @@ Wassalamu'alaikum Wr. Wb.
                 ))}
               </select>
             </div>
-            <span className="text-xs text-slate-500 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               Menampilkan {filteredCases.length} dari {scopedCases.length} catatan BK
             </span>
           </div>
@@ -1542,10 +1542,10 @@ Wassalamu'alaikum Wr. Wb.
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                  <thead className="bg-slate-50/80 text-xs font-semibold text-slate-600">
+                <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+                  <thead className="bg-slate-50/80 dark:bg-slate-800/65 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3">Tanggal</th>
                       <th className="px-4 py-3">Peserta Didik</th>
@@ -1556,7 +1556,7 @@ Wassalamu'alaikum Wr. Wb.
                       <th className="px-4 py-3 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredCases.map((item) => {
                       const st = studentMap.get(item.student_id);
                       const cls = (item.class_id || st?.class_id)
@@ -1564,15 +1564,15 @@ Wassalamu'alaikum Wr. Wb.
                         : undefined;
                       const statusInfo = formatCaseStatusIndicator(item.status_kasus);
                       return (
-                        <tr key={item.id} className="hover:bg-slate-50/60 transition-colors">
-                          <td className="px-4 py-3.5 align-top whitespace-nowrap text-xs text-slate-600 tabular-nums">
+                        <tr key={item.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
+                          <td className="px-4 py-3.5 align-top whitespace-nowrap text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                             {formatDateId(item.tanggal)}
                             <div className="mt-0.5 text-[11px] text-slate-400">
                               Sem. {item.semester}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 align-top">
-                            <div className="flex items-center gap-1.5 font-semibold text-slate-900">
+                            <div className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100">
                               <span>{st?.nama_lengkap || 'Siswa tidak ditemukan'}</span>
                               {item.rahasia && (
                                 <span
@@ -1583,37 +1583,37 @@ Wassalamu'alaikum Wr. Wb.
                                 </span>
                               )}
                             </div>
-                            <div className="mt-0.5 text-xs text-slate-500">
+                            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                               {cls ? formatClassLabel(cls, 'paren') : '—'}
                               {st?.nis ? ` · NIS ${st.nis}` : ''}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 align-top text-xs">
-                            <div className="font-medium text-slate-800">{item.layanan_bk}</div>
-                            <div className="mt-0.5 text-slate-500">
+                            <div className="font-medium text-slate-800 dark:text-slate-100">{item.layanan_bk}</div>
+                            <div className="mt-0.5 text-slate-500 dark:text-slate-400">
                               {formatJenisLabel(item.jenis_entry)} · {item.bidang_masalah}
                             </div>
                             <div
                               className={`mt-0.5 font-medium ${
                                 item.tingkat_urgensi === 'Tinggi / Prioritas'
-                                  ? 'text-red-700'
+                                  ? 'text-red-700 dark:text-red-400'
                                   : item.tingkat_urgensi === 'Sedang'
-                                  ? 'text-amber-700'
-                                  : 'text-slate-500'
+                                  ? 'text-amber-700 dark:text-amber-400'
+                                  : 'text-slate-500 dark:text-slate-400'
                               }`}
                             >
                               {item.tingkat_urgensi}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 align-top max-w-md">
-                            <div className="font-semibold text-slate-900">{item.judul_kasus}</div>
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">{item.judul_kasus}</div>
                             {(item.tindakan_penanganan || item.keluhan_deskripsi) && (
-                              <p className="mt-0.5 text-xs text-slate-500 line-clamp-2">
+                              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                                 {item.tindakan_penanganan || item.keluhan_deskripsi}
                               </p>
                             )}
                             {item.perlu_panggil_ortu && (
-                              <p className="mt-1 text-[11px] font-medium text-amber-700">
+                              <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
                                 Rekomendasi koordinasi / panggilan orang tua
                               </p>
                             )}
@@ -1622,9 +1622,9 @@ Wassalamu'alaikum Wr. Wb.
                             <span
                               className={`text-sm font-semibold ${
                                 item.poin_perubahan > 0
-                                  ? 'text-emerald-700'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
                                   : item.poin_perubahan < 0
-                                  ? 'text-red-600'
+                                  ? 'text-red-600 dark:text-red-400'
                                   : 'text-slate-400'
                               }`}
                             >
@@ -1648,7 +1648,7 @@ Wassalamu'alaikum Wr. Wb.
                                   type="button"
                                   title="Tandai Selesai"
                                   onClick={() => handleQuickResolveCase(item)}
-                                  className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                                  className="rounded-lg p-1.5 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
                                 >
                                   <CheckCircle2 className="h-4 w-4" />
                                 </button>
@@ -1657,7 +1657,7 @@ Wassalamu'alaikum Wr. Wb.
                                 type="button"
                                 title="Cetak Berita Acara Konseling"
                                 onClick={() => handlePrintCaseMinutes(item)}
-                                className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                               >
                                 <Printer className="h-4 w-4" />
                               </button>
@@ -1667,7 +1667,7 @@ Wassalamu'alaikum Wr. Wb.
                                 onClick={() =>
                                   handleSendWaToParent(st, 'case', item.judul_kasus)
                                 }
-                                className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
                               >
                                 <MessageSquare className="h-4 w-4" />
                               </button>
@@ -1675,7 +1675,7 @@ Wassalamu'alaikum Wr. Wb.
                                 type="button"
                                 title="Edit Catatan"
                                 onClick={() => openEditCaseModal(item)}
-                                className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -1689,7 +1689,7 @@ Wassalamu'alaikum Wr. Wb.
                                     label: item.judul_kasus,
                                   })
                                 }
-                                className="rounded-lg p-1.5 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -1709,7 +1709,7 @@ Wassalamu'alaikum Wr. Wb.
       {/* TAB 2: DETEKSI DINI & PROFIL BK SISWA */}
       {activeTab === 'students' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -1717,7 +1717,7 @@ Wassalamu'alaikum Wr. Wb.
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   !onlyNeedsAttention
                     ? 'bg-[var(--app-primary)] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 Semua Siswa ({studentProfiles.length})
@@ -1728,13 +1728,13 @@ Wassalamu'alaikum Wr. Wb.
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   onlyNeedsAttention
                     ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 Perlu Perhatian Khusus ({kpi.attentionStudents})
               </button>
             </div>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Terintegrasi otomatis dengan rekap Absensi Siswa (Alpa ≥ 3 atau kehadiran &lt; 80%) &amp; skor pembinaan.
             </span>
           </div>
@@ -1754,10 +1754,10 @@ Wassalamu'alaikum Wr. Wb.
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                  <thead className="bg-slate-50/80 text-xs font-semibold text-slate-600">
+                <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+                  <thead className="bg-slate-50/80 dark:bg-slate-800/65 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-3">Peserta Didik</th>
                       <th className="px-4 py-3">Kehadiran (Sinkron Absensi)</th>
@@ -1767,16 +1767,16 @@ Wassalamu'alaikum Wr. Wb.
                       <th className="px-4 py-3 text-right">Tindakan Cepat</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {filteredProfiles.map((p) => {
                       const cls = p.student.class_id ? classMap.get(p.student.class_id) : undefined;
                       return (
-                        <tr key={p.student.id} className="hover:bg-slate-50/60 transition-colors">
+                        <tr key={p.student.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
                           <td className="px-4 py-3.5 align-top">
-                            <div className="font-semibold text-slate-900">
+                            <div className="font-semibold text-slate-900 dark:text-slate-100">
                               {p.student.nama_lengkap}
                             </div>
-                            <div className="mt-0.5 text-xs text-slate-500">
+                            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                               {cls ? formatClassLabel(cls, 'paren') : '—'}
                               {p.student.nama_orang_tua
                                 ? ` · Wali: ${p.student.nama_orang_tua}`
@@ -1789,13 +1789,13 @@ Wassalamu'alaikum Wr. Wb.
                                 <span
                                   className={`font-semibold ${
                                     p.attendancePersentase < 80
-                                      ? 'text-red-600'
-                                      : 'text-emerald-700'
+                                      ? 'text-red-600 dark:text-red-400'
+                                      : 'text-emerald-700 dark:text-emerald-400'
                                   }`}
                                 >
                                   {p.attendancePersentase}% hadir
                                 </span>
-                                <div className="mt-0.5 text-slate-500">
+                                <div className="mt-0.5 text-slate-500 dark:text-slate-400">
                                   Alpa: {p.attendanceAlpa} · Terlambat: {p.attendanceTerlambat} · S/I:{' '}
                                   {p.attendanceSakit}/{p.attendanceIzin}
                                 </div>
@@ -1808,32 +1808,32 @@ Wassalamu'alaikum Wr. Wb.
                             <div
                               className={`text-base font-bold ${
                                 p.skorKedisiplinan < 85
-                                  ? 'text-red-600'
+                                  ? 'text-red-600 dark:text-red-400'
                                   : p.skorKedisiplinan >= 105
-                                  ? 'text-emerald-700'
-                                  : 'text-slate-900'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
+                                  : 'text-slate-900 dark:text-slate-100'
                               }`}
                             >
                               {p.skorKedisiplinan}
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
                               +{p.poinPrestasi} / -{p.poinPelanggaran}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 align-top text-right whitespace-nowrap text-xs tabular-nums">
-                            <div className="font-semibold text-slate-800">
+                            <div className="font-semibold text-slate-800 dark:text-slate-100">
                               {p.openCases} aktif
                             </div>
-                            <div className="text-slate-500">{p.totalCases} total riwayat</div>
+                            <div className="text-slate-500 dark:text-slate-400">{p.totalCases} total riwayat</div>
                           </td>
                           <td className="px-4 py-3.5 align-top text-xs">
                             {p.needsAttention ? (
-                              <div className="flex items-start gap-1.5 text-amber-800 font-medium">
-                                <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                              <div className="flex items-start gap-1.5 text-amber-800 dark:text-amber-300 font-medium">
+                                <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
                                 <span>{p.attentionReasons.join(' · ')}</span>
                               </div>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+                              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                                 <UserCheck className="h-4 w-4" />
                                 Kondusif
                               </span>
@@ -1861,7 +1861,7 @@ Wassalamu'alaikum Wr. Wb.
                                       : `Konsultasi Perkembangan ${p.student.nama_lengkap}`
                                   )
                                 }
-                                className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                               >
                                 <Phone className="h-4 w-4" />
                               </button>
@@ -1877,7 +1877,7 @@ Wassalamu'alaikum Wr. Wb.
                                       : `Perkembangan belajar dan sikap baik (Skor Disiplin: ${p.skorKedisiplinan})`
                                   )
                                 }
-                                className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
                               >
                                 <MessageSquare className="h-4 w-4" />
                               </button>
@@ -1885,7 +1885,7 @@ Wassalamu'alaikum Wr. Wb.
                                 type="button"
                                 title="Cetak Kartu Profil BK Siswa"
                                 onClick={() => handlePrintStudentBkCard(p)}
-                                className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                               >
                                 <Printer className="h-4 w-4" />
                               </button>
@@ -1905,7 +1905,7 @@ Wassalamu'alaikum Wr. Wb.
       {/* TAB 3: JADWAL, PANGGILAN ORANG TUA & HOME VISIT */}
       {activeTab === 'schedules' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
               {(['Semua', ...SCHEDULE_STATUS_OPTIONS] as const).map((status) => (
                 <button
@@ -1915,7 +1915,7 @@ Wassalamu'alaikum Wr. Wb.
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     scheduleStatusFilter === status
                       ? 'bg-[var(--app-primary)] text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
                   {status}
@@ -1968,7 +1968,7 @@ Wassalamu'alaikum Wr. Wb.
                 return (
                   <div
                     key={sch.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-3">
@@ -1977,7 +1977,7 @@ Wassalamu'alaikum Wr. Wb.
                             {sch.jenis_kegiatan}
                             {sch.nomor_surat ? ` · No. ${sch.nomor_surat}` : ''}
                           </div>
-                          <h3 className="mt-0.5 text-base font-semibold text-slate-900 break-words">
+                          <h3 className="mt-0.5 text-base font-semibold text-slate-900 dark:text-slate-100 break-words">
                             {sch.topik_agenda}
                           </h3>
                         </div>
@@ -1989,7 +1989,7 @@ Wassalamu'alaikum Wr. Wb.
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                         <span className="inline-flex items-center gap-1.5">
                           <Clock className="h-3.5 w-3.5 text-slate-400" />
                           {formatDateId(sch.tanggal)} · {sch.waktu_mulai} WIB
@@ -2000,8 +2000,8 @@ Wassalamu'alaikum Wr. Wb.
                         </span>
                       </div>
 
-                      <div className="text-xs text-slate-600">
-                        <span className="font-medium text-slate-800">
+                      <div className="text-xs text-slate-600 dark:text-slate-300">
+                        <span className="font-medium text-slate-800 dark:text-slate-100">
                           {st ? st.nama_lengkap : 'Layanan Klasikal / Umum'}
                         </span>
                         {cls ? ` · ${formatClassLabel(cls, 'paren')}` : ''}
@@ -2009,13 +2009,13 @@ Wassalamu'alaikum Wr. Wb.
                       </div>
 
                       {sch.catatan_hasil && (
-                        <p className="text-xs text-slate-500 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 rounded-lg px-3 py-2 border border-slate-100 dark:border-slate-800">
                           {sch.catatan_hasil}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <Button
                           size="sm"
@@ -2029,7 +2029,7 @@ Wassalamu'alaikum Wr. Wb.
                           <Button
                             size="sm"
                             variant="outline"
-                            icon={<MessageSquare className="h-3.5 w-3.5 text-emerald-700" />}
+                            icon={<MessageSquare className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />}
                             onClick={() =>
                               handleSendWaToParent(st, 'schedule', sch.topik_agenda, sch)
                             }
@@ -2045,7 +2045,7 @@ Wassalamu'alaikum Wr. Wb.
                             type="button"
                             title="Tandai Terlaksana"
                             onClick={() => handleQuickCompleteSchedule(sch)}
-                            className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                            className="rounded-lg p-1.5 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
                           >
                             <CheckCircle2 className="h-4 w-4" />
                           </button>
@@ -2054,7 +2054,7 @@ Wassalamu'alaikum Wr. Wb.
                           type="button"
                           title="Edit Jadwal"
                           onClick={() => openEditScheduleModal(sch)}
-                          className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                          className="rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -2068,7 +2068,7 @@ Wassalamu'alaikum Wr. Wb.
                               label: sch.topik_agenda,
                             })
                           }
-                          className="rounded-lg p-1.5 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                          className="rounded-lg p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -2085,12 +2085,12 @@ Wassalamu'alaikum Wr. Wb.
       {/* TAB 4: STATISTIK & LAPORAN RESMI */}
       {activeTab === 'reports' && (
         <div className="space-y-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Ekspor &amp; Arsip Laporan Bimbingan Konseling
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Cetak dokumen resmi lengkap dengan Kop Madrasah atau simpan langsung ke Arsip Dokumen.
               </p>
             </div>
@@ -2122,12 +2122,12 @@ Wassalamu'alaikum Wr. Wb.
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Bidang Masalah Breakdown */}
-            <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Distribusi Bidang Pembinaan &amp; Masalah
                 </h3>
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   {scopedCases.length} total catatan
                 </span>
               </div>
@@ -2137,12 +2137,12 @@ Wassalamu'alaikum Wr. Wb.
                   return (
                     <div key={row.bidang} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-700">{row.bidang}</span>
-                        <span className="font-semibold text-slate-900 tabular-nums">
+                        <span className="font-medium text-slate-700 dark:text-slate-300">{row.bidang}</span>
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                           {row.count} kasus
                         </span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                         <div
                           className="h-full rounded-full bg-[var(--app-primary)] transition-all"
                           style={{ width: `${row.count === 0 ? 0 : Math.max(6, pctWidth)}%` }}
@@ -2155,21 +2155,21 @@ Wassalamu'alaikum Wr. Wb.
             </section>
 
             {/* Jenis Layanan Breakdown */}
-            <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Rekapitulasi Jenis Layanan BK
                 </h3>
                 <Award className="h-4 w-4 text-[var(--app-primary)]" />
               </div>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {analytics.byLayanan.map((row) => (
                   <div
                     key={row.layanan}
                     className="flex items-center justify-between py-2.5 text-sm"
                   >
-                    <span className="text-slate-700">{row.layanan}</span>
-                    <span className="font-semibold text-slate-900 tabular-nums">
+                    <span className="text-slate-700 dark:text-slate-300">{row.layanan}</span>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
                       {row.count} sesi
                     </span>
                   </div>
@@ -2179,15 +2179,15 @@ Wassalamu'alaikum Wr. Wb.
           </div>
 
           {/* Class Summary Table */}
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-5 py-3.5">
-              <h3 className="text-sm font-semibold text-slate-900">
+          <section className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div className="border-b border-slate-200 dark:border-slate-800 px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Rekapitulasi Pembinaan per Rombongan Belajar
               </h3>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50/80 text-xs font-semibold text-slate-600">
+              <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+                <thead className="bg-slate-50/80 dark:bg-slate-800/65 text-xs font-semibold text-slate-600 dark:text-slate-300">
                   <tr>
                     <th className="px-4 py-3">Kelas / Rombel</th>
                     <th className="px-4 py-3 text-right">Siswa Aktif</th>
@@ -2197,30 +2197,30 @@ Wassalamu'alaikum Wr. Wb.
                     <th className="px-4 py-3 text-right">Rata-rata Skor Disiplin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {analytics.byClass.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-6 text-center text-xs text-slate-500">
+                      <td colSpan={6} className="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
                         Belum ada data kelas.
                       </td>
                     </tr>
                   ) : (
                     analytics.byClass.map((row) => (
-                      <tr key={row.classId} className="hover:bg-slate-50/60">
-                        <td className="px-4 py-3 font-medium text-slate-900">{row.className}</td>
-                        <td className="px-4 py-3 text-right tabular-nums text-slate-600">
+                      <tr key={row.classId} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">{row.className}</td>
+                        <td className="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-300">
                           {row.studentCount}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums text-slate-800">
+                        <td className="px-4 py-3 text-right tabular-nums text-slate-800 dark:text-slate-100">
                           {row.totalCases}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums text-amber-700 font-medium">
+                        <td className="px-4 py-3 text-right tabular-nums text-amber-700 dark:text-amber-400 font-medium">
                           {row.openCases}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums text-slate-700">
+                        <td className="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-300">
                           {row.attentionCount}
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums font-semibold text-emerald-700">
+                        <td className="px-4 py-3 text-right tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
                           {row.avgSkor}
                         </td>
                       </tr>
@@ -2244,7 +2244,7 @@ Wassalamu'alaikum Wr. Wb.
         <form onSubmit={handleSaveCase} className="space-y-5">
           {!editingCase && (
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
                 <Sparkles className="h-3.5 w-3.5 text-[var(--app-primary)]" />
                 <span>Isi Cepat Template Khas Madrasah:</span>
               </div>
@@ -2267,7 +2267,7 @@ Wassalamu'alaikum Wr. Wb.
                         perlu_panggil_ortu: preset.perlu_panggil_ortu,
                       }))
                     }
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[var(--app-primary)] hover:bg-emerald-50 hover:text-[var(--app-primary)] transition-colors cursor-pointer"
+                    className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-[var(--app-primary)] hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-[var(--app-primary)] transition-colors cursor-pointer"
                   >
                     {preset.label}
                   </button>
@@ -2406,7 +2406,7 @@ Wassalamu'alaikum Wr. Wb.
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Deskripsi Kondisi / Keluhan
               </label>
               <textarea
@@ -2416,11 +2416,11 @@ Wassalamu'alaikum Wr. Wb.
                   setCaseForm((prev) => ({ ...prev, keluhan_deskripsi: e.target.value }))
                 }
                 placeholder="Uraikan gejala, perilaku, atau latar situasi peserta didik..."
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Faktor Penyebab (Internal / Lingkungan)
               </label>
               <textarea
@@ -2430,14 +2430,14 @@ Wassalamu'alaikum Wr. Wb.
                   setCaseForm((prev) => ({ ...prev, faktor_penyebab: e.target.value }))
                 }
                 placeholder="Faktor keluarga, teman sebaya, kebiasaan belajar, kesehatan, dll."
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Tindakan Penanganan / Pendekatan Konseling
               </label>
               <textarea
@@ -2447,11 +2447,11 @@ Wassalamu'alaikum Wr. Wb.
                   setCaseForm((prev) => ({ ...prev, tindakan_penanganan: e.target.value }))
                 }
                 placeholder="Langkah bimbingan, nasehat, mediasi, atau pembinaan karakter..."
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Kesepakatan &amp; Rencana Tindak Lanjut
               </label>
               <textarea
@@ -2464,7 +2464,7 @@ Wassalamu'alaikum Wr. Wb.
                   }))
                 }
                 placeholder="Komitmen siswa, peran wali kelas & orang tua..."
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
               />
             </div>
           </div>
@@ -2478,31 +2478,31 @@ Wassalamu'alaikum Wr. Wb.
                 setCaseForm((prev) => ({ ...prev, tanggal_tindak_lanjut: e.target.value }))
               }
             />
-            <label className="inline-flex items-center gap-2 text-sm text-slate-700 pb-2 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 pb-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={caseForm.perlu_panggil_ortu}
                 onChange={(e) =>
                   setCaseForm((prev) => ({ ...prev, perlu_panggil_ortu: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[var(--app-primary)]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[var(--app-primary)]"
               />
               <span>Perlu panggil orang tua</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-sm text-slate-700 pb-2 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 pb-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={caseForm.rahasia}
                 onChange={(e) =>
                   setCaseForm((prev) => ({ ...prev, rahasia: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[var(--app-primary)]"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-[var(--app-primary)]"
               />
               <span>Tandai rahasia konselor</span>
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setCaseModalOpen(false)} disabled={caseSaving}>
               Batal
             </Button>
@@ -2632,7 +2632,7 @@ Wassalamu'alaikum Wr. Wb.
           />
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Catatan Persiapan / Hasil Pertemuan
             </label>
             <textarea
@@ -2642,11 +2642,11 @@ Wassalamu'alaikum Wr. Wb.
                 setScheduleForm((prev) => ({ ...prev, catatan_hasil: e.target.value }))
               }
               placeholder="Catat poin penting pertemuan atau kesepakatan dengan orang tua..."
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[var(--app-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--app-primary-ring)]"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button
               variant="outline"
               onClick={() => setScheduleModalOpen(false)}

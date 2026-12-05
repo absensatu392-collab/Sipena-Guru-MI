@@ -66,7 +66,9 @@ export type DocumentKind =
   | 'Absensi Siswa'
   | 'Laporan Hasil Belajar'
   | 'Rapor Siswa'
-  | 'Bimbingan Konseling';
+  | 'Bimbingan Konseling'
+  | 'Bukti Kinerja dan PKB'
+  | 'Jadwal Mengajar';
 
 export interface Profile {
   id: string;
@@ -1083,6 +1085,54 @@ export interface BkSchedule {
   status_jadwal: BkScheduleStatus;
   catatan_hasil: string;
   nomor_surat: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type PkbDomainType =
+  | 'Pedagogik'
+  | 'Profesional'
+  | 'Kepribadian'
+  | 'Sosial'
+  | 'Pengembangan Keprofesian Berkelanjutan (PKB)';
+export type KinerjaStatusType = 'Belum Dinilai' | 'Dalam Proses' | 'Terpenuhi / Baik' | 'Sangat Baik';
+
+export interface TeacherPerformanceItem {
+  id: string;
+  userId: string;
+  teacher_id: string | null;
+  academic_year_id: string | null;
+  semester: SemesterType;
+  domain_pkb: PkbDomainType;
+  indikator_kinerja: string;
+  bukti_fisik: string;
+  tautan_dokumen: string;
+  catatan_refleksi: string;
+  skor_penilaian: number;
+  status: KinerjaStatusType;
+  tanggal_unggah: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type HariMengajarType = 'Senin' | 'Selasa' | 'Rabu' | 'Kamis' | 'Jumat' | 'Sabtu';
+
+export interface TeacherScheduleItem {
+  id: string;
+  userId: string;
+  teacher_id: string | null;
+  class_id: string | null;
+  subject_id: string | null;
+  academic_year_id: string | null;
+  semester: SemesterType;
+  hari: HariMengajarType;
+  jam_ke: string;
+  waktu_mulai: string;
+  waktu_selesai: string;
+  jp_count: number;
+  ruangan: string;
+  catatan_materi: string;
+  linked_tp_ids: string[];
   createdAt: string;
   updatedAt: string;
 }

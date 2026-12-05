@@ -31,14 +31,16 @@ export function ConfirmDialog({
         <div className="flex items-start gap-3.5">
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-              destructive ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'
+              destructive
+                ? 'bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400'
+                : 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400'
             }`}
           >
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
         </div>
-        <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+        <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
           <Button variant="outline" onClick={onClose} disabled={loading}>
             {cancelLabel}
           </Button>

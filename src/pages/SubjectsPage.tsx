@@ -205,10 +205,10 @@ export function SubjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Data Mata Pelajaran
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Kelola mata pelajaran keagamaan, umum, muatan lokal, serta mata pelajaran tambahan MI.
           </p>
         </div>
@@ -217,7 +217,7 @@ export function SubjectsPage() {
             variant="outline"
             onClick={handleSeedDefaults}
             loading={seeding}
-            icon={<Sparkles className="h-4 w-4 text-[#a87b1b]" />}
+            icon={<Sparkles className="h-4 w-4 text-[#a87b1b] dark:text-amber-400" />}
           >
             Muat 13 Mapel Standar MI
           </Button>
@@ -228,7 +228,7 @@ export function SubjectsPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row gap-3">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -236,7 +236,7 @@ export function SubjectsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama atau kode mata pelajaran..."
-            className="w-full min-h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            className="w-full min-h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#0f764a] focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
           />
         </div>
         <div className="w-full sm:w-56">
@@ -282,9 +282,9 @@ export function SubjectsPage() {
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3">Kode</th>
                 <th className="px-4 py-3">Mata Pelajaran</th>
@@ -293,20 +293,20 @@ export function SubjectsPage() {
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((subj) => (
-                <tr key={subj.id} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">
+                <tr key={subj.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">
                     {subj.kode_mapel || '—'}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="font-semibold text-slate-900">{subj.nama_mapel}</div>
+                    <div className="font-semibold text-slate-900 dark:text-slate-100">{subj.nama_mapel}</div>
                     {subj.deskripsi && (
-                      <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">{subj.deskripsi}</p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{subj.deskripsi}</p>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-slate-700">{subj.kelompok}</td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-700">
+                  <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{subj.kelompok}</td>
+                  <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                     {subj.kkm ?? '—'}
                   </td>
                   <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -323,7 +323,7 @@ export function SubjectsPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setDeleteTarget(subj)}
-                        className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 hover:text-red-700 dark:hover:text-red-300"
                         icon={<Trash2 className="h-3.5 w-3.5" />}
                       >
                         Hapus
@@ -389,7 +389,7 @@ export function SubjectsPage() {
             onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
           />
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
             <Button variant="outline" onClick={() => setModalOpen(false)} disabled={saving}>
               Batal
             </Button>
