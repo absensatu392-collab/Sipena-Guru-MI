@@ -58,3 +58,25 @@ export async function requireFirebaseAuth(
     });
   }
 }
+
+export async function optionalFirebaseAuth(
+  req: AuthenticatedRequest,
+  _res: Response,
+  next: NextFunction
+): Promise<void> {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    const idToken = authHeader.slice('Bearer '.length).trim();
+    if (idToken) {
+      try {
+        const decoded = await adminAuth.verifyIdToken(idToken);
+        req.uid = decoded.uid;
+        req.userEmail = decoded.email ?? null;
+      } catch {
+        // Proceed without attaching uid
+      }
+    }
+  }
+  next();
+}
+

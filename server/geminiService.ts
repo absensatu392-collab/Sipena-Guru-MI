@@ -1416,6 +1416,9 @@ export async function generateDocument(params: {
   depth?: DepthLevel;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
   options?: {
     modePenyusunan?: string;
     pendekatanKktp?: string;
@@ -1434,6 +1437,9 @@ export async function generateDocument(params: {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
   const { schema, validator, promptDirective } = getDocumentSchemaAndValidator(params.jenisDokumen);
@@ -1591,10 +1597,16 @@ export async function reviseDocument(params: {
   context: LearningContextPayload;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
   const scope = getDocumentScope(params.jenisDokumen);
@@ -1695,10 +1707,16 @@ export async function analyzeDocument(params: {
   textContent: string;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
 
@@ -1754,10 +1772,16 @@ export async function generateAssessment(params: {
   depth?: DepthLevel;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
   const count = Math.min(Math.max(1, params.jumlahSoal), 40);
@@ -1905,10 +1929,16 @@ export async function generateWorksheet(params: {
   depth?: DepthLevel;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
 
@@ -1990,10 +2020,16 @@ export async function generateTeachingMaterial(params: {
   depth?: DepthLevel;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
 
@@ -2092,10 +2128,16 @@ export async function chatAssistant(params: {
   context?: LearningContextPayload;
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
 
@@ -2181,10 +2223,16 @@ export async function generateStudentReportDescriptions(params: {
   students: StudentScorePromptInput[];
   modelName?: string;
   userId?: string;
+  overrideApiKey?: string;
+  overrideProvider?: string;
+  overrideBaseUrl?: string;
 }) {
   const aiConfig = await resolveUserAiConfig({
     userId: params.userId,
     requestedModel: params.modelName,
+    overrideApiKey: params.overrideApiKey,
+    overrideProvider: params.overrideProvider,
+    overrideBaseUrl: params.overrideBaseUrl,
   });
   const model = aiConfig.model;
 

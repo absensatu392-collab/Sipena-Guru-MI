@@ -17,9 +17,9 @@ import type {
   TeachingModule,
   TemplateDesignStyle,
   Worksheet,
-} from '../types/database';
+} from '../types/database.ts';
 
-import { dedupeClassText } from './format';
+import { dedupeClassText } from './format.ts';
 
 function makeBlockId(prefix: string, index: number): string {
   return `${prefix}-${index}-${Math.random().toString(36).slice(2, 7)}`;
